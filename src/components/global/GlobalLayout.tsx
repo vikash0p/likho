@@ -12,7 +12,7 @@ const GlobalLayout = ({ children }: { children: React.ReactNode }) => {
 				disableTransitionOnChange
 			>
 				<Navbar />
-				<div className='mt-14'>{children}</div>
+				<div className='mt-22'>{children}</div>
 			</ThemeProvider>
 		</React.Fragment>
 	);
