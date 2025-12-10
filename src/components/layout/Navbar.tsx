@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
 export default function Navbar() {
 	const pathname = usePathname();
 
-	const isLoggedIn = false; // <- change after implementing auth
+	const isLoggedIn = true; // <- change after implementing auth
 
 	const MENU = isLoggedIn ? NAVBAR_LOGGED_IN : NAVBAR;
 
