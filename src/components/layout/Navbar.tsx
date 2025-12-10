@@ -25,7 +25,8 @@ export default function Navbar() {
 						<input
 							type='text'
 							placeholder='Search your notes'
-							className='w-full px-4 py-2 rounded-full border border-border bg-input   disabled:cursor-not-allowed disabled:opacity-50 transition focus:outline-none focus:ring-1 focus:ring-ring'
+							className='w-full px-4 py-2 rounded-full border border-border bg-input placeholder:text-gray-500
+							caret-primary   disabled:cursor-not-allowed disabled:opacity-50 transition focus:outline-none focus:ring-1 focus:ring-ring'
 						/>
 					</div>
 				</div>
