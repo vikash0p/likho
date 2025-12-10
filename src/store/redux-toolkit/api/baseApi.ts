@@ -1,0 +1,23 @@
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import type { BaseQueryFn, FetchArgs, FetchBaseQueryError } from '@reduxjs/toolkit/query';
+
+const baseUrl = `${process.env.BACKEND_URL}/api`;
+
+const baseQuery = fetchBaseQuery({
+  baseUrl,
+  credentials: 'include',
+
+});
+
+export const baseApi = createApi({
+  reducerPath: 'api',
+  baseQuery: baseQuery as BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError>,
+  tagTypes: [ 'User', 'Notes'],
+  endpoints: () => ({}),
+  onSchemaFailure: (error,info) => {
+  console.info(info);
+  console.error(error);
+  },
+});
+
+export type BaseApi = typeof baseApi;
