@@ -58,6 +58,7 @@ export function RegisterForm() {
       };
 
       const res = await registerUser(payload).unwrap();
+      console.log("🚀 ~ RegisterForm.tsx:61 ~ res:", res);
 
       if (res.success) {
         showToast(res.message, 'success');
