@@ -32,7 +32,6 @@ export function LoginForm() {
 		}
 
 
-		showToast('Login Successful', 'success');
 	};
 
 	return (

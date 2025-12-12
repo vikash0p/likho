@@ -3,7 +3,7 @@ import { NAVBAR, NAVBAR_LOGGED_IN } from '@/src/constant/navbar.constant';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-
+import { Input } from "../ui/input";
 export default function Navbar() {
 	const pathname = usePathname();
 
@@ -22,11 +22,10 @@ export default function Navbar() {
 				{/* Searchbar (hidden in mobile) */}
 				<div className='hidden md:flex flex-1 justify-center'>
 					<div className='w-full max-w-md'>
-						<input
+						<Input
 							type='text'
 							placeholder='Search your notes'
-							className='w-full px-4 py-2 rounded-full border border-border bg-input placeholder:text-gray-500
-							caret-primary   disabled:cursor-not-allowed disabled:opacity-50 transition focus:outline-none focus:ring-1 focus:ring-ring'
+							
 						/>
 					</div>
 				</div>

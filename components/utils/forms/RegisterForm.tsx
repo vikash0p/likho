@@ -1,15 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import {
-	Card,
-	CardHeader,
-	CardTitle,
-	CardDescription,
-	CardContent,
-	CardFooter,
-	CardAction,
-} from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardAction } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
@@ -18,137 +10,140 @@ import { Eye, EyeOff } from 'lucide-react';
 import { useRegisterStore } from '@/src/store/zustand/useRegisterStore';
 import { validateRegister } from '@/src/utils/validators';
 import { useAppToast } from '@/src/store/hooks/useAppToast';
+import { useRegisterUserMutation } from '@/src/store/redux-toolkit/api/userApi';
+import { useRouter } from "next/navigation";
 
 export function RegisterForm() {
-	const {
-		name,
-		email,
-		password,
-		confirmPassword,
-		securePassword,
-		secureConfirm,
-		setName,
-		setEmail,
-		setPassword,
-		setConfirmPassword,
-		toggleSecurePassword,
-		toggleSecureConfirm,
-		reset,
-	} = useRegisterStore();
 
-	const { showToast } = useAppToast();
-	const { valid, errors } = validateRegister({
-		name,
-		email,
-		password,
-		confirmPassword,
-	});
+  const router=useRouter();
+  const [registerUser, { isLoading, error, data, isError, isSuccess }] = useRegisterUserMutation();
+  const {
+    name,
+    email,
+    password,
+    confirmPassword,
+    securePassword,
+    secureConfirm,
+    setName,
+    setEmail,
+    setPassword,
+    setConfirmPassword,
+    toggleSecurePassword,
+    toggleSecureConfirm,
+    reset,
+  } = useRegisterStore();
 
-	const onSubmit = (e: React.FormEvent) => {
-		e.preventDefault();
+  const { showToast } = useAppToast();
+  const { valid, errors } = validateRegister({
+    name,
+    email,
+    password,
+    confirmPassword,
+  });
 
-		if (!valid) {
-			showToast(errors[0], 'error');
-			return;
-		}
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
 
-		showToast('Account created successfully!', 'success');
-		reset();
-	};
+    if (!valid) {
+      showToast(errors[0], 'error');
+      return;
+    }
 
-	return (
-		<Card className='w-full max-w-sm'>
-			<CardHeader>
-				<CardTitle>Create an Account</CardTitle>
-				<CardDescription>
-					Register to get started with your new account.
-				</CardDescription>
+    try {
+      const payload = {
+        name,
+        email,
+        password,
+        confirmPassword,
+      };
 
-				<CardAction>
-					<Button variant='link'>
-						<Link href='/login'>Login</Link>
-					</Button>
-				</CardAction>
-			</CardHeader>
+      const res = await registerUser(payload).unwrap();
 
-			<CardContent>
-				<form onSubmit={onSubmit} className='flex flex-col gap-6'>
-					{/* Name */}
-					<div className='grid gap-2'>
-						<Label htmlFor='name'>Name</Label>
-						<Input
-							id='name'
-							value={name}
-							onChange={(e) => setName(e.target.value)}
-							placeholder='Your full name'
-							autoComplete='off'
-						/>
-					</div>
+      if (res.success) {
+        showToast(res.message, 'success');
+        reset();
+        router.replace('/login');
 
-					{/* Email */}
-					<div className='grid gap-2'>
-						<Label htmlFor='email'>Email</Label>
-						<Input
-							id='email'
-							type='email'
-							value={email}
-							onChange={(e) => setEmail(e.target.value)}
-							placeholder='Enter your email'
-							autoComplete='off'
-						/>
-					</div>
+      } else {
+        showToast(res.message, 'error');
+      }
+    } catch (error) {
+      const err = error as { data?: { message?: string }; message?: string };
+      const errMessage = err?.data?.message || err?.message || 'Something went wrong. Please try again.';
+      showToast(errMessage, 'error');
+    }
+  };
 
-					{/* Password */}
-					<div className='grid gap-2 relative'>
-						<Label htmlFor='password'>Password</Label>
+  return (
+    <Card className='w-full max-w-sm'>
+      <CardHeader>
+        <CardTitle>Create an Account</CardTitle>
+        <CardDescription>Register to get started with your new account.</CardDescription>
 
-						<div className='relative'>
-							<Input
-								id='password'
-								type={securePassword ? 'password' : 'text'}
-								value={password}
-								onChange={(e) => setPassword(e.target.value)}
-								placeholder='Enter your password'
-							/>
-							<button
-								type='button'
-								onClick={toggleSecurePassword}
-								className='absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground'
-							>
-								{securePassword ? <EyeOff size={20} /> : <Eye size={20} />}
-							</button>
-						</div>
-					</div>
+        <CardAction>
+          <Button variant='link'>
+            <Link href='/login'>Login</Link>
+          </Button>
+        </CardAction>
+      </CardHeader>
 
-					{/* Confirm Password */}
-					<div className='grid gap-2 relative'>
-						<Label htmlFor='confirmPassword'>Confirm Password</Label>
+      <CardContent>
+        <form onSubmit={onSubmit} className='flex flex-col gap-6'>
+          {/* Name */}
+          <div className='grid gap-2'>
+            <Label htmlFor='name'>Name</Label>
+            <Input id='name' value={name} onChange={e => setName(e.target.value)} placeholder='Your full name' autoComplete='off' />
+          </div>
 
-						<div className='relative'>
-							<Input
-								id='confirmPassword'
-								type={secureConfirm ? 'password' : 'text'}
-								value={confirmPassword}
-								onChange={(e) => setConfirmPassword(e.target.value)}
-								placeholder='Confirm your password'
-							/>
-							<button
-								type='button'
-								onClick={toggleSecureConfirm}
-								className='absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground'
-							>
-								{secureConfirm ? <EyeOff size={20} /> : <Eye size={20} />}
-							</button>
-						</div>
-					</div>
+          {/* Email */}
+          <div className='grid gap-2'>
+            <Label htmlFor='email'>Email</Label>
+            <Input id='email' type='email' value={email} onChange={e => setEmail(e.target.value)} placeholder='Enter your email' autoComplete='off' />
+          </div>
 
-					<Button type='submit' className='w-full'>
-						Register
-					</Button>
-				</form>
-			</CardContent>
+          {/* Password */}
+          <div className='grid gap-2 relative'>
+            <Label htmlFor='password'>Password</Label>
 
-			<CardFooter />
-		</Card>
-	);
+            <div className='relative'>
+              <Input
+                id='password'
+                type={securePassword ? 'password' : 'text'}
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                placeholder='Enter your password'
+              />
+              <button type='button' onClick={toggleSecurePassword} className='absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground'>
+                {securePassword ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
+          </div>
+
+          {/* Confirm Password */}
+          <div className='grid gap-2 relative'>
+            <Label htmlFor='confirmPassword'>Confirm Password</Label>
+
+            <div className='relative'>
+              <Input
+                id='confirmPassword'
+                type={secureConfirm ? 'password' : 'text'}
+                value={confirmPassword}
+                onChange={e => setConfirmPassword(e.target.value)}
+                placeholder='Confirm your password'
+              />
+              <button type='button' onClick={toggleSecureConfirm} className='absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground'>
+                {secureConfirm ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
+          </div>
+
+          <Button type='submit' className='w-full'>
+            Register
+          </Button>
+        </form>
+      </CardContent>
+
+      <CardFooter />
+    </Card>
+  );
 }
