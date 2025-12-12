@@ -90,7 +90,6 @@
   --sidebar-ring: oklch(0.38 0.189 293.745);
 }
 
-
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

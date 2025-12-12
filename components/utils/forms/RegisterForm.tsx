@@ -6,16 +6,14 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
 import { Eye, EyeOff } from 'lucide-react';
-
 import { useRegisterStore } from '@/src/store/zustand/useRegisterStore';
 import { validateRegister } from '@/src/utils/validators';
 import { useAppToast } from '@/src/store/hooks/useAppToast';
 import { useRegisterUserMutation } from '@/src/store/redux-toolkit/api/userApi';
-import { useRouter } from "next/navigation";
+import { useRouter } from 'next/navigation';
 
 export function RegisterForm() {
-
-  const router=useRouter();
+  const router = useRouter();
   const [registerUser, { isLoading, error, data, isError, isSuccess }] = useRegisterUserMutation();
   const {
     name,
@@ -58,19 +56,20 @@ export function RegisterForm() {
       };
 
       const res = await registerUser(payload).unwrap();
-      console.log("🚀 ~ RegisterForm.tsx:61 ~ res:", res);
+      console.log('🚀 ~ RegisterForm.tsx:61 ~ res:', res);
 
       if (res.success) {
         showToast(res.message, 'success');
         reset();
         router.replace('/login');
-
       } else {
         showToast(res.message, 'error');
       }
     } catch (error) {
       const err = error as { data?: { message?: string }; message?: string };
+      console.log('🚀 ~ RegisterForm.tsx:73 ~ err:', err);
       const errMessage = err?.data?.message || err?.message || 'Something went wrong. Please try again.';
+      console.log('🚀 ~ RegisterForm.tsx:74 ~ errMessage:', errMessage);
       showToast(errMessage, 'error');
     }
   };
@@ -138,7 +137,7 @@ export function RegisterForm() {
             </div>
           </div>
 
-          <Button type='submit' className='w-full'>
+          <Button type='submit' className='w-full cursor-pointer '>
             Register
           </Button>
         </form>

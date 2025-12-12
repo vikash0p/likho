@@ -1,4 +1,3 @@
-
 export interface IRegisterRequest {
   name: string;
   email: string;
@@ -41,8 +40,8 @@ export interface IGetUserProfileResponse {
 }
 
 export interface IUserState {
-	user: IGetUserProfileResponse | null;
-	isAuthenticated: boolean;
-	isLoading: boolean;
-	error: string | null;
+  user: IGetUserProfileResponse | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  error: string | null;
 }
