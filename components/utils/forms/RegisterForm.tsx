@@ -14,7 +14,9 @@ import { useRouter } from 'next/navigation';
 
 export function RegisterForm() {
   const router = useRouter();
-  const [registerUser, { isLoading, error, data, isError, isSuccess }] = useRegisterUserMutation();
+  const [registerUser, { isLoading,  data,  }] = useRegisterUserMutation();
+  console.log('🚀 ~ RegisterForm.tsx:18 ~ data:', data);
+
   const {
     name,
     email,
@@ -92,13 +94,13 @@ export function RegisterForm() {
           {/* Name */}
           <div className='grid gap-2'>
             <Label htmlFor='name'>Name</Label>
-            <Input id='name' value={name} onChange={e => setName(e.target.value)} placeholder='Your full name' autoComplete='off' />
+            <Input id='name' value={name} onChange={e => setName(e.target.value)} placeholder='Your full name' autoComplete='name' />
           </div>
 
           {/* Email */}
           <div className='grid gap-2'>
             <Label htmlFor='email'>Email</Label>
-            <Input id='email' type='email' value={email} onChange={e => setEmail(e.target.value)} placeholder='Enter your email' autoComplete='off' />
+            <Input id='email' type='email' value={email} onChange={e => setEmail(e.target.value)} placeholder='Enter your email' autoComplete='email' />
           </div>
 
           {/* Password */}
@@ -112,6 +114,7 @@ export function RegisterForm() {
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 placeholder='Enter your password'
+                autoComplete='new-password'
               />
               <button type='button' onClick={toggleSecurePassword} className='absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground'>
                 {securePassword ? <EyeOff size={20} /> : <Eye size={20} />}
@@ -130,6 +133,7 @@ export function RegisterForm() {
                 value={confirmPassword}
                 onChange={e => setConfirmPassword(e.target.value)}
                 placeholder='Confirm your password'
+                autoComplete='new-password'
               />
               <button type='button' onClick={toggleSecureConfirm} className='absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground'>
                 {secureConfirm ? <EyeOff size={20} /> : <Eye size={20} />}
@@ -137,8 +141,8 @@ export function RegisterForm() {
             </div>
           </div>
 
-          <Button type='submit' className='w-full cursor-pointer '>
-            Register
+          <Button type='submit' className='w-full cursor-pointer ' disabled={isLoading}>
+            {isLoading ? 'Register...' : 'Register'}
           </Button>
         </form>
       </CardContent>

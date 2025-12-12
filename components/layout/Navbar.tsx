@@ -14,26 +14,23 @@ export default function Navbar() {
     pathname === path ? "text-primary font-semibold" : "";
 
   return (
-    <nav className="w-full fixed top-0 left-0 z-50  border-b border-border ">
-      <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+    <nav className='w-full fixed top-0 left-0 z-50  border-b border-border '>
+      <div className='max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4'>
         {/* Logo */}
-        <Image src="/images/logo.png" alt="logo" width={100} height={100} />
+        <Image src='/images/logo.png' alt='logo' width={100} height={100} className='w-20 h-auto' />
 
         {/* Searchbar (hidden in mobile) */}
-        <div className="hidden md:flex flex-1 justify-center">
-          <div className="w-full max-w-md">
-            <Input type="text" placeholder="Search your notes" />
+        <div className='hidden md:flex flex-1 justify-center'>
+          <div className='w-full max-w-md'>
+            <Input type='text' placeholder='Search your notes' />
           </div>
         </div>
 
         {/* Menu */}
-        <ul className="hidden md:flex items-center gap-6">
-          {MENU.map((link) => (
+        <ul className='hidden md:flex items-center gap-6'>
+          {MENU.map(link => (
             <li key={link.path}>
-              <Link
-                href={link.path}
-                className={`${isActive(link.path)}  transition-colors text-xl`}
-              >
+              <Link href={link.path} className={`${isActive(link.path)}  transition-colors text-xl`}>
                 {link.name}
               </Link>
             </li>
