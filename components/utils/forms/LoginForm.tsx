@@ -11,6 +11,7 @@ import { validateLogin } from '@/src/utils/validators';
 import { useAppToast } from '@/src/store/hooks/useAppToast';
 import { useLoginUserMutation } from '@/src/store/redux-toolkit/api/userApi';
 import { useRouter } from 'next/navigation';
+import { ReusableLabelWithStar } from "@/components/reusable/ReusableLabelWithStar";
 
 export function LoginForm() {
   const { email, password, secure, setEmail, setPassword, setSecure, reset } = useLoginStore();
@@ -69,7 +70,7 @@ export function LoginForm() {
         <form onSubmit={onSubmit} className='flex flex-col gap-6'>
           {/* Email */}
           <div className='grid gap-2'>
-            <Label htmlFor='email'>Email</Label>
+            <ReusableLabelWithStar htmlFor='email' label='Email' required />
             <Input
               id='email'
               type='email'
@@ -86,7 +87,7 @@ export function LoginForm() {
           {/* Password */}
           <div className='grid gap-2 relative'>
             <div className='flex items-center'>
-              <Label htmlFor='password'>Password</Label>
+              <ReusableLabelWithStar htmlFor='password' label='Password' required />
               <a href='#' className='ml-auto inline-block text-sm underline-offset-4 hover:underline'>
                 Forgot password?
               </a>

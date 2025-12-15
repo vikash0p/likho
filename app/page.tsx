@@ -1,4 +1,5 @@
-import React from "react";
+'use client';
+import React from 'react';
 
 const Home = () => {
   return (
@@ -11,6 +12,7 @@ const Home = () => {
         dolorem, nulla fuga, voluptatem doloribus cum cumque consectetur sit non qui aliquam? Temporibus maiores corporis exercitationem nesciunt corrupti,
         voluptates quaerat repudiandae.
       </p>
+
     </div>
   );
 };

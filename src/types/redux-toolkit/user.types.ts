@@ -45,3 +45,52 @@ export interface IUserState {
   isLoading: boolean;
   error: string | null;
 }
+
+
+
+/* ---------- Update User ---------- */
+export interface IUpdateUserRequest {
+  name?: string;
+  currentPassword?: string;
+  password?: string;
+  confirmPassword?: string;
+}
+
+export interface IUpdateUserResponse {
+  success: boolean;
+  message: string;
+  user: {
+    _id: string;
+    name: string;
+    email: string;
+  };
+  token: string;
+}
+
+/* ---------- Delete User ---------- */
+export interface IDeleteUserResponse {
+  success: boolean;
+  message: string;
+}
+
+export interface EditAccountState {
+  name: string;
+  currentPassword: string;
+  password: string;
+  confirmPassword: string;
+
+  showCurrentPassword: boolean;
+  showPassword: boolean;
+  showConfirmPassword: boolean;
+
+  setName: (value: string) => void;
+  setCurrentPassword: (value: string) => void;
+  setPassword: (value: string) => void;
+  setConfirmPassword: (value: string) => void;
+
+  toggleCurrentPassword: () => void;
+  togglePassword: () => void;
+  toggleConfirmPassword: () => void;
+
+  reset: () => void;
+}

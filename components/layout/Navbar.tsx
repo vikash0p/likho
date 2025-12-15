@@ -4,11 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Input } from "../ui/input";
+import { useAppSelector } from "@/src/store/redux-toolkit/hooks";
+import { ModeToggle } from "../user/ModeToggle";
 export default function Navbar() {
-  const pathname = usePathname();
 
-  const isLoggedIn = false;
-  const MENU = isLoggedIn ? NAVBAR_LOGGED_IN : NAVBAR;
+
+  const pathname = usePathname();
+  const {isAuthenticated}=useAppSelector((state)=>state.user)
+
+  const MENU = isAuthenticated ? NAVBAR_LOGGED_IN : NAVBAR;
 
   const isActive = (path: string) =>
     pathname === path ? "text-primary font-semibold" : "";
@@ -35,6 +39,9 @@ export default function Navbar() {
               </Link>
             </li>
           ))}
+          <li>
+            <ModeToggle />
+          </li>
         </ul>
       </div>
     </nav>

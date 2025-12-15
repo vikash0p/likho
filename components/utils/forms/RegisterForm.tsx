@@ -11,10 +11,11 @@ import { validateRegister } from '@/src/utils/validators';
 import { useAppToast } from '@/src/store/hooks/useAppToast';
 import { useRegisterUserMutation } from '@/src/store/redux-toolkit/api/userApi';
 import { useRouter } from 'next/navigation';
+import { ReusableLabelWithStar } from "@/components/reusable/ReusableLabelWithStar";
 
 export function RegisterForm() {
   const router = useRouter();
-  const [registerUser, { isLoading,  data,  }] = useRegisterUserMutation();
+  const [registerUser, { isLoading, data }] = useRegisterUserMutation();
   console.log('🚀 ~ RegisterForm.tsx:18 ~ data:', data);
 
   const {
@@ -93,19 +94,19 @@ export function RegisterForm() {
         <form onSubmit={onSubmit} className='flex flex-col gap-6'>
           {/* Name */}
           <div className='grid gap-2'>
-            <Label htmlFor='name'>Name</Label>
+            <ReusableLabelWithStar label='Name' htmlFor='name' required />
             <Input id='name' value={name} onChange={e => setName(e.target.value)} placeholder='Your full name' autoComplete='name' />
           </div>
 
           {/* Email */}
           <div className='grid gap-2'>
-            <Label htmlFor='email'>Email</Label>
+            <ReusableLabelWithStar label='Email' htmlFor='email' required />
             <Input id='email' type='email' value={email} onChange={e => setEmail(e.target.value)} placeholder='Enter your email' autoComplete='email' />
           </div>
 
           {/* Password */}
           <div className='grid gap-2 relative'>
-            <Label htmlFor='password'>Password</Label>
+            <ReusableLabelWithStar label='Password' htmlFor='password' required />
 
             <div className='relative'>
               <Input
@@ -124,8 +125,7 @@ export function RegisterForm() {
 
           {/* Confirm Password */}
           <div className='grid gap-2 relative'>
-            <Label htmlFor='confirmPassword'>Confirm Password</Label>
-
+            <ReusableLabelWithStar label='Confirm Password' htmlFor='confirmPassword' required />
             <div className='relative'>
               <Input
                 id='confirmPassword'
