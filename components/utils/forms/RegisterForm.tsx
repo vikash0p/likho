@@ -133,12 +133,21 @@ export function RegisterForm() {
                 value={confirmPassword}
                 onChange={e => setConfirmPassword(e.target.value)}
                 placeholder='Confirm your password'
-                autoComplete='new-password'
+                autoComplete='off'
+                onPaste={e => {
+                  e.preventDefault();
+                  showToast('Pasting is not allowed in confirm password field', 'warning');
+                }}
+                onCut={e => {
+                  e.preventDefault();
+                  showToast('Cut operation is not allowed in confirm password field', 'warning');
+                }}
               />
               <button type='button' onClick={toggleSecureConfirm} className='absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground'>
                 {secureConfirm ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>
+            <p className='text-xs text-muted-foreground'>Please type your password (pasting and cutting are disabled)</p>
           </div>
 
           <Button type='submit' className='w-full cursor-pointer ' disabled={isLoading}>

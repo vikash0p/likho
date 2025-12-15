@@ -47,16 +47,25 @@ export const userApi = baseApi.injectEndpoints({
       invalidatesTags: ['User'],
     }),
 
-    deleteUser: builder.mutation<UserTypes.IDeleteUserResponse, void>({
-      query: () => ({
+    deleteUser: builder.mutation<UserTypes.IDeleteUserResponse, { password: string }>({
+      query: body => ({
         url: '/auth/delete',
         method: 'DELETE',
+        body, // 🔥 password yahin jayega
       }),
-      invalidatesTags: ['User','Notes'],
+      invalidatesTags: ['User', 'Notes'],
     }),
   }),
 
   overrideExisting: false,
 });
 
-export const { useRegisterUserMutation, useLoginUserMutation, useLogoutUserMutation, useGetUserProfileQuery, useLazyGetUserProfileQuery, useUpdateUserMutation, useDeleteUserMutation } = userApi;
+export const {
+  useRegisterUserMutation,
+  useLoginUserMutation,
+  useLogoutUserMutation,
+  useGetUserProfileQuery,
+  useLazyGetUserProfileQuery,
+  useUpdateUserMutation,
+  useDeleteUserMutation,
+} = userApi;
