@@ -3,21 +3,23 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import Link from 'next/link';
 import { Eye, EyeOff } from 'lucide-react';
 import { useLoginStore } from '@/src/store/zustand/useLoginStore';
 import { validateLogin } from '@/src/utils/validators';
 import { useAppToast } from '@/src/store/hooks/useAppToast';
 import { useLoginUserMutation } from '@/src/store/redux-toolkit/api/userApi';
-import { useRouter } from 'next/navigation';
-import { ReusableLabelWithStar } from "@/components/reusable/ReusableLabelWithStar";
+import { useRouter, useSearchParams } from 'next/navigation';
+import { ReusableLabelWithStar } from '@/components/reusable/ReusableLabelWithStar';
 
 export function LoginForm() {
   const { email, password, secure, setEmail, setPassword, setSecure, reset } = useLoginStore();
   const { errors, valid } = validateLogin({ email, password });
   const { showToast } = useAppToast();
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const callbackUrl = searchParams.get('callbackUrl');
 
   const [loginUser, { isLoading }] = useLoginUserMutation();
 
@@ -40,7 +42,8 @@ export function LoginForm() {
       if (res.success) {
         showToast(res.message, 'success');
         reset();
-        router.replace('/');
+        router.push(callbackUrl || '/');
+        router.refresh();
       } else {
         showToast(res.message, 'error');
       }
