@@ -5,7 +5,7 @@ import { Button } from '../ui/button';
 import { useAppToast } from '@/src/store/hooks/useAppToast';
 import { useRouter } from 'next/navigation';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { AlertTriangle, Loader2, Lock, Eye, EyeOff } from 'lucide-react';
+import { AlertTriangle, Loader2, Lock, Eye, EyeOff,  } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 
@@ -70,7 +70,7 @@ const DeleteUser = () => {
   return (
     <Dialog onOpenChange={open => !open && handleCloseDialog()}>
       <DialogTrigger asChild>
-        <Button variant='outline' className='text-red-600 hover:text-red-700 hover:bg-red-50 border-red-200'>
+        <Button variant='destructive'>
           Delete Account
         </Button>
       </DialogTrigger>
@@ -146,7 +146,7 @@ const DeleteUser = () => {
           </div>
         </div>
 
-        <DialogFooter className='gap-2 sm:gap-0'>
+        <DialogFooter className='gap-2 '>
           <DialogClose asChild>
             <Button variant='outline' disabled={isLoading}>
               Cancel

@@ -6,12 +6,13 @@ import { Dialog,  DialogContent, DialogDescription, DialogHeader, DialogTitle, D
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { EditUserName } from "./EditUserName";
 import { EditUserPassword } from "./EditUserPassword";
+import { Edit } from "lucide-react";
  const EditUserDialog = () => {
   return (
     <Dialog>
       <form>
         <DialogTrigger asChild>
-          <Button variant='ghost'>Edit Account</Button>
+          <Button variant='outline'><Edit /> Edit Account</Button>
         </DialogTrigger>
 
         <DialogContent className='sm:max-w-[425px]'>
