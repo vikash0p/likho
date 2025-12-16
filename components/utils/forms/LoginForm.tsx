@@ -1,5 +1,5 @@
 'use client';
-
+export const dynamic = 'force-dynamic';
 import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -19,7 +19,7 @@ export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const callbackUrl = searchParams.get('callbackUrl');
+  const callbackUrl = searchParams.get('callbackUrl') ?? '/';
 
   const [loginUser, { isLoading }] = useLoginUserMutation();
 
@@ -42,7 +42,7 @@ export function LoginForm() {
       if (res.success) {
         showToast(res.message, 'success');
         reset();
-        router.push(callbackUrl || '/');
+        router.push(callbackUrl);
         router.refresh();
       } else {
         showToast(res.message, 'error');
@@ -121,7 +121,7 @@ export function LoginForm() {
           </div>
 
           <Button type='submit' className='w-full'>
-            Login
+            {isLoading ? 'Logging in...' : 'Login'}
           </Button>
         </form>
       </CardContent>
