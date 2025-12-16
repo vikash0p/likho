@@ -19,7 +19,7 @@ const UserPage = () => {
         <Tabs defaultValue='profile' className='flex flex-col md:flex-row gap-6'>
           <TabsList className='md:w-56 min-h-fit  flex md:flex-col gap-1 p-2'>
             {tabs.map(tab => (
-              <TabsTrigger key={tab.id} value={tab.id} className='h-fit px-10  '>
+              <TabsTrigger key={tab.id} value={tab.id} className='h-fit px-10 cursor-pointer  '>
                 <div className='flex items-center gap-3'>
                   {tab.icon}
                   <span className='font-medium'>{tab.label}</span>
