@@ -21,7 +21,7 @@ export default function Navbar() {
     <nav className='w-full fixed top-0 left-0 z-50  border-b border-border '>
       <div className='max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4'>
         {/* Logo */}
-        <Image src='/images/logo.png' alt='logo' width={100} height={100} className='w-20 h-auto' />
+        <Image src='/images/logo.png' alt='logo' width={100} height={100} className='w-20 h-auto' loading='eager' />
 
         {/* Searchbar (hidden in mobile) */}
         <div className='hidden md:flex flex-1 justify-center'>

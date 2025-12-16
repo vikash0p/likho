@@ -1,5 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { IGetUserProfileResponse, IUserState } from '@/src/types/redux-toolkit/user.types';
+import { IGetUserProfileResponse, IUserState } from '@/src/types/user.types';
+import { resetApiState } from "../api/baseApi";
 
 const initialState: IUserState = {
   user: null,
@@ -34,7 +35,13 @@ const userSlice = createSlice({
       state.error = null;
     },
   },
-
+  extraReducers: builder => {
+    // Listen for the resetApiState action
+    builder.addCase(resetApiState, () => {
+      // This will clear all RTK Query cache
+      return initialState;
+    });
+  },
 });
 
 export const { setUser, setLoading, setError, clearUser } = userSlice.actions;

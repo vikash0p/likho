@@ -1,5 +1,5 @@
-import { baseApi } from './baseApi';
-import type * as UserTypes from '@/src/types/redux-toolkit/user.types';
+import { baseApi,  } from './baseApi';
+import type * as UserTypes from '@/src/types/user.types';
 
 export const userApi = baseApi.injectEndpoints({
   endpoints: builder => ({
@@ -55,6 +55,9 @@ export const userApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ['User', 'Notes'],
     }),
+
+
+
   }),
 
   overrideExisting: false,

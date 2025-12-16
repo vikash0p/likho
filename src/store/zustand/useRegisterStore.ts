@@ -1,6 +1,6 @@
 "use client";
 import { create } from "zustand";
-import type { IRegisterState } from "@/src/types/zustand/registerState.types";
+import type { IRegisterState } from "@/src/types/zustand.types";
 
 export const useRegisterStore = create<IRegisterState>((set) => ({
   name: "",

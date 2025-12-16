@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { EditAccountState } from '@/src/types/redux-toolkit/user.types';
+import type { IEditAccountState } from '@/src/types/zustand.types';
 
 const initialState = {
   name: '',
@@ -12,7 +12,7 @@ const initialState = {
   showConfirmPassword: false,
 };
 
-export const useEditAccountStore = create<EditAccountState>(set => ({
+export const useEditAccountStore = create<IEditAccountState>(set => ({
   ...initialState,
 
   setName: value => set({ name: value }),

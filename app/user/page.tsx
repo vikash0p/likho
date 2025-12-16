@@ -7,18 +7,20 @@ import { ModeToggle } from '@/components/user/ModeToggle';
 
 import { useAppToast } from '@/src/store/hooks/useAppToast';
 import { useLogoutUserMutation } from '@/src/store/redux-toolkit/api/userApi';
-import { useAppSelector } from '@/src/store/redux-toolkit/hooks';
+import { useAppDispatch, useAppSelector } from '@/src/store/redux-toolkit/hooks';
 import { clearUser } from '@/src/store/redux-toolkit/slices/userSlice';
 
 import { useTheme } from 'next-themes';
 import { useRouter } from 'next/navigation';
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { resetApiState } from "@/src/store/redux-toolkit/api/baseApi";
 
 const User = () => {
   const { theme, systemTheme } = useTheme();
   const { showToast } = useAppToast();
   const router = useRouter();
+  const dispatch=useAppDispatch();
 
   const { user, isAuthenticated } = useAppSelector(state => state.user);
   const [logoutUser] = useLogoutUserMutation();
@@ -27,7 +29,8 @@ const User = () => {
 
   const logoutHandler = async () => {
     await logoutUser().unwrap();
-    clearUser();
+    dispatch(clearUser());
+    dispatch(resetApiState())
     showToast('Logged out successfully', 'success');
     router.push('/login');
   };

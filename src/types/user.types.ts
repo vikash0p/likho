@@ -73,24 +73,4 @@ export interface IDeleteUserResponse {
   message: string;
 }
 
-export interface EditAccountState {
-  name: string;
-  currentPassword: string;
-  password: string;
-  confirmPassword: string;
 
-  showCurrentPassword: boolean;
-  showPassword: boolean;
-  showConfirmPassword: boolean;
-
-  setName: (value: string) => void;
-  setCurrentPassword: (value: string) => void;
-  setPassword: (value: string) => void;
-  setConfirmPassword: (value: string) => void;
-
-  toggleCurrentPassword: () => void;
-  togglePassword: () => void;
-  toggleConfirmPassword: () => void;
-
-  reset: () => void;
-}

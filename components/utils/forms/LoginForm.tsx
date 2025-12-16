@@ -19,7 +19,7 @@ export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const callbackUrl = searchParams.get('callbackUrl') ?? '/';
+  const callbackUrl = searchParams.get('callbackUrl')
 
   const [loginUser, { isLoading }] = useLoginUserMutation();
 
@@ -42,7 +42,7 @@ export function LoginForm() {
       if (res.success) {
         showToast(res.message, 'success');
         reset();
-        router.push(callbackUrl);
+        router.push(callbackUrl || '/');
         router.refresh();
       } else {
         showToast(res.message, 'error');
