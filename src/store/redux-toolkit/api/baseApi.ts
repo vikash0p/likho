@@ -1,26 +1,19 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type {
-  BaseQueryFn,
-  FetchArgs,
-  FetchBaseQueryError,
-} from "@reduxjs/toolkit/query";
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import type { BaseQueryFn, FetchArgs, FetchBaseQueryError } from '@reduxjs/toolkit/query';
+
+
 
 const baseUrl = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api`;
-console.log("🚀 ~ baseApi.ts:5 ~ baseUrl:", baseUrl);
 
 const baseQuery = fetchBaseQuery({
   baseUrl,
-  credentials: "include",
+  credentials: 'include',
 });
 
 export const baseApi = createApi({
-  reducerPath: "api",
-  baseQuery: baseQuery as BaseQueryFn<
-    string | FetchArgs,
-    unknown,
-    FetchBaseQueryError
-  >,
-  tagTypes: ["User", "Notes"],
+  reducerPath: 'api',
+  baseQuery: baseQuery as BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError>,
+  tagTypes: ['User', 'Notes'],
   endpoints: () => ({}),
   onSchemaFailure: (error, info) => {
     console.info(info);

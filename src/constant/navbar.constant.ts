@@ -8,5 +8,4 @@ export const NAVBAR = [
 export const NAVBAR_LOGGED_IN = [
   { name: "Notes", path: "/" },
   { name: "Favourite", path: "/favourite" },
-  { name: "User", path: "/user" },
 ];
