@@ -15,10 +15,7 @@ export const baseApi = createApi({
   baseQuery: baseQuery as BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError>,
   tagTypes: ['User', 'Notes'],
   endpoints: () => ({}),
-  onSchemaFailure: (error, info) => {
-    console.info(info);
-    console.error(error);
-  },
+  
 });
 
 export type BaseApi = typeof baseApi;
