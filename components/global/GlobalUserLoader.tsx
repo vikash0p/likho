@@ -13,6 +13,9 @@ export const GlobalUserLoader: React.FC<GlobalUserLoaderProps> = ({ children }) 
 
   const { data, isLoading, isError, error, isSuccess } = useGetUserProfileQuery(undefined, {
     refetchOnMountOrArgChange: true,
+    refetchOnReconnect: true,
+    refetchOnFocus: true,
+    skip: false,
   });
 
   useEffect(() => {
