@@ -1,7 +1,7 @@
 "use client";
 
 import { create } from "zustand";
-import type { ILoginState } from "@/src/types/zustand/loginState.types";
+import type { ILoginState } from "@/src/types/zustand.types";
 
 export const useLoginStore = create<ILoginState>((set) => ({
   email: "",

@@ -1,124 +1,44 @@
 'use client';
-import React, { useEffect, useRef } from 'react';
-import { useLazyGetUserProfileQuery, useLogoutUserMutation } from '@/src/store/redux-toolkit/api/userApi';
-import { useAppDispatch, useAppSelector } from '@/src/store/redux-toolkit/hooks';
-import { setUser, clearUser, setError, setLoading } from '@/src/store/redux-toolkit/slices/userSlice';
-import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { useGetUserProfileQuery } from '@/src/store/redux-toolkit/api/userApi';
+import { setUser, setLoading, setError, clearUser } from '@/src/store/redux-toolkit/slices/userSlice';
 
-type Props = {
+interface GlobalUserLoaderProps {
   children: React.ReactNode;
-  requireAuth?: boolean;
-  refetchIntervalMs?: number;
-  loadingComponent?: React.ReactNode;
-};
+}
 
-const GlobalUserLoader: React.FC<Props> = ({ children, requireAuth = false, refetchIntervalMs = 0, loadingComponent = null }) => {
-  const dispatch = useAppDispatch();
-  const router = useRouter();
-  const { isAuthenticated, user } = useAppSelector(s => s.user);
-  const [trigger, { data, isFetching, isLoading, error, isError, isSuccess, }] = useLazyGetUserProfileQuery();
+export const GlobalUserLoader: React.FC<GlobalUserLoaderProps> = ({ children }) => {
+  const dispatch = useDispatch();
 
-  const [logoutUser, { isLoading: logoutLoading }] = useLogoutUserMutation();
-
-  const mountedRef = useRef(true);
-  useEffect(() => {
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-    };
-  }, []);
-
-  const getErrorMessage = (err: unknown) => {
-    try {
-      const e = err as any;
-      if (!e) return 'Unknown error';
-      if (e?.data?.message) return String(e.data.message);
-      if (typeof e?.data === 'string') return e.data;
-      if (e?.error) return String(e.error);
-      if (e?.message) return String(e.message);
-      return JSON.stringify(e);
-    } catch {
-      return 'Unknown error';
-    }
-  };
+  const { data, isLoading, isError, error, isSuccess } = useGetUserProfileQuery(undefined, {
+    refetchOnMountOrArgChange: true,
+  });
 
   useEffect(() => {
-    if (!user || !isAuthenticated) {
-      trigger(undefined);
-    }
-  }, []);
+    dispatch(setLoading(isLoading));
+  }, [isLoading, dispatch]);
 
   useEffect(() => {
-    if (!mountedRef.current) return;
-    dispatch(setLoading(!!(isLoading || isFetching || logoutLoading)));
-  }, [isLoading, isFetching, logoutLoading, dispatch]);
-
-  useEffect(() => {
-    if (!mountedRef.current) return;
-
-    if (data && isSuccess) {
+    if (isSuccess && data) {
       dispatch(setUser(data));
       dispatch(setError(null));
     }
+  }, [isSuccess, data, dispatch]);
 
+  useEffect(() => {
     if (isError) {
-      const message = getErrorMessage(error);
-      const e = error as any;
-      const statusCode = e?.status ?? e?.originalStatus ?? null;
+      dispatch(clearUser());
 
-      if (statusCode === 401) {
-        (async () => {
-          try {
-            await logoutUser(undefined).unwrap();
-          } catch {
-          } finally {
-            if (!mountedRef.current) return;
-            dispatch(clearUser());
-            dispatch(setError('Session expired. Please sign in again.'));
-            if (requireAuth) {
-              router.push('/login');
-            }
-          }
-        })();
-        return;
+      const errorMessage = (error as any)?.data?.message || (error as any)?.message || 'Failed to load user profile';
+
+      dispatch(setError(errorMessage));
+
+      if ((error as any)?.status !== 401) {
+        console.error('Error loading user profile:', error);
       }
-      dispatch(setError(message));
     }
-  }, [data, isError, error, dispatch, logoutUser, requireAuth, router, isSuccess]);
-
-  useEffect(() => {
-    const onVisibility = () => {
-      if (document.visibilityState === 'visible' && (!user || !isAuthenticated)) {
-        trigger(undefined);
-      }
-    };
-    document.addEventListener('visibilitychange', onVisibility);
-    return () => document.removeEventListener('visibilitychange', onVisibility);
-  }, [user, isAuthenticated]);
-
-  useEffect(() => {
-    if (!refetchIntervalMs || refetchIntervalMs <= 0) return undefined;
-    const id = setInterval(() => {
-      if (!user || !isAuthenticated) {
-        trigger(undefined);
-      }
-    }, refetchIntervalMs);
-    return () => clearInterval(id);
-  }, [refetchIntervalMs, user, isAuthenticated]);
-
-  useEffect(() => {
-    if (!requireAuth) return;
-    const isBusy = isLoading || isFetching || logoutLoading;
-    if (!isBusy && !user) {
-      router.push('/login');
-    }
-  }, [requireAuth, isLoading, isFetching, logoutLoading, user]);
-
-  const initialBusy = isLoading || isFetching || logoutLoading;
-
-  if (initialBusy && loadingComponent) {
-    return <>{loadingComponent}</>;
-  }
+  }, [isError, error, dispatch]);
 
   return <>{children}</>;
 };

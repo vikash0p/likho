@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { EditAccountState } from '@/src/types/redux-toolkit/user.types';
+import type { EditAccountState } from '@/src/types/zustand.types';
 
 const initialState = {
   name: '',

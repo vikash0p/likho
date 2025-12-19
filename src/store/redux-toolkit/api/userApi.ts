@@ -1,5 +1,5 @@
 import { baseApi } from './baseApi';
-import type * as UserTypes from '@/src/types/redux-toolkit/user.types';
+import type * as UserTypes from '@/src/types/user.types';
 
 export const userApi = baseApi.injectEndpoints({
   endpoints: builder => ({
@@ -60,12 +60,5 @@ export const userApi = baseApi.injectEndpoints({
   overrideExisting: false,
 });
 
-export const {
-  useRegisterUserMutation,
-  useLoginUserMutation,
-  useLogoutUserMutation,
-  useGetUserProfileQuery,
-  useLazyGetUserProfileQuery,
-  useUpdateUserMutation,
-  useDeleteUserMutation,
-} = userApi;
+export const { useRegisterUserMutation, useLoginUserMutation, useLogoutUserMutation, useGetUserProfileQuery, useUpdateUserMutation, useDeleteUserMutation } =
+  userApi;

@@ -20,7 +20,7 @@ const Navbar = () => {
   return (
     <nav className='w-full fixed top-0 left-0 z-50  border-b border-border '>
       <div className='max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4'>
-        <Image src='/images/logo.png' alt='logo' width={100} height={100} className='w-20 h-auto' />
+        <Image src='/images/logo.png' alt='logo' width={100} height={100} className='w-20 h-auto' loading='eager' />
         <SearchBar />
         <ul className='hidden md:flex items-center gap-6'>
           {MENU.map(link => (
@@ -31,7 +31,7 @@ const Navbar = () => {
             </li>
           ))}
           <li>
-            {isAuthenticated && (   
+            {isAuthenticated && (
               <Avatar className='h-12 w-12'>
                 <AvatarFallback className='bg-secondary text-sm font-semibold'>
                   <Link href='/user' className={`${isActive('/user')}  transition-colors text-xl bg-secondary p-2`}>

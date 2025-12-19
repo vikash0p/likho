@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { IGetUserProfileResponse, IUserState } from '@/src/types/redux-toolkit/user.types';
+import { IGetUserProfileResponse, IUserState } from '@/src/types/user.types';
 
 const initialState: IUserState = {
   user: null,
@@ -34,7 +34,6 @@ const userSlice = createSlice({
       state.error = null;
     },
   },
-
 });
 
 export const { setUser, setLoading, setError, clearUser } = userSlice.actions;
