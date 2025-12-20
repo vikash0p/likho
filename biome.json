@@ -1,10 +1,12 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.2.0/schema.json",
+  
   "vcs": {
     "enabled": true,
     "clientKind": "git",
     "useIgnoreFile": true
   },
+
   "files": {
     "ignoreUnknown": true,
     "includes": ["**", "!node_modules", "!.next", "!dist", "!build"]
@@ -12,7 +14,8 @@
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
-    "indentWidth": 2
+    "indentWidth": 2,
+    "lineWidth": 160
   },
   "linter": {
     "enabled": true,

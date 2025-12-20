@@ -1,5 +1,5 @@
 import React from 'react';
-import Navbar from '../layout/Navbar';
+import Navbar from '../navbar/Navbar';
 import { ThemeProvider } from './theme-provider';
 import ReduxToolkitProvider from './reduxToolkit-provider';
 import { ToastContainer } from 'react-toastify';

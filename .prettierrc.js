@@ -8,4 +8,5 @@ module.exports = {
   endOfLine: "auto",
   jsxSingleQuote: true,
   jsxBracketSameLine: true,
+  bracketSameLine: true,  
 };

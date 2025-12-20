@@ -1,5 +1,5 @@
-import { LoginForm } from "@/components/utils/forms/LoginForm";
 import React from "react";
+import { LoginForm } from "@/components/utils/forms/LoginForm";
 
 const Login = () => {
   return (
