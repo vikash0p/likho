@@ -12,7 +12,8 @@ import { useLoginUserMutation } from '@/src/store/redux-toolkit/api/userApi';
 import { useRouter } from 'next/navigation';
 import { ReusableLabelWithStar } from "@/components/reusable/ReusableLabelWithStar";
 
-export function LoginForm() {
+export default function LoginForm() {
+
   const { email, password, secure, setEmail, setPassword, setSecure, reset } = useLoginStore();
   const { errors, valid } = validateLogin({ email, password });
   const { showToast } = useAppToast();
@@ -22,17 +23,12 @@ export function LoginForm() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
     if (!valid) {
       showToast(errors[0], 'error');
       return;
     }
-
     try {
-      const payload = {
-        email,
-        password,
-      };
+      const payload = { email, password,};
 
       const res = await loginUser(payload).unwrap();
 

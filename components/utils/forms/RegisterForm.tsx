@@ -2,7 +2,6 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardAction } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
 import { Eye, EyeOff } from 'lucide-react';
@@ -13,7 +12,7 @@ import { useRegisterUserMutation } from '@/src/store/redux-toolkit/api/userApi';
 import { useRouter } from 'next/navigation';
 import { ReusableLabelWithStar } from "@/components/reusable/ReusableLabelWithStar";
 
-export function RegisterForm() {
+export default function RegisterForm() {
   const router = useRouter();
   const [registerUser, { isLoading, data }] = useRegisterUserMutation();
   console.log('🚀 ~ RegisterForm.tsx:18 ~ data:', data);
@@ -105,7 +104,7 @@ export function RegisterForm() {
           </div>
 
           {/* Password */}
-          <div className='grid gap-2 relative'>
+          <div className='relative grid gap-2'>
             <ReusableLabelWithStar label='Password' htmlFor='password' required />
 
             <div className='relative'>
@@ -117,14 +116,14 @@ export function RegisterForm() {
                 placeholder='Enter your password'
                 autoComplete='new-password'
               />
-              <button type='button' onClick={toggleSecurePassword} className='absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground'>
+              <button type='button' onClick={toggleSecurePassword} className='absolute -translate-y-1/2 right-3 top-1/2 text-muted-foreground'>
                 {securePassword ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>
           </div>
 
           {/* Confirm Password */}
-          <div className='grid gap-2 relative'>
+          <div className='relative grid gap-2'>
             <ReusableLabelWithStar label='Confirm Password' htmlFor='confirmPassword' required />
             <div className='relative'>
               <Input
@@ -143,7 +142,7 @@ export function RegisterForm() {
                   showToast('Cut operation is not allowed in confirm password field', 'warning');
                 }}
               />
-              <button type='button' onClick={toggleSecureConfirm} className='absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground'>
+              <button type='button' onClick={toggleSecureConfirm} className='absolute -translate-y-1/2 right-3 top-1/2 text-muted-foreground'>
                 {secureConfirm ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>

@@ -46,7 +46,7 @@ const UserProfileHeader = ({ name, email }: UserProfileHeaderProps) => {
       </div>
 
       {/* Actions */}
-      <div className='flex flex-col self-start gap-3 sm:flex-row'>
+      <div className='flex flex-col self-center gap-3 md:self-start sm:flex-row'>
         <EditUserDialog />
       </div>
     </CardHeader>

@@ -1,12 +1,7 @@
-import React from "react";
-import { LoginForm } from "@/components/utils/forms/LoginForm";
+import LoginContainer from "@/components/container/LoginContainer";
 
-const Login = () => {
-  return (
-    <div className="w-full h-[80vh]  flex items-center justify-center ">
-      <LoginForm />
-    </div>
-  );
+const LoginPage = () => {
+  return <LoginContainer />;
 };
 
-export default Login;
+export default LoginPage;

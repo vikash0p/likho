@@ -1,12 +1,7 @@
-import { RegisterForm } from "@/components/utils/forms/RegisterForm";
-import React from "react";
+import RegisterContainer from "@/components/container/RegisterContainer";
 
-const Register = () => {
-  return (
-    <div className="w-full h-[80vh]  flex items-center justify-center ">
-      <RegisterForm />
-    </div>
-  );
+const RegisterPage = () => {
+  return <RegisterContainer />;
 };
 
-export default Register;
+export default RegisterPage;
