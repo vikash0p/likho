@@ -78,23 +78,23 @@ const DeleteUser = () => {
       <DialogContent className='sm:max-w-md'>
         <DialogHeader>
           <div className='flex items-center gap-2 text-red-600'>
-            <AlertTriangle className='h-5 w-5' />
+            <AlertTriangle className='w-5 h-5' />
             <DialogTitle>Delete Your Account</DialogTitle>
           </div>
           <DialogDescription className='pt-2'>This action cannot be undone. All your data will be permanently deleted.</DialogDescription>
         </DialogHeader>
 
-        <div className='space-y-6 py-2'>
+        <div className='py-2 space-y-6'>
           <div className='space-y-3'>
             <p className='text-sm text-muted-foreground'>For security purposes, please enter your password to confirm account deletion.</p>
 
             <div className='space-y-2'>
               <div className='flex items-center justify-between'>
-                <Label htmlFor='confirm-password' className='text-sm font-medium flex items-center gap-1'>
+                <Label htmlFor='confirm-password' className='flex items-center gap-1 text-sm font-medium'>
                   <Lock className='h-3.5 w-3.5' />
                   Confirm Password
                 </Label>
-                {showPasswordError && <span className='text-xs text-red-500 font-medium'>Password required</span>}
+                {showPasswordError && <span className='text-xs font-medium text-red-500'>Password required</span>}
               </div>
 
               <div className='relative'>
@@ -120,19 +120,19 @@ const DeleteUser = () => {
                   type='button'
                   variant='ghost'
                   size='icon'
-                  className='absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7'
+                  className='absolute -translate-y-1/2 right-1 top-1/2 h-7 w-7'
                   onClick={togglePasswordVisibility}
                   disabled={isLoading}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}>
-                  {showPassword ? <Eye className='h-4 w-4 text-muted-foreground' /> : <EyeOff className='h-4 w-4 text-muted-foreground' />}
+                  {showPassword ? <Eye className='w-4 h-4 text-muted-foreground' /> : <EyeOff className='w-4 h-4 text-muted-foreground' />}
                 </Button>
               </div>
 
-              {showPasswordError && !password.trim() && <p className='text-xs text-red-500 mt-1'>Please enter your current password to delete your account</p>}
+              {showPasswordError && !password.trim() && <p className='mt-1 text-xs text-red-500'>Please enter your current password to delete your account</p>}
             </div>
           </div>
 
-          <div className='rounded-lg bg-red-50 border border-red-100 p-4'>
+          <div className='p-4 border border-red-100 rounded-lg bg-red-50'>
             <div className='flex items-start gap-3'>
               <AlertTriangle className='h-5 w-5 text-red-600 mt-0.5 shrink-0' />
               <div className='space-y-1'>
@@ -155,7 +155,7 @@ const DeleteUser = () => {
           <Button onClick={deleteUserHandler} disabled={isLoading || !password.trim()} variant='destructive' className='gap-2'>
             {isLoading ? (
               <>
-                <Loader2 className='h-4 w-4 animate-spin' />
+                <Loader2 className='w-4 h-4 animate-spin' />
                 Deleting...
               </>
             ) : (

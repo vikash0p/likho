@@ -22,33 +22,33 @@ const UserProfile = () => {
 
   return (
     <section className='w-full space-y-8'>
-      <Card className='w-full rounded-2xl shadow-sm border-primary/10'>
+      <Card className='w-full shadow-sm rounded-2xl border-primary/10'>
         <UserProfileHeader name={user.user.name} email={user.user.email} />
         <Separator />
 
         <CardContent className=''>
           <div className='mt-6'>
-            <h3 className='text-lg font-semibold mb-4 flex items-center gap-2'>
-              <Settings className='h-5 w-5' />
+            <h3 className='flex items-center gap-2 mb-4 text-lg font-semibold'>
+              <Settings className='w-5 h-5' />
               Profile Details
             </h3>
-            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'>
-              <ProfileItem label='Full Name' value={user.user.name} icon={<User className='h-4 w-4' />} />
-              <ProfileItem label='Email Address' value={user.user.email} icon={<Mail className='h-4 w-4' />} />
-              <ProfileItem label='Account Status' value='Active' status='success' icon={<CheckCircle className='h-4 w-4' />} />
-              <ProfileItem label='User ID' value={user.user._id?.substring(0, 8) || 'N/A'} copyable icon={<Key className='h-4 w-4' />} />
-              <ProfileItem label='Notification' value='Enabled' status='info' icon={<Bell className='h-4 w-4' />} />
+            <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+              <ProfileItem label='Full Name' value={user.user.name} icon={<User className='w-4 h-4' />} />
+              <ProfileItem label='Email Address' value={user.user.email} icon={<Mail className='w-4 h-4' />} />
+              <ProfileItem label='Account Status' value='Active' status='success' icon={<CheckCircle className='w-4 h-4' />} />
+              <ProfileItem label='User ID' value={user.user._id?.substring(0, 8) || 'N/A'} copyable icon={<Key className='w-4 h-4' />} />
+              <ProfileItem label='Notification' value='Enabled' status='info' icon={<Bell className='w-4 h-4' />} />
             </div>
           </div>
           <Separator className='my-6' />
           <div className='space-y-4'>
             <h3 className='text-lg font-semibold'>Security</h3>
-            <div className='flex flex-col sm:flex-row gap-3 justify-between items-start sm:items-center'>
+            <div className='flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center'>
               <div className='space-y-1'>
                 <p className='font-medium'>Account Management</p>
                 <p className='text-sm text-muted-foreground'>Manage your account security and access</p>
               </div>
-              <div className='flex flex-col sm:flex-row gap-3 w-full sm:w-auto'>
+              <div className='flex flex-col w-full gap-3 sm:flex-row sm:w-auto'>
                 <LogoutUser />
                 <DeleteUser />
               </div>
@@ -57,13 +57,13 @@ const UserProfile = () => {
         </CardContent>
       </Card>
 
-      <Card className='rounded-2xl shadow-sm'>
+      <Card className='shadow-sm rounded-2xl'>
         <CardHeader>
           <CardTitle>Need Help?</CardTitle>
           <CardDescription>Get assistance with your account or profile settings</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
+          <div className='grid grid-cols-1 gap-4 md:grid-cols-3'>
             <HelpCard title='Contact Support' description='Get help from our support team' link='/support' linkText='Contact Us' />
             <HelpCard title='FAQ' description='Find answers to common questions' link='/faq' linkText='View FAQs' />
             <HelpCard title='Documentation' description='Read our user guides' link='/docs' linkText='Read Docs' />

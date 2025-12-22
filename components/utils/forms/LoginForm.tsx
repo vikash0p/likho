@@ -84,10 +84,10 @@ export function LoginForm() {
           </div>
 
           {/* Password */}
-          <div className='grid gap-2 relative'>
+          <div className='relative grid gap-2'>
             <div className='flex items-center'>
               <ReusableLabelWithStar htmlFor='password' label='Password' required />
-              <Link href='/forgot-password' className='ml-auto inline-block text-sm underline-offset-4 hover:underline'>
+              <Link href='/forgot-password' className='inline-block ml-auto text-sm underline-offset-4 hover:underline'>
                 Forgot password?
               </Link>
             </div>
@@ -110,7 +110,7 @@ export function LoginForm() {
               <button
                 type='button'
                 onClick={() => setSecure(!secure)}
-                className='absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition'>
+                className='absolute transition -translate-y-1/2 right-3 top-1/2 text-muted-foreground hover:text-foreground'>
                 {secure ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>

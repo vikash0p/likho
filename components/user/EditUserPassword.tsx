@@ -72,7 +72,7 @@ export const EditUserPassword = () => {
       {/* Email */}
       <div className='grid gap-2'>
         <Label>Email</Label>
-        <Input value={email} disabled className='opacity-70 cursor-not-allowed' />
+        <Input value={email} disabled className='cursor-not-allowed opacity-70' />
       </div>
 
       {/* Full Name (Optional) */}
@@ -91,7 +91,7 @@ export const EditUserPassword = () => {
             onChange={e => setCurrentPassword(e.target.value)}
             placeholder='Enter current password'
           />
-          <button type='button' onClick={toggleCurrentPassword} className='absolute right-3 top-1/2 -translate-y-1/2'>
+          <button type='button' onClick={toggleCurrentPassword} className='absolute -translate-y-1/2 right-3 top-1/2'>
             {showCurrentPassword ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
         </div>
@@ -102,7 +102,7 @@ export const EditUserPassword = () => {
         <ReusableLabelWithStar label='New Password' required />
         <div className='relative'>
           <Input type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} placeholder='Enter new password' />
-          <button type='button' onClick={togglePassword} className='absolute right-3 top-1/2 -translate-y-1/2'>
+          <button type='button' onClick={togglePassword} className='absolute -translate-y-1/2 right-3 top-1/2'>
             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
         </div>
@@ -118,7 +118,7 @@ export const EditUserPassword = () => {
             onChange={e => setConfirmPassword(e.target.value)}
             placeholder='Confirm new password'
           />
-          <button type='button' onClick={toggleConfirmPassword} className='absolute right-3 top-1/2 -translate-y-1/2'>
+          <button type='button' onClick={toggleConfirmPassword} className='absolute -translate-y-1/2 right-3 top-1/2'>
             {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
         </div>
