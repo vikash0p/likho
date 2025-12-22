@@ -1,4 +1,4 @@
-import { AiFillHome, AiFillHeart, AiFillPlusCircle, AiFillSetting, BiSolidSearch, } from '@/src/assets/icons';
+import { AiFillHome, AiFillHeart, AiFillPlusCircle, AiFillSetting, BiSolidSearch,TiHome,FaPlus } from '@/src/assets/icons';
 
 export const NAVBAR = [
   { name: 'Notes', path: '/' },
@@ -16,7 +16,7 @@ export const NAV_ITEMS = [
   {
     name: 'Home',
     path: '/',
-    icon: AiFillHome,
+    icon: TiHome,
   },
   {
     name: 'Favourite',
@@ -27,7 +27,7 @@ export const NAV_ITEMS = [
   {
     name: 'Add',
     path: '/add',
-    icon: AiFillPlusCircle,
+    icon: FaPlus,
     isPrimary: true,
   },
   {

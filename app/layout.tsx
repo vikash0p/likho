@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang='en' suppressHydrationWarning>
-      <body className={`${aldrich.className} antialiased bg-background text-foreground px-2 scroll-smooth`}>
+      <body className={`${aldrich.className} antialiased bg-background text-foreground px-2 scroll-smooth `}>
         <GlobalLayout  >{children}</GlobalLayout>
       </body>
     </html>
