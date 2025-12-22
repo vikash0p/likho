@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { Avatar, AvatarFallback } from '../ui/avatar';
 import { NAVBAR, NAVBAR_LOGGED_IN } from '@/src/constant/navbar.constant';
 import { useAppSelector } from '@/src/store/redux-toolkit/hooks';
+import { getInitials } from "@/src/utils/getInitials";
 
 const NavbarLinks = () => {
   const pathname = usePathname();
@@ -13,11 +14,7 @@ const NavbarLinks = () => {
 
   const isActive = (path: string) => (pathname === path ? 'text-primary font-semibold' : '');
 
-  const name = user?.user?.name
-    ?.split(' ')
-    .map(v => v[0])
-    .join('');
-
+  const name = getInitials(user?.user?.name);
   return (
     <ul className='hidden lg:flex items-center gap-6'>
       {MENU.map(link => (
@@ -31,7 +28,7 @@ const NavbarLinks = () => {
       {isAuthenticated && (
         <li>
           <Avatar className='h-12 w-12'>
-            <AvatarFallback className='bg-secondary text-sm font-semibold'>
+            <AvatarFallback className='bg-secondary text-lg font-semibold'>
               <Link href='/user' className={`${isActive('/user')} transition-colors`}>
                 {name}
               </Link>

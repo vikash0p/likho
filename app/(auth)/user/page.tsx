@@ -1,13 +1,8 @@
 'use client';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { TABS } from '@/src/constant/navbar.constant';
 import UserProfile from '@/components/user/UserProfile';
 import ThemeSelector from '@/components/user/ThemeSelector';
-import { User, Palette } from 'lucide-react';
-
-const tabs = [
-  { id: 'profile', label: 'Profile', icon: <User className='h-4 w-4' /> },
-  { id: 'theme', label: 'Theme', icon: <Palette className='h-4 w-4' /> },
-];
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const UserPage = () => {
   return (
@@ -16,7 +11,7 @@ const UserPage = () => {
         <h1 className='text-lg md:text-2xl font-semibold mb-6'>Account Settings</h1>
         <Tabs defaultValue='profile' className='flex flex-col md:flex-row gap-6'>
           <TabsList className='md:w-56 min-h-fit  flex flex-row md:flex-col  gap-1 p-2'>
-            {tabs.map(tab => (
+            {TABS.map(tab => (
               <TabsTrigger key={tab.id} value={tab.id} className='h-fit px-6 md:px-10 cursor-pointer  '>
                 <div className='flex items-center gap-3'>
                   {tab.icon}

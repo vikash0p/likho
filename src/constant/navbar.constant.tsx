@@ -1,4 +1,4 @@
-import { AiFillHome, AiFillHeart, AiFillPlusCircle, AiFillSetting, BiSolidSearch,TiHome,FaPlus } from '@/src/assets/icons';
+import {  AiFillHeart,  AiFillSetting, BiSolidSearch, TiHome, FaPlus, User, Palette } from '@/src/assets/icons';
 
 export const NAVBAR = [
   { name: 'Notes', path: '/' },
@@ -41,4 +41,9 @@ export const NAV_ITEMS = [
     icon: AiFillSetting,
   },
 ];
-export type INavItem = typeof NAV_ITEMS[number];
+export type INavItem = (typeof NAV_ITEMS)[number];
+
+export const TABS = [
+  { id: 'profile', label: 'Profile', icon: <User className='h-4 w-4' /> },
+  { id: 'theme', label: 'Theme', icon: <Palette className='h-4 w-4' /> },
+];
