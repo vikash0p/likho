@@ -1,8 +1,8 @@
 'use client';
 
-import * as React from 'react';
+import React from 'react';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from '@/components/ui/dialog';
+import { DialogFooter, DialogClose } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Eye, EyeOff } from 'lucide-react';
@@ -10,11 +10,10 @@ import { Eye, EyeOff } from 'lucide-react';
 import { useEditAccountStore } from '@/src/store/zustand/useEditAccountStore';
 import { useUpdateUserMutation } from '@/src/store/redux-toolkit/api/userApi';
 import { useAppToast } from '@/src/store/hooks/useAppToast';
-import { useAppSelector } from '@/src/store/redux-toolkit/hooks';
-import { ReusableLabelWithStar } from "../reusable/ReusableLabelWithStar";
-import { useRouter } from "next/navigation";
-
-
+useUser;
+import { useUser } from '@/src/store/redux-toolkit/hooks';
+import { ReusableLabelWithStar } from '../reusable/ReusableLabelWithStar';
+import { useRouter } from 'next/navigation';
 
 /* ---------- Component ---------- */
 export const EditUserPassword = () => {
@@ -36,12 +35,12 @@ export const EditUserPassword = () => {
     reset,
   } = useEditAccountStore();
 
-  const { user } = useAppSelector(state => state.user);
+  const { user } = useUser();
   const email = user?.user?.email ?? '';
 
   const { showToast } = useAppToast();
   const [updateUser, { isLoading }] = useUpdateUserMutation();
-  const router=useRouter();
+  const router = useRouter();
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -68,7 +67,6 @@ export const EditUserPassword = () => {
 
   return (
     <form onSubmit={onSubmit} className='flex flex-col gap-6'>
-
       {/* Email */}
       <div className='grid gap-2'>
         <Label>Email</Label>

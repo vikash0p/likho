@@ -1,5 +1,5 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { IGetUserProfileResponse, IUserState } from '@/src/types/user.types';
+import  { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import type { IGetUserProfileResponse, IUserState } from '@/src/types/user.types';
 
 const initialState: IUserState = {
   user: null,

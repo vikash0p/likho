@@ -3,12 +3,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Avatar, AvatarFallback } from '../ui/avatar';
 import { NAVBAR, NAVBAR_LOGGED_IN } from '@/src/constant/navbar.constant';
-import { useAppSelector } from '@/src/store/redux-toolkit/hooks';
-import { getInitials } from "@/src/utils/getInitials";
+import { useUser } from '@/src/store/redux-toolkit/hooks';
+import { getInitials } from '@/src/utils/getInitials';
 
 const NavbarLinks = () => {
   const pathname = usePathname();
-  const { isAuthenticated, user } = useAppSelector(state => state.user);
+  const { isAuthenticated, user } = useUser();
 
   const MENU = isAuthenticated ? NAVBAR_LOGGED_IN : NAVBAR;
 
@@ -36,8 +36,6 @@ const NavbarLinks = () => {
           </Avatar>
         </li>
       )}
-
-
     </ul>
   );
 };

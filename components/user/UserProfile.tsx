@@ -5,20 +5,18 @@ import { Separator } from '@/components/ui/separator';
 import { Mail, CheckCircle, Settings, Bell, Key, User } from '@/src/assets/icons';
 import LogoutUser from './LogoutUser';
 import DeleteUser from './DeleteUser';
-import { useAppSelector } from '@/src/store/redux-toolkit/hooks';
+import { useUser } from '@/src/store/redux-toolkit/hooks';
 import UserNotFound from '../utils/not-found/UserNotFound';
-import HelpCard from "./HelpCard";
-import ProfileItem from "./ProfileItem";
-import UserProfileHeader from "./UserProfileHeader";
+import HelpCard from './HelpCard';
+import ProfileItem from './ProfileItem';
+import UserProfileHeader from './UserProfileHeader';
 
 const UserProfile = () => {
-
-  const { isAuthenticated, user, } = useAppSelector(state => state.user);
+  const { isAuthenticated, user } = useUser();
 
   if (!isAuthenticated || !user) {
     return <UserNotFound />;
   }
-
 
   return (
     <section className='w-full space-y-8'>
