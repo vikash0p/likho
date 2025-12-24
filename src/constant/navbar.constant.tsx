@@ -2,7 +2,6 @@ import {  AiFillHeart,  AiFillSetting, BiSolidSearch, TiHome, FaPlus, User, Pale
 
 export const NAVBAR = [
   { name: 'Notes', path: '/' },
-  { name: 'Favourite', path: '/favourite' },
   { name: 'Login', path: '/login' },
   { name: 'Register', path: '/register' },
 ];

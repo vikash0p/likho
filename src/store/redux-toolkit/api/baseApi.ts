@@ -20,4 +20,6 @@ export const baseApi = createApi({
   endpoints: () => ({}),
 });
 
+export const resetState= baseApi.util.resetApiState;
+
 export type BaseApi = typeof baseApi;

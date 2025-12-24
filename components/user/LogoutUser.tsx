@@ -7,6 +7,7 @@ import { useLogoutUserMutation } from '@/src/store/redux-toolkit/api/userApi';
 import { useAppDispatch } from '@/src/store/redux-toolkit/hooks';
 import { clearUser } from '@/src/store/redux-toolkit/slices/userSlice';
 import { LogOut } from "lucide-react";
+import { resetState } from "@/src/store/redux-toolkit/api/baseApi";
 
 const LogoutUser = () => {
 
@@ -20,10 +21,12 @@ const LogoutUser = () => {
     try {
       await logoutUser().unwrap();
       dispatch(clearUser());
+      dispatch(resetState());
       showToast('Logged out successfully', 'success');
       router.refresh();
-      router.push('/');
+      router.replace('/login');
     } catch (error) {
+      console.log("🚀 ~ LogoutUser.tsx:27 ~ error:", error);
       showToast('Logout failed. Please try again.', 'error');
     }
   };
