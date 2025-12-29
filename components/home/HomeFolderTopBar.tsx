@@ -5,6 +5,7 @@ import { Button } from '../ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useNotesFilterStore } from '@/src/store/zustand/useNotesFilterStore';
 import { useTransition } from 'react';
+import { useUser } from "@/src/store/redux-toolkit/hooks";
 
 const FolderSkeleton = () => (
   <div className='flex gap-4 mb-4 overflow-x-auto pb-2 scrollbar-hide'>
@@ -15,7 +16,9 @@ const FolderSkeleton = () => (
   </div>
 );
 
-const HomeFolderTopBar = ({ userId }: { userId: string }) => {
+const HomeFolderTopBar = () => {
+  const {user}=useUser()
+  const userId = user?.user._id ?? '';
   const { data: foldersData, isLoading,isSuccess } = useGetAllFoldersByUserIdQuery(userId);
   const { setFolder, setPage, selectedFolder } = useNotesFilterStore();
   const [isPending, startTransition] = useTransition();
@@ -43,7 +46,8 @@ const HomeFolderTopBar = ({ userId }: { userId: string }) => {
 
   return (
     <section>
-      <div className='flex gap-4 mb-4 overflow-x-auto pb-2 snap-x snap-mandatory scrollbar-hide'>
+      <div className='flex gap-4 mb-4 overflow-x-auto pb-2 snap-x snap-mandatory scrollbar-hide h-fit'>
+
         {folderList.map(folderName => (
           <Button
             key={folderName}

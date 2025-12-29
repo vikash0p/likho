@@ -5,9 +5,9 @@ import { Skeleton } from '@/components/ui/skeleton';
 const NotesLoading = () => {
   return (
     <>
-      {Array.from({ length: 20 }).map((_, index) => (
+      {Array.from({ length:20}).map((_, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: <ignore>
-        <div key={index} className='relative rounded-xl p-4 py-10 shadow-md space-y-3 bg-white dark:bg-neutral-900'>
+        <div key={index} className='h-56 rounded-xl p-4 relative  shadow-md space-y-3 bg-gray-300 dark:bg-neutral-900'>
           {/* Header */}
           <div className='flex items-start justify-between gap-3'>
             <div className='flex-1 space-y-2'>

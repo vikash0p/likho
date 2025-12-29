@@ -20,7 +20,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang='en' suppressHydrationWarning>
       <body className={`${aldrich.className} antialiased bg-background text-foreground px-2 scroll-smooth `}>
-        <GlobalLayout  >{children}</GlobalLayout>
+        <GlobalLayout  >
+          {children}
+          </GlobalLayout>
       </body>
     </html>
   );

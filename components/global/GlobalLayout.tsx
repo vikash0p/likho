@@ -3,6 +3,7 @@ import { ThemeProvider } from './theme-provider';
 import ReduxToolkitProvider from './reduxToolkit-provider';
 import { ToastContainer } from 'react-toastify';
 import GlobalUserLoader from './GlobalUserLoader';
+import Footer from "../navbar/Footer";
 
 const GlobalLayout = ({ children }: { children: React.ReactNode }) => {
   return (
@@ -10,7 +11,8 @@ const GlobalLayout = ({ children }: { children: React.ReactNode }) => {
       <GlobalUserLoader>
         <ThemeProvider attribute='class' defaultTheme='system' enableSystem disableTransitionOnChange>
           <Navbar />
-          <div className='mt-22'>{children}</div>
+          {children}
+          <Footer/>
           <ToastContainer />
         </ThemeProvider>
       </GlobalUserLoader>

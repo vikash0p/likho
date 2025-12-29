@@ -3,12 +3,18 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TABS } from '@/src/constant/navbar.constant';
 import ThemeSelector from '../user/ThemeSelector';
 import UserProfile from '../user/UserProfile';
+import Link from "next/link";
+import { Arrow } from "@radix-ui/react-dropdown-menu";
+import { ArrowLeft } from "lucide-react";
 
 const UserContainer = () => {
+
   return (
     <div className='min-h-screen bg-background'>
       <div className='mx-auto max-w-7xl'>
-        <h1 className='mb-6 text-lg font-semibold md:text-2xl'>Account Settings</h1>
+        <Link href='/notes' className=' mt-6 ml-6 text-primary font-medium flex   pb-4'>
+          <ArrowLeft /> <span className='ml-2'>Back to Notes</span>
+        </Link>
         <Tabs defaultValue='profile' className='flex flex-col gap-6 lg:flex-row'>
           <TabsList className='flex flex-row gap-1 p-2 lg:w-56 min-h-fit lg:flex-col'>
             {TABS.map(tab => (

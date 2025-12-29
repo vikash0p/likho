@@ -1,14 +1,13 @@
 import {  AiFillHeart,  AiFillSetting, BiSolidSearch, TiHome, FaPlus, User, Palette } from '@/src/assets/icons';
+import { FaNoteSticky } from 'react-icons/fa6';
 
 export const NAVBAR = [
-  { name: 'Notes', path: '/' },
+  { name: 'Home', path: '/' },
   { name: 'Login', path: '/login' },
   { name: 'Register', path: '/register' },
 ];
 
 export const NAVBAR_LOGGED_IN = [
-  { name: 'Notes', path: '/' },
-  { name: 'Favourite', path: '/favourite' },
 ];
 
 export const NAV_ITEMS = [
@@ -30,9 +29,9 @@ export const NAV_ITEMS = [
     isPrimary: true,
   },
   {
-    name: 'Search',
-    path: '/search',
-    icon: BiSolidSearch,
+    name: 'Notes',
+    path: '/notes',
+    icon: FaNoteSticky,
   },
   {
     name: 'Settings',
