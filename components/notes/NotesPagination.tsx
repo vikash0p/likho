@@ -45,7 +45,7 @@ const NotesPagination = () => {
     <Pagination>
       <PaginationContent>
         <PaginationItem>
-          <PaginationPrevious onClick={() => updatePage(currentPage - 1)} className={currentPage === 1 ? 'pointer-events-none opacity-50' : ''} />
+          <PaginationPrevious onClick={() => updatePage(currentPage - 1)} className={currentPage === 1 ? 'pointer-events-none opacity-50' : 'cursor-pointer'} />
         </PaginationItem>
 
         {isLoading || isFetching ? (
@@ -57,7 +57,7 @@ const NotesPagination = () => {
             const pageNum = i + 1;
             return (
               <PaginationItem key={pageNum}>
-                <PaginationLink onClick={() => updatePage(pageNum)} isActive={currentPage === pageNum}>
+                <PaginationLink onClick={() => updatePage(pageNum)} isActive={currentPage === pageNum} className="cursor-pointer" >
                   {pageNum}
                 </PaginationLink>
               </PaginationItem>
@@ -74,7 +74,7 @@ const NotesPagination = () => {
         <PaginationItem>
           <PaginationNext
             onClick={() => updatePage(currentPage + 1)}
-            className={currentPage === notesBottomData.pages ? 'pointer-events-none opacity-50' : ''}
+            className={currentPage === notesBottomData.pages ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
           />
         </PaginationItem>
       </PaginationContent>

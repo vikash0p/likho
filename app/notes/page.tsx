@@ -9,7 +9,7 @@ const NotesPage = () => {
   const { isLoading, isSuccess, notes } = useNotes();
 
   return (
-    <div className='py-5'>
+    <div className='pb-24 lg:py-5 ps-3'>
       <section className='grid grid-cols-1 sm:grid-cols-2  lg:grid-cols-3 xl:grid-cols-4 gap-4 '>
         {isLoading && <NotesLoading />}
         {isSuccess && notes.map((note, index) => <NotesCard key={note._id} index={index} note={note} />)}

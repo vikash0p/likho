@@ -6,15 +6,15 @@ import NotesLoading from '../utils/loading/NotesLoading';
 import { useNotes } from '@/src/store/hooks/useNotes';
 
 const NotesContainer = () => {
-  
+
   const { isLoading, isSuccess, notes, notesData } = useNotes();
 
   return (
-    <div>
+    <div className="">
       <section className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4   '>
         {isLoading ? <NotesLoading /> : isSuccess && notes.map((note, index) => <NotesCard key={note._id} index={index} note={note} />)}
       </section>
-      <section className='py-4'>
+      <section className=''>
         <NotesPagination />
       </section>
     </div>

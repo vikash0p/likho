@@ -1,5 +1,15 @@
 import { FaNoteSticky } from 'react-icons/fa6';
 import { AiFillHeart, AiFillSetting, TiHome, FaPlus, User, Palette } from '@/src/assets/icons';
+import { FaRegistered } from 'react-icons/fa6';
+import { RiLoginCircleFill } from 'react-icons/ri';
+import type { IconType } from 'react-icons';
+
+export interface NavItem {
+  name: string;
+  path: string;
+  icon: IconType;
+  isPrimary?: boolean; // 👈 optional
+}
 
 export const NAVBAR = [
   { name: 'Home', path: '/' },
@@ -11,7 +21,7 @@ export const NAVBAR_LOGGED_IN = [
   { name: 'Notes', path: '/notes' },
 ];
 
-export const NAV_ITEMS = [
+export const NAV_ITEMS: NavItem[] = [
   {
     name: 'Home',
     path: '/',
@@ -40,9 +50,24 @@ export const NAV_ITEMS = [
     icon: AiFillSetting,
   },
 ];
-export type INavItem = (typeof NAV_ITEMS)[number];
 
-
+export const MOBILE_NAV_ITEMS_NOT_LOGIN: NavItem[] = [
+  {
+    name: 'Home',
+    path: '/',
+    icon: TiHome,
+  },
+  {
+    name: 'Login',
+    path: '/login',
+    icon: RiLoginCircleFill,
+  },
+  {
+    name: 'Register',
+    path: '/register',
+    icon: FaRegistered,
+  },
+];
 
 export const NOTES_SIDEBAR_NAV_ITEMS = [
   {

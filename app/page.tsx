@@ -14,10 +14,10 @@ const ModernNotesHero = () => {
       <div className='max-w-7xl w-full mx-auto'>
         <div className='flex flex-col lg:flex-row items-center gap-8 lg:gap-12'>
           {/* Left Side - Images with decorative elements */}
-          <div className='w-full lg:w-1/2 relative'>
+          <div className='w-full lg:w-1/2 relative  hidden lg:block'>
             <div className='relative'>
               {/* Main notebook image - Using shadcn Card */}
-              <Card className='relative p-6 transform rotate-2 max-w-md mx-auto shadow-2xl'>
+              <Card className='relative p-6 transform md:rotate-2 max-w-md mx-auto shadow-2xl'>
                 <CardContent className='p-0'>
                   <div className='flex items-center gap-3 mb-4'>
                     <Notebook className='h-8 w-8 text-primary' />
@@ -98,13 +98,13 @@ const ModernNotesHero = () => {
             </div>
 
             {/* Heading */}
-            <h1 className='text-4xl md:text-5xl lg:text-6xl font-bold mb-6'>
+            <h1 className='text-3xl md:text-5xl xl:text-6xl font-bold mb-6'>
               Organize Your
               <span className='block text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-600'>Thoughts & Ideas</span>
             </h1>
 
             {/* Subheading */}
-            <p className='text-xl text-muted-foreground mb-8 max-w-2xl'>
+            <p className=' md:text-xl text-muted-foreground mb-8 max-w-2xl'>
               A modern, intuitive notes app that helps you capture, organize, and share your ideas seamlessly. Everything you need in one beautiful workspace.
             </p>
 

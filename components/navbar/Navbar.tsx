@@ -5,15 +5,17 @@ import SearchBar from './SearchBar';
 import NavbarLinks from './NavbarLinks';
 import MobileNavbar from './MobileNavbar';
 import Link from 'next/link';
+import { useUser } from "@/src/store/redux-toolkit/hooks";
 
 const Navbar = () => {
+  const {isAuthenticated}=useUser();
   return (
     <nav className='w-full sticky top-0 left-0 z-50 bg-background'>
       <div className='max-w-7xl mx-auto px-4 py-4 flex items-center justify-between gap-4 '>
         <Link href={'/'} passHref>
           <Image src='/images/logo.png' alt='logo' width={100} height={100} className='w-16 sm:w-20 h-auto' loading='eager' />
         </Link>
-        <SearchBar />
+        { isAuthenticated && <SearchBar /> }
         <NavbarLinks />
         <MobileNavbar />
       </div>
