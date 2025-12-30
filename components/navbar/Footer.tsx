@@ -1,11 +1,10 @@
-import React from 'react';
-import { Heart, Shield, Sparkles } from 'lucide-react';
+import { Heart,  } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className=' py-6 md:py-8'>
+    <footer className=' py-6 md:py-8 mb-24 lg:mb-0'>
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
         <div className='flex flex-col md:flex-row justify-between items-center gap-4'>
           {/* Copyright text */}

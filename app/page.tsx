@@ -3,13 +3,14 @@ import React from 'react';
 import { Notebook, ArrowRight, CheckCircle, FileText, Sparkles, Shield, Users, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import Link from "next/link";
-import { useUser } from "@/src/store/redux-toolkit/hooks";
+import Link from 'next/link';
+import { useUser } from '@/src/store/redux-toolkit/hooks';
 
 const ModernNotesHero = () => {
-  const {isAuthenticated}=useUser();
+  const { isAuthenticated } = useUser();
+
   return (
-    <div className='min-h-[calc(100vh-4.5rem)] flex items-center justify-center p-4 md:p-8'>
+    <div className='min-h-[calc(100vh-4.5rem)] flex items-center justify-center p-4 md:p-8 '>
       <div className='max-w-7xl w-full mx-auto'>
         <div className='flex flex-col lg:flex-row items-center gap-8 lg:gap-12'>
           {/* Left Side - Images with decorative elements */}
@@ -144,15 +145,13 @@ const ModernNotesHero = () => {
                 <Button
                   size='lg'
                   className='px-6 flex items-center gap-2 bg-linear-to-r from-primary to-purple-600 text-white hover:from-primary/90 hover:to-purple-600/90 transition-all'>
-                  <Link href={'/notes'} className='flex items-center gap-2'>
+                  <Link href={'/add'} className='flex items-center gap-2'>
                     <span>Start Taking Notes Free</span>
                     <ArrowRight className='h-7 w-7 group-hover:translate-x-1 transition-transform' />
                   </Link>
                 </Button>
               ) : (
-                <Button
-                  size='lg'
-                  className='px-6 flex items-center gap-2 bg-red-500 text-white hover:from-primary/90 hover:to-purple-600/90 transition-all'>
+                <Button size='lg' className='px-6 flex items-center gap-2 bg-red-500 text-white hover:from-primary/90 hover:to-purple-600/90 transition-all'>
                   <Link href={'/login'} className='flex items-center gap-2'>
                     <span>Login to Start</span>
                     <ArrowRight className='h-7 w-7 group-hover:translate-x-1 transition-transform' />

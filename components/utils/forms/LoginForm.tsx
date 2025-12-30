@@ -35,7 +35,7 @@ export default function LoginForm() {
       if (res.success) {
         showToast(res.message, 'success');
         reset();
-        router.replace('/');
+        router.replace('/notes');
       } else {
         showToast(res.message, 'error');
       }

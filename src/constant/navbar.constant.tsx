@@ -7,7 +7,9 @@ export const NAVBAR = [
   { name: 'Register', path: '/register' },
 ];
 
-export const NAVBAR_LOGGED_IN = [];
+export const NAVBAR_LOGGED_IN = [
+  { name: 'Notes', path: '/notes' },
+];
 
 export const NAV_ITEMS = [
   {
