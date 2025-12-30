@@ -19,13 +19,13 @@ export const NAV_ITEMS = [
   },
   {
     name: 'Favourite',
-    path: '/favourite',
+    path: '/notes/favourite',
     icon: AiFillHeart,
   },
 
   {
     name: 'Add',
-    path: '/add',
+    path: '/notes/add',
     icon: FaPlus,
     isPrimary: true,
   },
@@ -41,6 +41,27 @@ export const NAV_ITEMS = [
   },
 ];
 export type INavItem = (typeof NAV_ITEMS)[number];
+
+
+
+export const NOTES_SIDEBAR_NAV_ITEMS = [
+  {
+    name: 'Notes',
+    path: '/notes',
+    icon: FaNoteSticky,
+  },
+  {
+    name: 'Favourite',
+    path: '/notes/favourite',
+    icon: AiFillHeart,
+  },
+
+  {
+    name: 'Settings',
+    path: '/user',
+    icon: AiFillSetting,
+  },
+];
 
 export const TABS = [
   { id: 'profile', label: 'Profile', icon: <User className='h-4 w-4' /> },

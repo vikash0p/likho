@@ -145,7 +145,7 @@ const ModernNotesHero = () => {
                 <Button
                   size='lg'
                   className='px-6 flex items-center gap-2 bg-linear-to-r from-primary to-purple-600 text-white hover:from-primary/90 hover:to-purple-600/90 transition-all'>
-                  <Link href={'/add'} className='flex items-center gap-2'>
+                  <Link href={'/notes/add'} className='flex items-center gap-2'>
                     <span>Start Taking Notes Free</span>
                     <ArrowRight className='h-7 w-7 group-hover:translate-x-1 transition-transform' />
                   </Link>

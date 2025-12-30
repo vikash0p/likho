@@ -54,7 +54,7 @@ const NotesCard: React.FC<NotesCardProps> = ({ note, index }) => {
         <Button variant='destructive' size={'sm'} className='flex items-center gap-1 text-xs  cursor-pointer '>
           <MdDelete size={18} className='mb-1' />
         </Button>
-        <Link href={`/${note._id}`} className='flex items-center gap-1 text-xs text-yellow-500 hover:underline'>
+        <Link href={`/notes/${note._id}`} className='flex items-center gap-1 text-xs text-yellow-500 hover:underline'>
           <MdEditSquare size={14} className='' />
           <p>Edit Note</p>
         </Link>

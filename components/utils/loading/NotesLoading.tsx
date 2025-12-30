@@ -7,7 +7,7 @@ const NotesLoading = () => {
     <>
       {Array.from({ length:20}).map((_, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: <ignore>
-        <div key={index} className='h-56 rounded-xl p-4 relative  shadow-md space-y-3 bg-gray-300 dark:bg-neutral-900'>
+        <div key={index} className='h-56 w-ful rounded-xl p-4 relative  shadow-md space-y-3 bg-gray-300 dark:bg-neutral-900'>
           {/* Header */}
           <div className='flex items-start justify-between gap-3'>
             <div className='flex-1 space-y-2'>
