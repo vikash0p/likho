@@ -1,5 +1,5 @@
-import {  AiFillHeart,  AiFillSetting, BiSolidSearch, TiHome, FaPlus, User, Palette } from '@/src/assets/icons';
 import { FaNoteSticky } from 'react-icons/fa6';
+import { AiFillHeart, AiFillSetting, TiHome, FaPlus, User, Palette } from '@/src/assets/icons';
 
 export const NAVBAR = [
   { name: 'Home', path: '/' },
@@ -7,8 +7,7 @@ export const NAVBAR = [
   { name: 'Register', path: '/register' },
 ];
 
-export const NAVBAR_LOGGED_IN = [
-];
+export const NAVBAR_LOGGED_IN = [];
 
 export const NAV_ITEMS = [
   {
