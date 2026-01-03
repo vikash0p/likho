@@ -2,8 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronDown, Plus } from 'lucide-react';
-import { FaFolder } from 'react-icons/fa';
+import { Plus } from 'lucide-react';
 
 import {
   Sidebar,
@@ -17,17 +16,22 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar';
 
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-
 import { Button } from '@/components/ui/button';
-import { NOTES_SIDEBAR_NAV_ITEMS } from '@/src/constant/navbar.constant';
+import { notesSideBarData } from '@/src/constant/navbar.constant';
 import NotesFolderSideBar from './NotesFolderSideBar';
 import useNavigationHook from '@/src/store/hooks/useNavigationHook';
 import { useNotesFilterStore } from '@/src/store/zustand/useNotesFilterStore';
+import { useUser } from '@/src/store/redux-toolkit/hooks';
 
 export default function NotesSideBar() {
   const { pathname } = useNavigationHook();
   const { resetFilters } = useNotesFilterStore();
+  const { isAuthenticated } = useUser();
+
+  const NOTES_SIDEBAR_NAV_ITEMS = notesSideBarData().filter(item => {
+    if (!item.requiresAuth) return true;
+    return isAuthenticated;
+  });
 
   const handleNavClick = (path: string) => {
     if (path === '/notes') resetFilters();
@@ -35,13 +39,13 @@ export default function NotesSideBar() {
 
   return (
     <Sidebar>
-      <SidebarContent className=''>
+      <SidebarContent>
         {/* TOP */}
         <SidebarGroup>
           <SidebarGroupLabel>
-            <div className='flex justify-between items-center w-full'>
+            <div className='flex w-full items-center justify-between'>
               <Link href='/'>
-                <Image src='/images/logo.png' alt='logo' width={100} height={100} className='w-16 sm:w-20 h-auto' />
+                <Image src='/images/logo.png' alt='logo' width={100} height={100} className='h-auto w-16 sm:w-20' />
               </Link>
               <SidebarTrigger className='lg:hidden' />
             </div>
@@ -67,20 +71,23 @@ export default function NotesSideBar() {
                 );
               })}
             </SidebarMenu>
-             <NotesFolderSideBar />
 
+            {/* Folder Sidebar (only when logged in) */}
+            {isAuthenticated && <NotesFolderSideBar />}
           </SidebarGroupContent>
         </SidebarGroup>
 
         {/* BOTTOM CTA */}
-        <div className='mt-auto px-3 pb-4'>
-          <Button asChild className='w-full gap-2'>
-            <Link href='/notes/add'>
-              <Plus className='size-4' />
-              Add Notes
-            </Link>
-          </Button>
-        </div>
+        {isAuthenticated && (
+          <div className='mt-auto px-3 pb-4'>
+            <Button asChild className='w-full gap-2'>
+              <Link href='/notes/add'>
+                <Plus className='size-4' />
+                Add Notes
+              </Link>
+            </Button>
+          </div>
+        )}
       </SidebarContent>
     </Sidebar>
   );

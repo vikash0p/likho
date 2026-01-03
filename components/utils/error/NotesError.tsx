@@ -25,6 +25,7 @@ const NotesError: React.FC<NotesErrorProps> = ({ error, retryAction, isLoading =
   const { isAuthenticated, isLoading: userLoading } = useUser();
 
   const isAuthError = !userLoading && !isAuthenticated;
+  // const isAuthError = false
 
   const handleRetry = async () => {
     if (!retryAction) return;
@@ -55,7 +56,7 @@ const NotesError: React.FC<NotesErrorProps> = ({ error, retryAction, isLoading =
     <Card
       aria-live='assertive'
       className={cn(
-        'mx-auto w-full max-w-sm text-center  ',
+        'mx-auto w-full max-w-sm text-center mt-10  ',
         'bg-gradient-to-b from-background/80 to-background/40',
         'backdrop-blur-sm border-2 border-dashed border-destructive/30 animate-fade-in',
       )}>
@@ -64,9 +65,9 @@ const NotesError: React.FC<NotesErrorProps> = ({ error, retryAction, isLoading =
           {isAuthError ? <UserX className='h-6 w-6' /> : <AlertCircle className='h-6 w-6' />}
         </div>
 
-        <CardTitle className='text-2xl font-bold tracking-tight'>{isAuthError ? 'Login Required' : 'Unable to Load Notes'}</CardTitle>
+        <CardTitle className='text-2xl font-bold tracking-tight text-destructive '>{isAuthError ? 'Login Required' : 'Unable to Load Notes'}</CardTitle>
 
-        <CardDescription className='text-base leading-relaxed px-4'>
+        <CardDescription className='text-base leading-relaxed px-4 text-destructive'>
           {isAuthError ? 'Please sign in to access and manage your notes securely.' : getNotesErrorMessage()}
         </CardDescription>
       </CardHeader>
@@ -74,7 +75,7 @@ const NotesError: React.FC<NotesErrorProps> = ({ error, retryAction, isLoading =
       <CardContent>
         <div className='mx-auto w-64 h-64'>
           <Image
-            src={isAuthError ? '/images/not-found.svg' : '/images/error.png'}
+            src={isAuthError ? '/images/not-found.svg' : '/images/error.svg'}
             alt='Error illustration'
             width={256}
             height={256}
@@ -113,6 +114,7 @@ const NotesError: React.FC<NotesErrorProps> = ({ error, retryAction, isLoading =
           {isAuthError && (
             <Button
               size='lg'
+              variant={'destructive'}
               className='group w-full gap-2 text-base shadow-md hover:shadow-lg transition-all'
               onClick={() => {
                 navigate('/login');

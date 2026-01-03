@@ -69,24 +69,28 @@ export const MOBILE_NAV_ITEMS_NOT_LOGIN: NavItem[] = [
   },
 ];
 
-export const NOTES_SIDEBAR_NAV_ITEMS = [
-  {
-    name: 'Notes',
-    path: '/notes',
-    icon: FaNoteSticky,
-  },
-  {
-    name: 'Favourite',
-    path: '/notes/favourite',
-    icon: AiFillHeart,
-  },
+export const notesSideBarData =()=>{
+  return [
+    {
+      name: 'Notes',
+      path: '/notes',
+      icon: FaNoteSticky,
+    },
+    {
+      name: 'Favourite',
+      path: '/notes/favourite',
+      icon: AiFillHeart,
+      requiresAuth: true,
+    },
 
-  {
-    name: 'Settings',
-    path: '/user',
-    icon: AiFillSetting,
-  },
-];
+    {
+      name: 'Settings',
+      path: '/user',
+      icon: AiFillSetting,
+      requiresAuth: true,
+    },
+  ];
+}
 
 export const TABS = [
   { id: 'profile', label: 'Profile', icon: <User className='h-4 w-4' /> },

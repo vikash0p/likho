@@ -7,6 +7,7 @@ import useNavigationHook from '@/src/store/hooks/useNavigationHook';
 import { cn } from '@/lib/utils';
 
 const UserNotFound = () => {
+  
   const { navigate,router } = useNavigationHook();
 
   return (

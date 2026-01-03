@@ -1,4 +1,4 @@
-import UserContainer from "@/components/container/UserContainer";
+import UserContainer from '@/components/container/UserContainer';
 
 const UserPage = () => {
   return <UserContainer />;
