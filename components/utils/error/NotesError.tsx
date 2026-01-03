@@ -56,7 +56,7 @@ const NotesError: React.FC<NotesErrorProps> = ({ error, retryAction, isLoading =
       aria-live='assertive'
       className={cn(
         'mx-auto w-full max-w-sm text-center mt-10  ',
-        'bg-gradient-to-b from-background/80 to-background/40',
+        'bg-linear-to-b from-background/80 to-background/40',
         'backdrop-blur-sm border-2 border-dashed border-destructive/30 animate-fade-in',
       )}>
       <CardHeader className='space-y-4'>

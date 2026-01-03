@@ -26,7 +26,7 @@ const NotesNotFound: React.FC<NotesNotFoundProps> = ({ isLoading = false }) => {
       aria-live='polite'
       className={cn(
         'mx-auto w-full max-w-sm text-center p-6 mt-10',
-        'bg-gradient-to-b from-background/80 to-background/40',
+        'bg-linear-to-b from-background/80 to-background/40',
         'backdrop-blur-sm border-2 border-dashed border-muted-foreground/20 rounded-xl animate-fade-in',
       )}>
       {/* Icon */}
