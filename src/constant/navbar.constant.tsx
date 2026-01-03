@@ -3,6 +3,7 @@ import { AiFillHeart, AiFillSetting, TiHome, FaPlus, User, Palette } from '@/src
 import { FaRegistered } from 'react-icons/fa6';
 import { RiLoginCircleFill } from 'react-icons/ri';
 import type { IconType } from 'react-icons';
+import { MdPushPin } from 'react-icons/md';
 
 export interface NavItem {
   name: string;
@@ -82,6 +83,13 @@ export const notesSideBarData =()=>{
       icon: AiFillHeart,
       requiresAuth: true,
     },
+    {
+      name:"Pinned",
+      path:"/notes/pinned",
+      icon:MdPushPin,
+      requiresAuth: true
+
+    },
 
     {
       name: 'Settings',
@@ -93,6 +101,6 @@ export const notesSideBarData =()=>{
 }
 
 export const TABS = [
-  { id: 'profile', label: 'Profile', icon: <User className='h-4 w-4' /> },
-  { id: 'theme', label: 'Theme', icon: <Palette className='h-4 w-4' /> },
+  { id: 'profile', label: 'Profile', icon: <User className='w-4 h-4' /> },
+  { id: 'theme', label: 'Theme', icon: <Palette className='w-4 h-4' /> },
 ];

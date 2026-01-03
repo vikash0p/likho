@@ -20,6 +20,11 @@ export const favouritesTag = (userId: string) => ({
   id: `FAV-${userId}`,
 });
 
+export const pinnedTag = (userId: string) => ({
+  type: NOTES_TAG,
+  id: `PIN-${userId}`,
+});
+
 export const searchTag = (userId: string) => ({
   type: NOTES_TAG,
   id: `SEARCH-${userId}`,

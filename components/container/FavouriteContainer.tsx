@@ -11,7 +11,9 @@ import FavouriteNotesNotFound from "../utils/not-found/FavouriteNotesNotFound";
 const FavouriteContainer = () => {
   const {user}=useUser();
   const userId=user?.user._id as string
-  const { data: favouriteData, isLoading, isSuccess, isError,  } = useGetAllFavouriteNotesQuery(userId);
+  const { data: favouriteData, isLoading, isSuccess, isError,  } = useGetAllFavouriteNotesQuery(userId,{
+    refetchOnMountOrArgChange: true,
+  });
 
   const favouriteNotes = isSuccess && favouriteData ? favouriteData.data : [];
 

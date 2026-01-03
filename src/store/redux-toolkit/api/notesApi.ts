@@ -1,7 +1,7 @@
 import type * as notesTypes from '@/src/types/notes.types';
 import { baseApi } from './baseApi';
 import { buildQuery } from '../utils/buildQuery';
-import { favouritesTag, foldersTag, noteTag, notesListTag, searchTag } from '../tags/notesTags';
+import { favouritesTag, foldersTag, noteTag, notesListTag, searchTag, pinnedTag } from '../tags/notesTags';
 
 export const notesApi = baseApi.injectEndpoints({
   endpoints: builder => ({
@@ -20,10 +20,9 @@ export const notesApi = baseApi.injectEndpoints({
       invalidatesTags: (_, __, { userId }) => [notesListTag(userId), foldersTag(userId)],
     }),
 
-
     getNotesByUserId: builder.query<notesTypes.IPaginatedNotesResponse, notesTypes.IGetNotesArgs>({
       query: ({ userId, folder, isPinned, isFavourite, page = 1, limit = 20 }) => ({
-        url: `/notes/user/${userId}${buildQuery({   folder,   isPinned,   isFavourite,   page,   limit, })}`,
+        url: `/notes/user/${userId}${buildQuery({ folder, isPinned, isFavourite, page, limit })}`,
         method: 'GET',
       }),
 
@@ -32,7 +31,6 @@ export const notesApi = baseApi.injectEndpoints({
       providesTags: (result, _, { userId }) => (result ? [notesListTag(userId), ...result.data.map(note => noteTag(note._id))] : [notesListTag(userId)]),
     }),
 
-
     getNoteById: builder.query<notesTypes.ISingleNoteResponse, string>({
       query: id => ({
         url: `/notes/${id}`,
@@ -40,7 +38,6 @@ export const notesApi = baseApi.injectEndpoints({
       }),
       providesTags: (_, __, id) => [noteTag(id)],
     }),
-
 
     updateNote: builder.mutation<
       notesTypes.ISingleNoteResponse,
@@ -58,7 +55,6 @@ export const notesApi = baseApi.injectEndpoints({
       invalidatesTags: (_, __, { id, userId }) => [noteTag(id), ...(userId ? [notesListTag(userId)] : [])],
     }),
 
-
     deleteNote: builder.mutation<{ success: boolean; message: string }, { id: string; userId?: string }>({
       query: ({ id }) => ({
         url: `/notes/${id}`,
@@ -67,13 +63,12 @@ export const notesApi = baseApi.injectEndpoints({
       invalidatesTags: (_, __, { id, userId }) => [noteTag(id), ...(userId ? [notesListTag(userId)] : [])],
     }),
 
-
     togglePin: builder.mutation<notesTypes.ISingleNoteResponse, { id: string; userId?: string }>({
       query: ({ id }) => ({
         url: `/notes/${id}/pin`,
         method: 'PATCH',
       }),
-      invalidatesTags: (_, __, { id, userId }) => [noteTag(id), ...(userId ? [notesListTag(userId)] : [])],
+      invalidatesTags: (_, __, { id, userId }) => [noteTag(id), ...(userId ? [notesListTag(userId), pinnedTag(userId)] : [])],
     }),
 
     toggleFavourite: builder.mutation<notesTypes.ISingleNoteResponse, { id: string; userId?: string }>({
@@ -81,9 +76,8 @@ export const notesApi = baseApi.injectEndpoints({
         url: `/notes/${id}/favourite`,
         method: 'PATCH',
       }),
-      invalidatesTags: (_, __, { id, userId }) => [noteTag(id), ...(userId ? [notesListTag(userId)] : [])],
+      invalidatesTags: (_, __, { id, userId }) => [noteTag(id), ...(userId ? [notesListTag(userId), favouritesTag(userId)] : [])],
     }),
-
 
     moveToFolder: builder.mutation<notesTypes.ISingleNoteResponse, { id: string; folder: string; userId?: string }>({
       query: ({ id, folder }) => ({
@@ -94,7 +88,6 @@ export const notesApi = baseApi.injectEndpoints({
       invalidatesTags: (_, __, { id, userId }) => [noteTag(id), ...(userId ? [notesListTag(userId)] : [])],
     }),
 
-
     getAllFoldersByUserId: builder.query<notesTypes.IUniqueFoldersResponse, string>({
       query: userId => ({
         url: `/notes/user/${userId}/folders`,
@@ -102,7 +95,6 @@ export const notesApi = baseApi.injectEndpoints({
       }),
       providesTags: (_, __, userId) => [foldersTag(userId)],
     }),
-
 
     getAllFavouriteNotes: builder.query<notesTypes.INotesListResponse, string>({
       query: userId => ({
@@ -112,6 +104,13 @@ export const notesApi = baseApi.injectEndpoints({
       providesTags: (_, __, userId) => [favouritesTag(userId)],
     }),
 
+    getAllPinnedNotes: builder.query<notesTypes.INotesListResponse, string>({
+      query: userId => ({
+        url: `/notes/user/${userId}/pinned`,
+        method: 'GET',
+      }),
+      providesTags: (_, __, userId) => [pinnedTag(userId)],
+    }),
 
     searchNotes: builder.query<notesTypes.IPaginatedNotesResponse, notesTypes.ISearchNotesArgs>({
       query: ({ userId, keyword, folder, isPinned, isFavourite, page = 1, limit = 20 }) => ({
@@ -130,12 +129,11 @@ export const notesApi = baseApi.injectEndpoints({
   }),
 });
 
-
-
 export const {
   useCreateNoteMutation,
   useDeleteNoteMutation,
   useGetAllFavouriteNotesQuery,
+  useGetAllPinnedNotesQuery,
   useGetAllFoldersByUserIdQuery,
   useGetNoteByIdQuery,
   useGetNotesByUserIdQuery,
@@ -145,4 +143,3 @@ export const {
   useTogglePinMutation,
   useUpdateNoteMutation,
 } = notesApi;
-
