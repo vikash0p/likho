@@ -1,18 +1,18 @@
-import React from 'react'
-
+import SingleContainer from '@/components/container/SingleContainer';
 
 interface SingleNotesProps {
-   params: Promise<{
-    singleNotes: string
-   }>
+  params: Promise<{ singleNotes: string }>;
 }
 
-const SingleNotes:React.FC<SingleNotesProps> =  async ({params}) => {
-  const { singleNotes } = await params
-  console.log("🚀 ~ page.tsx:12 ~ singleNotes:", singleNotes);
+const SingleNotes: React.FC<SingleNotesProps> = async ({ params }) => {
+  const { singleNotes } = await params;
+
+
   return (
-    <div>SingleNotes {singleNotes} </div>
-  )
-}
+    <div>
+      <SingleContainer />
+    </div>
+  );
+};
 
-export default SingleNotes
+export default SingleNotes;
