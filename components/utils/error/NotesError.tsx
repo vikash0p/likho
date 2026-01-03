@@ -25,7 +25,6 @@ const NotesError: React.FC<NotesErrorProps> = ({ error, retryAction, isLoading =
   const { isAuthenticated, isLoading: userLoading } = useUser();
 
   const isAuthError = !userLoading && !isAuthenticated;
-  // const isAuthError = false
 
   const handleRetry = async () => {
     if (!retryAction) return;

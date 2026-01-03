@@ -9,19 +9,9 @@ import NotesError from '../utils/error/NotesError';
 import { useNotes } from '@/src/store/hooks/useNotes';
 
 const NotesContainer = () => {
+  const { isLoading, isSuccess, isError, notes } = useNotes();
 
-  const { isLoading, isFetching, isSuccess, isError, notes } = useNotes();
-
-
-  const isInitialLoading = isLoading || isFetching;
-
-
-
-
-  if (isError) {
-    return <NotesError />;
-  }
-  if (isInitialLoading) {
+  if (isLoading ) {
     return (
       <section className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
         <NotesLoading />
@@ -29,6 +19,9 @@ const NotesContainer = () => {
     );
   }
 
+  if (isError) {
+    return <NotesError />;
+  }
   if (isSuccess && notes.length === 0) {
     return <NotesNotFound />;
   }
