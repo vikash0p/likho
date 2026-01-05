@@ -1,10 +1,6 @@
 'use client';
-
-/** biome-ignore-all lint/suspicious/noArrayIndexKey: <ignore> */
-
 import { useState, useRef, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { ChevronDown, Folder, FolderOpen, Plus } from 'lucide-react';
+import { ChevronDown, Folder, FolderOpen } from '@/src/assets/icons';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
@@ -12,7 +8,7 @@ import { useGetAllFoldersByUserIdQuery } from '@/src/store/redux-toolkit/api/not
 import { useNotesFilterStore } from '@/src/store/zustand/useNotesFilterStore';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 import { Skeleton } from '@/components/ui/skeleton';
-import {useNavigationHook} from '@/src/store/hooks';
+import { useNavigationHook } from '@/src/store/hooks';
 
 const NotesFolderDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,7 +16,7 @@ const NotesFolderDropdown = () => {
 
   const { userId } = useUser();
   const { data: foldersData, isLoading } = useGetAllFoldersByUserIdQuery(userId);
-  const { setFolder, setPage, selectedFolder, } = useNotesFilterStore();
+  const { setFolder, setPage, selectedFolder } = useNotesFilterStore();
   const { router } = useNavigationHook();
 
   useEffect(() => {
@@ -46,14 +42,13 @@ const NotesFolderDropdown = () => {
   if (isLoading) {
     return (
       <div className='w-full'>
-        <Skeleton className='h-10 w-full' />
+        <Skeleton className='w-full h-10' />
       </div>
     );
   }
 
   return (
     <div className='relative w-full' ref={dropdownRef}>
-      {/* Trigger Button */}
       <button
         type='button'
         onClick={() => setIsOpen(!isOpen)}
@@ -63,20 +58,19 @@ const NotesFolderDropdown = () => {
           'transition-all duration-200 focus:outline-none ',
           'text-sm',
         )}>
-        <div className='flex items-center gap-2 flex-1 min-w-0'>
+        <div className='flex items-center flex-1 min-w-0 gap-2'>
           {selectedFolder === 'All Notes' ? (
-            <FolderOpen className='h-4 w-4 text-primary-foreground ' />
+            <FolderOpen className='w-4 h-4 text-primary-foreground ' />
           ) : (
-            <Folder className='h-4 w-4 text-primary-foreground ' />
+            <Folder className='w-4 h-4 text-primary-foreground ' />
           )}
-          <span className='truncate text-left'>{selectedFolder || 'All Notes'}</span>
+          <span className='text-left truncate'>{selectedFolder || 'All Notes'}</span>
         </div>
-        <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.2 }} className=' ml-2'>
-          <ChevronDown className='h-4 w-4 text-muted-foreground' />
+        <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.2 }} className='ml-2 '>
+          <ChevronDown className='w-4 h-4 text-muted-foreground' />
         </motion.div>
       </button>
 
-      {/* Dropdown Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -84,9 +78,9 @@ const NotesFolderDropdown = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.15 }}
-            className='absolute top-full left-0 right-0 mt-1 z-50 bg-muted border rounded-md shadow-lg '>
+            className='absolute left-0 right-0 z-50 mt-1 border rounded-md shadow-lg top-full bg-muted '>
             {/* Folder List */}
-            <div className='py-1 max-h-64 overflow-y-auto scrollbar-hide'>
+            <div className='py-1 overflow-y-auto max-h-64 scrollbar-hide'>
               {folderList.map((folder, index) => (
                 <motion.button
                   key={folder}
@@ -101,11 +95,11 @@ const NotesFolderDropdown = () => {
                   )}
                   onClick={() => handleFolderSelect(folder)}>
                   {folder === 'All Notes' ? (
-                    <FolderOpen className='h-4 w-4 text-primary-foreground ' />
+                    <FolderOpen className='w-4 h-4 text-primary-foreground ' />
                   ) : (
-                    <Folder className='h-4 w-4 text-primary-foreground ' />
+                    <Folder className='w-4 h-4 text-primary-foreground ' />
                   )}
-                  <span className='truncate flex-1'>{folder}</span>
+                  <span className='flex-1 truncate'>{folder}</span>
                 </motion.button>
               ))}
             </div>

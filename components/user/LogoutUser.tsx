@@ -1,20 +1,20 @@
 'use client';
 
+import { LogOut } from '@/src/assets/icons';
 import { Button } from '@/components/ui/button';
-import { useRouter } from 'next/navigation';
 import { useAppToast } from '@/src/store/hooks/useAppToast';
-import { useLogoutUserMutation } from '@/src/store/redux-toolkit/api/userApi';
 import { useAppDispatch } from '@/src/store/redux-toolkit/hooks';
+import { useLogoutUserMutation } from '@/src/store/redux-toolkit/api/userApi';
+import { resetState } from '@/src/store/redux-toolkit/api/baseApi';
 import { clearUser } from '@/src/store/redux-toolkit/slices/userSlice';
-import { LogOut } from "lucide-react";
-import { resetState } from "@/src/store/redux-toolkit/api/baseApi";
+import { useNavigationHook } from "@/src/store/hooks";
+
 
 const LogoutUser = () => {
 
-  const router = useRouter();
+  const {router}=useNavigationHook();
   const dispatch = useAppDispatch();
   const { showToast } = useAppToast();
-
   const [logoutUser, { isLoading }] = useLogoutUserMutation();
 
   const handleLogout = async () => {

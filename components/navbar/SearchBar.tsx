@@ -1,22 +1,19 @@
 'use client';
 
 import { useId } from 'react';
-import { useRouter } from 'next/navigation';
-import { Search } from 'lucide-react';
-
+import { Search } from '@/src/assets/icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-
 import { useSearchState } from '@/src/store/zustand/useSearchState';
 import { useNotes } from '@/src/store/hooks/useNotes';
 import clsx from 'clsx';
+import { useNavigationHook } from '@/src/store/hooks';
 
 const SearchBar = () => {
   const id = useId();
-  const router = useRouter();
-
-  const { search, setSearch, } = useSearchState();
+  const { router } = useNavigationHook();
+  const { search, setSearch } = useSearchState();
   const { notes } = useNotes();
 
   const isDisabled = !search && notes.length === 0;
@@ -40,7 +37,6 @@ const SearchBar = () => {
             'flex rounded-md shadow-xs transition-all',
             !isDisabled && 'focus-within:ring-1 focus-within:ring-primary/40 focus-within:border-primary',
           )}>
-          {/* Input */}
           <Input
             id={id}
             type='search'
@@ -54,8 +50,6 @@ const SearchBar = () => {
               isDisabled && 'cursor-not-allowed opacity-60',
             )}
           />
-
-          {/* Button */}
           <Button
             type='submit'
             disabled={isDisabled}
@@ -63,7 +57,7 @@ const SearchBar = () => {
               'rounded-l-none px-8 sm:w-14 gap-1',
               isDisabled ? 'bg-muted text-muted-foreground' : 'bg-primary text-primary-foreground hover:bg-primary/90',
             )}>
-            <Search className='h-4 w-4' />
+            <Search className='w-4 h-4' />
           </Button>
         </div>
       </form>

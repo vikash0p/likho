@@ -1,10 +1,9 @@
 'use client';
 
-import { Search, Sparkles, Filter, Clock, Zap } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState,  } from 'react';
+import { Search, Sparkles, Filter, Clock, Zap } from '@/src/assets/icons';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 
 interface SearchEmptyStateProps {
   recentSearches: string[];
@@ -18,22 +17,20 @@ export const SearchEmptyState = ({ recentSearches, onSearchClick, onClearRecent 
   return (
     <div className='min-h-[70vh] px-4 py-8'>
       <div className='max-w-4xl mx-auto'>
-        {/* Header */}
-        <div className='text-center mb-10'>
+        <div className='mb-10 text-center'>
           <div className='relative inline-block mb-4'>
-            <Search className='h-12 w-12 text-primary relative' />
+            <Search className='relative w-12 h-12 text-primary' />
           </div>
-          <h1 className='text-2xl sm:text-3xl font-bold mb-3'>Search Your Notes</h1>
-          <p className='text-muted-foreground max-w-md mx-auto'>Type in the search bar above to find notes by title, content, or tags</p>
+          <h1 className='mb-3 text-2xl font-bold sm:text-3xl'>Search Your Notes</h1>
+          <p className='max-w-md mx-auto text-muted-foreground'>Type in the search bar above to find notes by title, content, or tags</p>
         </div>
 
-        {/* Search Tips */}
         {showTips && (
           <Card className='mb-8'>
             <CardHeader className='pb-3'>
               <div className='flex items-center justify-between'>
                 <div className='flex items-center gap-2'>
-                  <Sparkles className='h-5 w-5 text-primary' />
+                  <Sparkles className='w-5 h-5 text-primary' />
                   <CardTitle className='text-base'>Search Tips</CardTitle>
                 </div>
                 <Button variant='ghost' size='sm' onClick={() => setShowTips(false)} className='text-muted-foreground hover:text-foreground'>
@@ -43,13 +40,13 @@ export const SearchEmptyState = ({ recentSearches, onSearchClick, onClearRecent 
               <CardDescription>Make the most out of your search experience</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+              <div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
                 <Card className='bg-secondary/50'>
                   <CardContent className='pt-6'>
                     <div className='flex items-start gap-3'>
-                      <Zap className='h-4 w-4 text-amber-500 mt-1 flex-shrink-0' />
+                      <Zap className='w-4 h-4 mt-1 shrink-0 text-amber-500' />
                       <div>
-                        <p className='font-medium text-sm'>Quick Search</p>
+                        <p className='text-sm font-medium'>Quick Search</p>
                         <p className='text-xs text-muted-foreground'>Search by keywords, phrases, or partial matches</p>
                       </div>
                     </div>
@@ -58,9 +55,9 @@ export const SearchEmptyState = ({ recentSearches, onSearchClick, onClearRecent 
                 <Card className='bg-secondary/50'>
                   <CardContent className='pt-6'>
                     <div className='flex items-start gap-3'>
-                      <Filter className='h-4 w-4 text-purple-500 mt-1 flex-shrink-0' />
+                      <Filter className='w-4 h-4 mt-1 text-purple-500 shrink-0' />
                       <div>
-                        <p className='font-medium text-sm'>Filter Results</p>
+                        <p className='text-sm font-medium'>Filter Results</p>
                         <p className='text-xs text-muted-foreground'>Use quotes for exact matches</p>
                       </div>
                     </div>
@@ -71,12 +68,11 @@ export const SearchEmptyState = ({ recentSearches, onSearchClick, onClearRecent 
           </Card>
         )}
 
-        {/* Recent Searches */}
         {recentSearches.length > 0 && (
           <Card className='mb-8'>
             <CardHeader className='pb-3'>
               <div className='flex items-center gap-2'>
-                <Clock className='h-5 w-5 text-muted-foreground' />
+                <Clock className='w-5 h-5 text-muted-foreground' />
                 <CardTitle className='text-base'>Recent Searches</CardTitle>
               </div>
             </CardHeader>
@@ -85,7 +81,7 @@ export const SearchEmptyState = ({ recentSearches, onSearchClick, onClearRecent 
                 {recentSearches.map((term, index) => (
                   // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
 <Button key={index} variant='outline' size='sm' onClick={() => onSearchClick?.(term)} className='rounded-full'>
-                    <Search className='h-3 w-3 mr-2' />
+                    <Search className='w-3 h-3 mr-2' />
                     {term}
                   </Button>
                 ))}
@@ -97,11 +93,10 @@ export const SearchEmptyState = ({ recentSearches, onSearchClick, onClearRecent 
           </Card>
         )}
 
-        {/* Features Grid */}
-        <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
+        <div className='grid grid-cols-1 gap-6 md:grid-cols-3'>
           <Card>
             <CardHeader>
-              <Search className='h-6 w-6 text-primary mb-2' />
+              <Search className='w-6 h-6 mb-2 text-primary' />
               <CardTitle className='text-base'>Full Text Search</CardTitle>
             </CardHeader>
             <CardContent>
@@ -110,7 +105,7 @@ export const SearchEmptyState = ({ recentSearches, onSearchClick, onClearRecent 
           </Card>
           <Card>
             <CardHeader>
-              <Filter className='h-6 w-6 text-primary mb-2' />
+              <Filter className='w-6 h-6 mb-2 text-primary' />
               <CardTitle className='text-base'>Smart Filtering</CardTitle>
             </CardHeader>
             <CardContent>
@@ -119,7 +114,7 @@ export const SearchEmptyState = ({ recentSearches, onSearchClick, onClearRecent 
           </Card>
           <Card>
             <CardHeader>
-              <Zap className='h-6 w-6 text-primary mb-2' />
+              <Zap className='w-6 h-6 mb-2 text-primary' />
               <CardTitle className='text-base'>Instant Results</CardTitle>
             </CardHeader>
             <CardContent>

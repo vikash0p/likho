@@ -1,13 +1,13 @@
 'use client';
 import { useState } from 'react';
-import { useDeleteUserMutation } from '@/src/store/redux-toolkit/api/userApi';
-import { Button } from '../ui/button';
-import { useAppToast } from '@/src/store/hooks/useAppToast';
 import { useRouter } from 'next/navigation';
+import { AlertTriangle, Eye, EyeOff, Loader2, Lock } from '@/src/assets/icons';
+import { Button } from '../ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { AlertTriangle, Loader2, Lock, Eye, EyeOff,  } from 'lucide-react';
-import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { useAppToast } from '@/src/store/hooks/useAppToast';
+import { useDeleteUserMutation } from '@/src/store/redux-toolkit/api/userApi';
 
 const DeleteUser = () => {
   const [password, setPassword] = useState('');
@@ -18,7 +18,6 @@ const DeleteUser = () => {
   const router = useRouter();
 
   const deleteUserHandler = async () => {
-    // Validate password is entered
     if (!password.trim()) {
       setShowPasswordError(true);
       showToast('Please enter your password to confirm deletion', 'error');
@@ -26,14 +25,10 @@ const DeleteUser = () => {
     }
 
     try {
-      // Pass the password in the request body
       await deleteUser({ password }).unwrap();
       showToast('Account deleted successfully', 'success');
       router.replace('/register');
     } catch (error: any) {
-      console.log('🚀 ~ DeleteUser.tsx:28 ~ error:', error);
-
-      // Handle specific error cases
       if (error?.data?.message?.toLowerCase().includes('password') || error?.status === 401) {
         showToast('Incorrect password. Please try again.', 'error');
         setShowPasswordError(true);
@@ -55,7 +50,6 @@ const DeleteUser = () => {
   };
 
   const handleCloseDialog = () => {
-    // Reset form when dialog closes
     setPassword('');
     setShowPassword(false);
     setShowPasswordError(false);
@@ -70,9 +64,7 @@ const DeleteUser = () => {
   return (
     <Dialog onOpenChange={open => !open && handleCloseDialog()}>
       <DialogTrigger asChild>
-        <Button variant='destructive'>
-          Delete Account
-        </Button>
+        <Button variant='destructive'>Delete Account</Button>
       </DialogTrigger>
 
       <DialogContent className='sm:max-w-md'>

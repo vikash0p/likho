@@ -1,16 +1,13 @@
-/** biome-ignore-all assist/source/organizeImports: <ignore> */
 'use client';
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Calendar, } from 'lucide-react';
-import type { INote } from '@/src/types/notes.types';
-import { formatDate } from '@/src/utils/formatDate';
-import { useCardBackgroundColor } from '@/src/store/hooks/useCardBackgroundColor';
 import Link from 'next/link';
-import PinnedButton from '@/components/notes/PinnedButton';
+import type { INote } from '@/src/types/notes.types';
+import { Calendar, MdEditSquare } from '@/src/assets/icons';
+import { formatDate } from '@/src/utils/formatDate';
+import { useCardBackgroundColor, useNavigationHook } from '@/src/store/hooks';
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import DeleteButton from '@/components/notes/DeleteButton';
 import FavouriteButton from '@/components/notes/FavouriteButton';
-import {useNavigationHook} from '@/src/store/hooks';
-import DeleteButton from "@/components/notes/DeleteButton";
-import { MdEditSquare } from "react-icons/md";
+import PinnedButton from '@/components/notes/PinnedButton';
 
 interface NotesCardProps {
   note: INote;
@@ -18,9 +15,10 @@ interface NotesCardProps {
 }
 
 const NotesCard: React.FC<NotesCardProps> = ({ note, index }) => {
+
   const { cardBackgroundColor } = useCardBackgroundColor({ index });
   const { pathname } = useNavigationHook();
-  console.log("🚀 ~ NotesCard.tsx:25 ~ pathname:", pathname);
+
   return (
     <Card
       className='relative cursor-pointer shadow-md transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl

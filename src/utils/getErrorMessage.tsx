@@ -21,3 +21,9 @@ export const getErrorMessage = (error: unknown, fallback = 'Something went wrong
 
   return fallback;
 };
+
+
+// const err = error as { data?: { message?: string }; message?: string };
+// console.log('🚀 ~ RegisterForm.tsx:73 ~ err:', err);
+// const errMessage = err?.data?.message || err?.message || 'Something went wrong. Please try again.';
+// console.log('🚀 ~ RegisterForm.tsx:74 ~ errMessage:', errMessage);

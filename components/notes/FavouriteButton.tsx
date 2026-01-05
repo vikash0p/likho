@@ -1,11 +1,10 @@
 'use client';
-
 import React from 'react';
-import { Star } from 'lucide-react';
-import { FaStar } from 'react-icons/fa6';
-
+import { Star, FaStar} from '@/src/assets/icons';
 import { useToggleFavouriteMutation } from '@/src/store/redux-toolkit/api/notesApi';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
+import { useAppToast } from "@/src/store/hooks";
+import { getErrorMessage } from "@/src/utils";
 
 interface FavouriteButtonProps {
   isFavourite: boolean;
@@ -14,16 +13,17 @@ interface FavouriteButtonProps {
 
 const FavouriteButton: React.FC<FavouriteButtonProps> = ({ isFavourite, id }) => {
   const { userId } = useUser();
-
   const [toggleFavourite, { isLoading }] = useToggleFavouriteMutation();
+  const {showToast}=useAppToast();
 
   const favouriteHandler = async () => {
     if (!id) return;
-
     try {
       await toggleFavourite({ id, userId }).unwrap();
+      showToast('Note favourited successfully', 'success');
+
     } catch (error) {
-      console.error('Failed to toggle favourite', error);
+      showToast(getErrorMessage(error), 'error');
     }
   };
 

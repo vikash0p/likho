@@ -4,17 +4,23 @@ import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardAction } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
-import { Eye, EyeOff } from 'lucide-react';
-import { useRegisterStore } from '@/src/store/zustand/useRegisterStore';
-import { validateRegister } from '@/src/utils/validators';
-import { useAppToast } from '@/src/store/hooks/useAppToast';
+import { Eye, EyeOff } from '@/src/assets/icons';
+import { validateRegister, getErrorMessage } from '@/src/utils';
+import { useAppToast, useNavigationHook } from '@/src/store/hooks';
 import { useRegisterUserMutation } from '@/src/store/redux-toolkit/api/userApi';
-import { useRouter } from 'next/navigation';
-import { ReusableLabelWithStar } from "@/components/reusable/ReusableLabelWithStar";
+import { ReusableLabelWithStar } from '@/components/reusable/ReusableLabelWithStar';
+import { useRegisterStore } from '@/src/store/zustand/useRegisterStore';
+import { useUser } from "@/src/store/redux-toolkit/hooks";
+import UserExistCard from "../card/UserExistCard";
+const RegisterForm = () => {
 
-export default function RegisterForm() {
-  const router = useRouter();
+  const { router } = useNavigationHook();
   const [registerUser, { isLoading, data }] = useRegisterUserMutation();
+
+  const {isAuthenticated}=useUser();
+
+
+
 
   const {
     name,
@@ -40,24 +46,19 @@ export default function RegisterForm() {
     confirmPassword,
   });
 
+    if (isAuthenticated) return <UserExistCard />;
+
+
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
     if (!valid) {
       showToast(errors[0], 'error');
       return;
     }
-
     try {
-      const payload = {
-        name,
-        email,
-        password,
-        confirmPassword,
-      };
+      const payload = { name, email, password, confirmPassword };
 
       const res = await registerUser(payload).unwrap();
-      console.log('🚀 ~ RegisterForm.tsx:61 ~ res:', res);
 
       if (res.success) {
         showToast(res.message, 'success');
@@ -67,11 +68,7 @@ export default function RegisterForm() {
         showToast(res.message, 'error');
       }
     } catch (error) {
-      const err = error as { data?: { message?: string }; message?: string };
-      console.log('🚀 ~ RegisterForm.tsx:73 ~ err:', err);
-      const errMessage = err?.data?.message || err?.message || 'Something went wrong. Please try again.';
-      console.log('🚀 ~ RegisterForm.tsx:74 ~ errMessage:', errMessage);
-      showToast(errMessage, 'error');
+      showToast(getErrorMessage(error), 'error');
     }
   };
 
@@ -90,19 +87,15 @@ export default function RegisterForm() {
 
       <CardContent>
         <form onSubmit={onSubmit} className='flex flex-col gap-6'>
-          {/* Name */}
           <div className='grid gap-2'>
             <ReusableLabelWithStar label='Name' htmlFor='name' required />
             <Input id='name' value={name} onChange={e => setName(e.target.value)} placeholder='Your full name' autoComplete='name' />
           </div>
-
-          {/* Email */}
+          ={' '}
           <div className='grid gap-2'>
             <ReusableLabelWithStar label='Email' htmlFor='email' required />
             <Input id='email' type='email' value={email} onChange={e => setEmail(e.target.value)} placeholder='Enter your email' autoComplete='email' />
           </div>
-
-          {/* Password */}
           <div className='relative grid gap-2'>
             <ReusableLabelWithStar label='Password' htmlFor='password' required />
 
@@ -120,8 +113,6 @@ export default function RegisterForm() {
               </button>
             </div>
           </div>
-
-          {/* Confirm Password */}
           <div className='relative grid gap-2'>
             <ReusableLabelWithStar label='Confirm Password' htmlFor='confirmPassword' required />
             <div className='relative'>
@@ -147,7 +138,6 @@ export default function RegisterForm() {
             </div>
             <p className='text-xs text-muted-foreground'>Please type your password (pasting and cutting are disabled)</p>
           </div>
-
           <Button type='submit' className='w-full cursor-pointer ' disabled={isLoading}>
             {isLoading ? 'Register...' : 'Register'}
           </Button>
@@ -157,4 +147,6 @@ export default function RegisterForm() {
       <CardFooter />
     </Card>
   );
-}
+};
+
+export default RegisterForm;

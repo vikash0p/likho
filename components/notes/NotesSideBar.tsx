@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { Plus } from 'lucide-react';
+import { Plus } from '@/src/assets/icons';
 
 import {
   Sidebar,
@@ -40,12 +40,11 @@ export default function NotesSideBar() {
   return (
     <Sidebar>
       <SidebarContent>
-        {/* TOP */}
         <SidebarGroup>
           <SidebarGroupLabel>
-            <div className='flex w-full items-center justify-between'>
+            <div className='flex items-center justify-between w-full'>
               <Link href='/'>
-                <Image src='/images/logo.png' alt='logo' width={100} height={100} className='h-auto w-16 sm:w-20' />
+                <Image src='/images/logo.png' alt='logo' width={100} height={100} className='w-16 h-auto sm:w-20' />
               </Link>
               <SidebarTrigger className='lg:hidden' />
             </div>
@@ -72,14 +71,12 @@ export default function NotesSideBar() {
               })}
             </SidebarMenu>
 
-            {/* Folder Sidebar (only when logged in) */}
             {isAuthenticated && <NotesFolderSideBar />}
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {/* BOTTOM CTA */}
         {isAuthenticated && (
-          <div className='mt-auto px-3 pb-4'>
+          <div className='px-3 pb-4 mt-auto'>
             <Button asChild className='w-full gap-2'>
               <Link href='/notes/add'>
                 <Plus className='size-4' />

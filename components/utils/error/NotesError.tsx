@@ -4,7 +4,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
-import { AlertCircle, RefreshCcw, Loader2, ArrowRight, UserX } from 'lucide-react';
+import { AlertCircle, RefreshCcw, Loader2, ArrowRight, UserX } from '@/src/assets/icons';
 import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 import { SerializedError } from '@reduxjs/toolkit';
 import { useState } from 'react';
@@ -60,19 +60,19 @@ const NotesError: React.FC<NotesErrorProps> = ({ error, retryAction, isLoading =
         'backdrop-blur-sm border-2 border-dashed border-destructive/30 animate-fade-in',
       )}>
       <CardHeader className='space-y-4'>
-        <div className='mx-auto w-12 h-12 rounded-full flex items-center justify-center bg-destructive/10 text-destructive'>
-          {isAuthError ? <UserX className='h-6 w-6' /> : <AlertCircle className='h-6 w-6' />}
+        <div className='flex items-center justify-center w-12 h-12 mx-auto rounded-full bg-destructive/10 text-destructive'>
+          {isAuthError ? <UserX className='w-6 h-6' /> : <AlertCircle className='w-6 h-6' />}
         </div>
 
         <CardTitle className='text-2xl font-bold tracking-tight text-destructive '>{isAuthError ? 'Login Required' : 'Unable to Load Notes'}</CardTitle>
 
-        <CardDescription className='text-base leading-relaxed px-4 text-destructive'>
+        <CardDescription className='px-4 text-base leading-relaxed text-destructive'>
           {isAuthError ? 'Please sign in to access and manage your notes securely.' : getNotesErrorMessage()}
         </CardDescription>
       </CardHeader>
 
       <CardContent>
-        <div className='mx-auto w-64 h-64'>
+        <div className='w-64 h-64 mx-auto'>
           <Image
             src={isAuthError ? '/images/not-found.svg' : '/images/error.svg'}
             alt='Error illustration'
@@ -85,7 +85,7 @@ const NotesError: React.FC<NotesErrorProps> = ({ error, retryAction, isLoading =
       </CardContent>
 
       <CardFooter>
-        <div className='flex flex-col gap-5 w-full'>
+        <div className='flex flex-col w-full gap-5'>
           {/* Notes Retry Button (Only if user is logged in) */}
           {!isAuthError && retryAction && (
             <Button
@@ -93,16 +93,16 @@ const NotesError: React.FC<NotesErrorProps> = ({ error, retryAction, isLoading =
               size='lg'
               onClick={handleRetry}
               disabled={isRetrying || isLoading}
-              className='w-full gap-2 h-11 border-2'
+              className='w-full gap-2 border-2 h-11'
               aria-label='Retry loading notes'>
               {isRetrying ? (
                 <>
-                  <Loader2 className='h-4 w-4 animate-spin' />
+                  <Loader2 className='w-4 h-4 animate-spin' />
                   Retrying...
                 </>
               ) : (
                 <>
-                  <RefreshCcw className='h-4 w-4' />
+                  <RefreshCcw className='w-4 h-4' />
                   Try Again
                 </>
               )}
@@ -114,14 +114,14 @@ const NotesError: React.FC<NotesErrorProps> = ({ error, retryAction, isLoading =
             <Button
               size='lg'
               variant={'destructive'}
-              className='group w-full gap-2 text-base shadow-md hover:shadow-lg transition-all'
+              className='w-full gap-2 text-base transition-all shadow-md group hover:shadow-lg'
               onClick={() => {
                 navigate('/login');
                 router.refresh();
               }}
               aria-label='Login to your account'>
               Login
-              <ArrowRight className='h-4 w-4 transition-transform group-hover:translate-x-1' />
+              <ArrowRight className='w-4 h-4 transition-transform group-hover:translate-x-1' />
             </Button>
           )}
         </div>

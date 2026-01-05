@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { ChevronDown, Folder, FolderOpen, Plus, Check } from 'lucide-react';
+import { ChevronDown, Folder, FolderOpen, Plus, Check } from '@/src/assets/icons';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { useGetAllFoldersByUserIdQuery } from '@/src/store/redux-toolkit/api/notesApi';
@@ -62,7 +62,7 @@ const SingleFolderDropdown = () => {
   };
 
   if (isLoading) {
-    return <Skeleton className='h-10 w-full max-w-sm' />;
+    return <Skeleton className='w-full h-10 max-w-sm' />;
   }
 
   return (
@@ -89,7 +89,7 @@ const SingleFolderDropdown = () => {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className='absolute z-50 mt-2 w-full rounded-xl border bg-popover shadow-xl'>
+            className='absolute z-50 w-full mt-2 border shadow-xl rounded-xl bg-popover'>
             {/* SINGLE INPUT */}
             <div className='p-4 border-b'>
               <Input
@@ -109,12 +109,12 @@ const SingleFolderDropdown = () => {
                     }
                   }
                 }}
-                className='h-9 text-sm flex-1 bg-background focus-visible:ring-0 focus-visible:ring-offset-0 focus:border-primary focus:ring-primary'
+                className='flex-1 text-sm h-9 bg-background focus-visible:ring-0 focus-visible:ring-offset-0 focus:border-primary focus:ring-primary'
               />
             </div>
 
             {/* LIST */}
-            <div className='max-h-60 overflow-y-auto p-2 space-y-1'>
+            <div className='p-2 space-y-1 overflow-y-auto max-h-60'>
               {filteredFolders.map(item => (
                 <button
                   type='button'
@@ -135,13 +135,13 @@ const SingleFolderDropdown = () => {
 
               {/* CREATE ACTION */}
               {query && !exactMatch && (
-                <Button variant='ghost' className='w-full justify-start gap-2 text-sm' onClick={createFolder}>
+                <Button variant='ghost' className='justify-start w-full gap-2 text-sm' onClick={createFolder}>
                   <Plus className='w-4 h-4' />
                   Create “{query}”
                 </Button>
               )}
 
-              {!filteredFolders.length && !query && <p className='py-6 text-center text-sm text-muted-foreground'>No folders yet</p>}
+              {!filteredFolders.length && !query && <p className='py-6 text-sm text-center text-muted-foreground'>No folders yet</p>}
             </div>
           </motion.div>
         )}

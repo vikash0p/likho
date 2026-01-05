@@ -1,22 +1,24 @@
 'use client';
-import React from 'react';
-import { MdPushPin } from 'react-icons/md';
-import { Pin } from 'lucide-react';
+import { Pin,MdPushPin } from '@/src/assets/icons';
+import { useAppToast } from "@/src/store/hooks";
 import { useTogglePinMutation } from '@/src/store/redux-toolkit/api/notesApi';
 import { useUser } from "@/src/store/redux-toolkit/hooks";
+import { getErrorMessage } from "@/src/utils";
 
 const PinnedButton = ({ isPinned, id }: { isPinned: boolean; id: string }) => {
 
   const {userId}=useUser();
   const [togglePin, { isLoading }] = useTogglePinMutation();
+  const { showToast } = useAppToast();
 
   const PinToggleHandler = async () => {
     if (!id) return;
 
     try {
       await togglePin({ id, userId }).unwrap();
+      showToast('Note pinned successfully', 'success');
     } catch (error) {
-      console.error('Failed to toggle favourite', error);
+      showToast(getErrorMessage(error), 'error');
     }
   };
 

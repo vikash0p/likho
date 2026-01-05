@@ -1,21 +1,18 @@
 'use client';
-
 import React from 'react';
+import { Eye, EyeOff } from '@/src/assets/icons';
 import { Button } from '@/components/ui/button';
-import { DialogFooter, DialogClose } from '@/components/ui/dialog';
+import { DialogClose, DialogFooter } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Eye, EyeOff } from 'lucide-react';
-
+import { useAppToast } from '@/src/store/hooks/useAppToast';
+import { useNavigationHook } from '@/src/store/hooks';
 import { useEditAccountStore } from '@/src/store/zustand/useEditAccountStore';
 import { useUpdateUserMutation } from '@/src/store/redux-toolkit/api/userApi';
-import { useAppToast } from '@/src/store/hooks/useAppToast';
-useUser;
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 import { ReusableLabelWithStar } from '../reusable/ReusableLabelWithStar';
-import { useRouter } from 'next/navigation';
 
-/* ---------- Component ---------- */
+
 export const EditUserPassword = () => {
   const {
     name,
@@ -40,7 +37,7 @@ export const EditUserPassword = () => {
 
   const { showToast } = useAppToast();
   const [updateUser, { isLoading }] = useUpdateUserMutation();
-  const router = useRouter();
+  const { router } = useNavigationHook();
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -67,19 +64,16 @@ export const EditUserPassword = () => {
 
   return (
     <form onSubmit={onSubmit} className='flex flex-col gap-6'>
-      {/* Email */}
       <div className='grid gap-2'>
         <Label>Email</Label>
         <Input value={email} disabled className='cursor-not-allowed opacity-70' />
       </div>
 
-      {/* Full Name (Optional) */}
       <div className='grid gap-2'>
         <ReusableLabelWithStar label='Full Name' />
         <Input value={name} onChange={e => setName(e.target.value)} placeholder='Enter your name (optional)' />
       </div>
 
-      {/* Current Password */}
       <div className='grid gap-2'>
         <ReusableLabelWithStar label='Current Password' required />
         <div className='relative'>
@@ -95,7 +89,6 @@ export const EditUserPassword = () => {
         </div>
       </div>
 
-      {/* New Password */}
       <div className='grid gap-2'>
         <ReusableLabelWithStar label='New Password' required />
         <div className='relative'>
@@ -106,7 +99,6 @@ export const EditUserPassword = () => {
         </div>
       </div>
 
-      {/* Confirm Password */}
       <div className='grid gap-2'>
         <ReusableLabelWithStar label='Confirm Password' required />
         <div className='relative'>

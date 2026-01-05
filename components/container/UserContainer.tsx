@@ -1,18 +1,17 @@
 'use client';
+import Link from "next/link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TABS } from '@/src/constant/navbar.constant';
 import ThemeSelector from '../user/ThemeSelector';
 import UserProfile from '../user/UserProfile';
-import Link from "next/link";
-import { Arrow } from "@radix-ui/react-dropdown-menu";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@/src/assets/icons";
 
 const UserContainer = () => {
 
   return (
     <div className='min-h-screen bg-background'>
       <div className='mx-auto max-w-7xl'>
-        <Link href='/notes' className=' mt-6 ml-6 text-primary font-medium flex   pb-4'>
+        <Link href='/notes' className='flex pb-4 mt-6 ml-6 font-medium text-primary'>
           <ArrowLeft /> <span className='ml-2'>Back to Notes</span>
         </Link>
         <Tabs defaultValue='profile' className='flex flex-col gap-6 lg:flex-row'>

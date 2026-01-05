@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import {  ArrowRight, } from 'lucide-react';
+import {  ArrowRight, } from '@/src/assets/icons';
 import {useNavigationHook} from '@/src/store/hooks';
 import { cn } from '@/lib/utils';
 
@@ -27,14 +27,14 @@ const UserNotFound = () => {
       <h1 id='auth-required-title' className='max-w-xl text-3xl font-bold tracking-tight sm:text-4xl '>
         Login required to access your notes
       </h1>
-      <p className='mt-4 max-w-md text-base leading-relaxed text-muted-foreground'>
+      <p className='max-w-md mt-4 text-base leading-relaxed text-muted-foreground'>
         Sign in or create a free account to securely save your notes, sync them across devices, and access everything anytime, anywhere.
       </p>
 
-      <div className='mt-10 flex w-full max-w-sm flex-col gap-4 sm:flex-row'>
+      <div className='flex flex-col w-full max-w-sm gap-4 mt-10 sm:flex-row'>
         <Button
           size='lg'
-          className='group w-full gap-2 text-base shadow-md hover:shadow-lg transition-all'
+          className='w-full gap-2 text-base transition-all shadow-md group hover:shadow-lg'
           onClick={() =>{
             navigate('/login');
             router.refresh();
@@ -42,7 +42,7 @@ const UserNotFound = () => {
           }}
           aria-label='Login to your account'>
           Login
-          <ArrowRight className='h-4 w-4 transition-transform group-hover:translate-x-1' />
+          <ArrowRight className='w-4 h-4 transition-transform group-hover:translate-x-1' />
         </Button>
       </div>
     </main>

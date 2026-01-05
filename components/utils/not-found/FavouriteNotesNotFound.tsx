@@ -2,7 +2,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Star, Heart, Plus, Sparkles } from 'lucide-react';
+import { Star, Heart, Plus, Sparkles } from '@/src/assets/icons';
 import {useNavigationHook} from '@/src/store/hooks';
 import { useId, useState } from 'react';
 import { cn } from '@/lib/utils';
@@ -37,7 +37,6 @@ const FavouriteNotesNotFound: React.FC<FavouriteNotesNotFoundProps> = ({ isLoadi
         'border-2 border-dashed border-primary/20 rounded-2xl',
         'animate-fade-in',
       )}>
-      {/* Floating Hearts Background */}
       <div className='absolute inset-0 overflow-hidden pointer-events-none'>
         {[...Array(3)].map((_, i) => (
           <Heart
@@ -52,24 +51,19 @@ const FavouriteNotesNotFound: React.FC<FavouriteNotesNotFoundProps> = ({ isLoadi
         ))}
       </div>
 
-      {/* Main Content */}
       <div className='relative z-10'>
-        {/* Icon */}
-        <div className='mx-auto mb-6 w-20 h-20 rounded-full flex items-center justify-center bg-linear-to-br from-primary/10 to-pink-500/10 border-2 border-primary/20'>
-          <Star className='h-10 w-10 text-yellow-500' fill='currentColor' />
+        <div className='flex items-center justify-center w-20 h-20 mx-auto mb-6 border-2 rounded-full bg-linear-to-br from-primary/10 to-pink-500/10 border-primary/20'>
+          <Star className='w-10 h-10 text-yellow-500' fill='currentColor' />
         </div>
 
-        {/* Title */}
-        <h2 className='text-2xl font-bold tracking-tight mb-3'>Your Favorite Notes Awaits</h2>
+        <h2 className='mb-3 text-2xl font-bold tracking-tight'>Your Favorite Notes Awaits</h2>
 
-        {/* Description */}
         <p className='mb-6 text-muted-foreground'>
           {hasRegularNotes
             ? 'Mark notes as favorites to access them quickly from here. Perfect for important references!'
             : 'Create notes first, then star your favorites for easy access.'}
         </p>
 
-        {/* Action Button */}
         <div className='space-y-3'>
           {hasRegularNotes ? (
             <>
@@ -81,12 +75,12 @@ const FavouriteNotesNotFound: React.FC<FavouriteNotesNotFoundProps> = ({ isLoadi
                 aria-label='Browse all notes to find favorites'>
                 {isNavigating ? (
                   <>
-                    <Sparkles className='h-4 w-4 animate-spin' />
+                    <Sparkles className='w-4 h-4 animate-spin' />
                     Navigating...
                   </>
                 ) : (
                   <>
-                    <Star className='h-4 w-4' />
+                    <Star className='w-4 h-4' />
                     Browse & Star Notes
                   </>
                 )}
@@ -96,7 +90,7 @@ const FavouriteNotesNotFound: React.FC<FavouriteNotesNotFoundProps> = ({ isLoadi
                 or{' '}
                 <button
                   type='button'
-                 onClick={handleCreateFavoriteNote} disabled={isNavigating || isLoading} className='text-primary hover:underline font-medium'>
+                 onClick={handleCreateFavoriteNote} disabled={isNavigating || isLoading} className='font-medium text-primary hover:underline'>
                   create a new note
                 </button>
               </p>
@@ -110,12 +104,12 @@ const FavouriteNotesNotFound: React.FC<FavouriteNotesNotFoundProps> = ({ isLoadi
               aria-label='Create your first note'>
               {isNavigating ? (
                 <>
-                  <Sparkles className='h-4 w-4 animate-spin' />
+                  <Sparkles className='w-4 h-4 animate-spin' />
                   Creating...
                 </>
               ) : (
                 <>
-                  <Plus className='h-4 w-4' />
+                  <Plus className='w-4 h-4' />
                   Create First Note
                 </>
               )}
@@ -123,19 +117,18 @@ const FavouriteNotesNotFound: React.FC<FavouriteNotesNotFoundProps> = ({ isLoadi
           )}
         </div>
 
-        {/* Quick Tips */}
-        <div className='mt-8 pt-6 border-t'>
-          <div className='inline-flex items-center gap-2 px-4 py-2 bg-primary/5 rounded-full mb-4'>
-            <Sparkles className='h-3 w-3 text-primary' />
+        <div className='pt-6 mt-8 border-t'>
+          <div className='inline-flex items-center gap-2 px-4 py-2 mb-4 rounded-full bg-primary/5'>
+            <Sparkles className='w-3 h-3 text-primary' />
             <span className='text-xs font-medium'>Quick Tips</span>
           </div>
-          <div className='grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-muted-foreground'>
-            <div className='flex items-center gap-2 p-2 bg-secondary/50 rounded-lg'>
-              <Star className='h-3 w-3 text-yellow-500 shrink-0' />
+          <div className='grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 text-muted-foreground'>
+            <div className='flex items-center gap-2 p-2 rounded-lg bg-secondary/50'>
+              <Star className='w-3 h-3 text-yellow-500 shrink-0' />
               <span>Click star on notes</span>
             </div>
-            <div className='flex items-center gap-2 p-2 bg-secondary/50 rounded-lg'>
-              <Heart className='h-3 w-3 text-pink-500 shrink-0' />
+            <div className='flex items-center gap-2 p-2 rounded-lg bg-secondary/50'>
+              <Heart className='w-3 h-3 text-pink-500 shrink-0' />
               <span>Find favorites here</span>
             </div>
           </div>
