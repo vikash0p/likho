@@ -3,11 +3,11 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import {  ArrowRight, } from 'lucide-react';
-import useNavigationHook from '@/src/store/hooks/useNavigationHook';
+import {useNavigationHook} from '@/src/store/hooks';
 import { cn } from '@/lib/utils';
 
 const UserNotFound = () => {
-  
+
   const { navigate,router } = useNavigationHook();
 
   return (

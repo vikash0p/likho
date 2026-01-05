@@ -1,21 +1,9 @@
+import { NoteEditorState } from "@/src/types/zustand.types";
 import { create } from 'zustand';
 
-interface NoteEditorState {
-  title: string;
-  content: string;
-  folder: string;
-  isPinned: boolean;
-  isFavourite: boolean;
-  color: string;
-  reminder: string | null;
 
-  setField: <K extends keyof Omit<NoteEditorState, 'setField' | 'hydrate' | 'reset'>>(key: K, value: NoteEditorState[K]) => void;
 
-  hydrate: (data: any) => void;
-  reset: () => void;
-}
-
-export const useNoteEditorStore = create<NoteEditorState>(set => ({
+const initialState = {
   title: '',
   content: '',
   folder: '',
@@ -23,9 +11,11 @@ export const useNoteEditorStore = create<NoteEditorState>(set => ({
   isFavourite: false,
   color: '#ffffff',
   reminder: null,
+};
 
+export const useNoteEditorStore = create<NoteEditorState>(set => ({
+  ...initialState,
   setField: (key, value) => set({ [key]: value } as Partial<NoteEditorState>),
-
   hydrate: data =>
     set({
       title: data?.title ?? '',
@@ -37,14 +27,5 @@ export const useNoteEditorStore = create<NoteEditorState>(set => ({
       reminder: data?.reminder ?? null,
     }),
 
-  reset: () =>
-    set({
-      title: '',
-      content: '',
-      folder: '',
-      isPinned: false,
-      isFavourite: false,
-      color: '#ffffff',
-      reminder: null,
-    }),
+  reset: () => set(initialState),
 }));

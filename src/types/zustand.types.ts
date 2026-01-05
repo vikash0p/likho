@@ -1,3 +1,4 @@
+
 export interface ILoginState {
   email: string;
   password: string;
@@ -6,7 +7,6 @@ export interface ILoginState {
   setEmail: (email: string) => void;
   setPassword: (password: string) => void;
   setSecure: (secure: boolean) => void;
-
   reset: () => void;
 }
 
@@ -24,7 +24,6 @@ export interface IRegisterState {
   setConfirmPassword: (value: string) => void;
   toggleSecurePassword: () => void;
   toggleSecureConfirm: () => void;
-
   reset: () => void;
 }
 
@@ -33,7 +32,6 @@ export interface EditAccountState {
   currentPassword: string;
   password: string;
   confirmPassword: string;
-
   showCurrentPassword: boolean;
   showPassword: boolean;
   showConfirmPassword: boolean;
@@ -42,10 +40,54 @@ export interface EditAccountState {
   setCurrentPassword: (value: string) => void;
   setPassword: (value: string) => void;
   setConfirmPassword: (value: string) => void;
-
   toggleCurrentPassword: () => void;
   togglePassword: () => void;
   toggleConfirmPassword: () => void;
-
   reset: () => void;
+}
+
+
+export interface CreateNoteState {
+  title: string;
+  content: string;
+  folder?: string;
+  isPinned: boolean;
+  isFavourite: boolean;
+  setField: <K extends keyof CreateNoteState>(key: K, value: CreateNoteState[K]) => void;
+  reset: () => void;
+}
+
+export interface EditNameState {
+  name: string;
+  setName: (value: string) => void;
+  reset: () => void;
+}
+
+export interface NoteEditorState {
+  title: string;
+  content: string;
+  folder: string;
+  isPinned: boolean;
+  isFavourite: boolean;
+  color: string;
+  reminder: string | null;
+  setField: <K extends keyof Omit<NoteEditorState, 'setField' | 'hydrate' | 'reset'>>(key: K, value: NoteEditorState[K]) => void;
+  hydrate: (data: any) => void;
+  reset: () => void;
+}
+
+
+export type NotesFilterState = {
+  selectedFolder: string | null;
+  currentPage: number;
+  setFolder: (folder: string | null) => void;
+  setPage: (page: number) => void;
+  resetFilters: () => void;
+};
+
+export interface SearchState {
+  search: string;
+  debouncedSearch: string;
+  setSearch: (value: string) => void;
+  clearSearch: () => void;
 }

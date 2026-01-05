@@ -8,7 +8,7 @@ import { useCardBackgroundColor } from '@/src/store/hooks/useCardBackgroundColor
 import Link from 'next/link';
 import PinnedButton from '@/components/notes/PinnedButton';
 import FavouriteButton from '@/components/notes/FavouriteButton';
-import useNavigationHook from '@/src/store/hooks/useNavigationHook';
+import {useNavigationHook} from '@/src/store/hooks';
 import DeleteButton from "@/components/notes/DeleteButton";
 import { MdEditSquare } from "react-icons/md";
 

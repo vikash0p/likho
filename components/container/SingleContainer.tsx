@@ -7,7 +7,7 @@ import { useNoteEditorStore } from '@/src/store/zustand/useNoteEditorStore';
 import { Button } from '../ui/button';
 import SingleFolderDropdown from '../SingleNotes/SingleFolderDropdown';
 import { MdPushPin, Pin, Star, FaStar } from '@/src/assets/icons';
-import useNavigationHook from "@/src/store/hooks/useNavigationHook";
+import {useNavigationHook} from "@/src/store/hooks";
 
 const NoteEditor = () => {
   const { singleNotes } = useParams() as any;

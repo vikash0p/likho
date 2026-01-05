@@ -3,7 +3,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Star, Heart, Plus, Sparkles } from 'lucide-react';
-import useNavigationHook from '@/src/store/hooks/useNavigationHook';
+import {useNavigationHook} from '@/src/store/hooks';
 import { useId, useState } from 'react';
 import { cn } from '@/lib/utils';
 

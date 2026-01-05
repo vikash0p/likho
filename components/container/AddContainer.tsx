@@ -4,9 +4,10 @@ import { useCreateNoteMutation } from '@/src/store/redux-toolkit/api/notesApi';
 import { Button } from '../ui/button';
 import SingleFolderDropdown from '../SingleNotes/SingleFolderDropdown';
 import { MdPushPin, Pin, Star, FaStar } from '@/src/assets/icons';
-import useNavigationHook from '@/src/store/hooks/useNavigationHook';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 import { useCreateNotesStore } from '@/src/store/zustand/useCreateNotesStore';
+import { useNavigationHook } from "@/src/store/hooks";
+
 
 const NoteEditor = () => {
   const { userId } = useUser();

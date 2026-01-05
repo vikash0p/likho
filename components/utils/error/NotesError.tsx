@@ -9,7 +9,7 @@ import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 import { SerializedError } from '@reduxjs/toolkit';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
-import useNavigationHook from '@/src/store/hooks/useNavigationHook';
+import {useNavigationHook} from '@/src/store/hooks';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 
 interface NotesErrorProps {

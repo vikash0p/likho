@@ -4,7 +4,7 @@
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { Plus, Loader2 } from 'lucide-react';
-import useNavigationHook from '@/src/store/hooks/useNavigationHook';
+import {useNavigationHook} from '@/src/store/hooks';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 

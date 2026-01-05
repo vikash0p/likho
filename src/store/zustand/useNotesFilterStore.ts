@@ -1,14 +1,8 @@
+import { NotesFilterState } from "@/src/types/zustand.types";
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
-type NotesFilterState = {
-  selectedFolder: string | null;
-  currentPage: number;
 
-  setFolder: (folder: string | null) => void;
-  setPage: (page: number) => void;
-  resetFilters: () => void;
-};
 
 export const useNotesFilterStore = create<NotesFilterState>()(
   persist(

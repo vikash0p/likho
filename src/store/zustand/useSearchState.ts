@@ -1,11 +1,7 @@
+import { SearchState } from "@/src/types/zustand.types";
 import { create } from 'zustand';
 
-interface SearchState {
-  search: string; // live input
-  debouncedSearch: string; // used for API
-  setSearch: (value: string) => void;
-  clearSearch: () => void;
-}
+
 
 let debounceTimer: ReturnType<typeof setTimeout>;
 

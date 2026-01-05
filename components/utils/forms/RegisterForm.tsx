@@ -15,7 +15,6 @@ import { ReusableLabelWithStar } from "@/components/reusable/ReusableLabelWithSt
 export default function RegisterForm() {
   const router = useRouter();
   const [registerUser, { isLoading, data }] = useRegisterUserMutation();
-  console.log('🚀 ~ RegisterForm.tsx:18 ~ data:', data);
 
   const {
     name,

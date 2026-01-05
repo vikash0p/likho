@@ -19,7 +19,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { notesSideBarData } from '@/src/constant/navbar.constant';
 import NotesFolderSideBar from './NotesFolderSideBar';
-import useNavigationHook from '@/src/store/hooks/useNavigationHook';
+import {useNavigationHook} from '@/src/store/hooks';
 import { useNotesFilterStore } from '@/src/store/zustand/useNotesFilterStore';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 

@@ -12,7 +12,7 @@ import { useGetAllFoldersByUserIdQuery } from '@/src/store/redux-toolkit/api/not
 import { useNotesFilterStore } from '@/src/store/zustand/useNotesFilterStore';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 import { Skeleton } from '@/components/ui/skeleton';
-import useNavigationHook from '@/src/store/hooks/useNavigationHook';
+import {useNavigationHook} from '@/src/store/hooks';
 
 const NotesFolderDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);

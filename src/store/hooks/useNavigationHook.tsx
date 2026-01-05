@@ -29,4 +29,3 @@ export const useNavigationHook = () => {
   };
 };
 
-export default useNavigationHook;

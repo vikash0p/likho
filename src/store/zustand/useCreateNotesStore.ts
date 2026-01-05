@@ -1,19 +1,5 @@
 import { create } from 'zustand';
-
-
-
-export interface CreateNoteState {
-  title: string;
-  content: string;
-  folder?: string;
-  isPinned: boolean;
-  isFavourite: boolean;
-  setField: <K extends keyof CreateNoteState>(key: K, value: CreateNoteState[K]) => void;
-  reset: () => void;
-}
-
-
-
+import { CreateNoteState } from '../../types/zustand.types';
 const initialState = {
   title: '',
   content: '',
@@ -21,8 +7,6 @@ const initialState = {
   isPinned: false,
   isFavourite: false,
 };
-
-
 
 export const useCreateNotesStore = create<CreateNoteState>(set => ({
   ...initialState,

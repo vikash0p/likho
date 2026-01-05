@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { NAV_ITEMS, MOBILE_NAV_ITEMS_NOT_LOGIN } from '@/src/constant/navbar.constant';
-import useNavigationHook from '@/src/store/hooks/useNavigationHook';
+import {useNavigationHook} from '@/src/store/hooks';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 
 const MobileNavbar = () => {

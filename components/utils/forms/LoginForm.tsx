@@ -6,40 +6,43 @@ import Link from 'next/link';
 import { Eye, EyeOff } from '@/src/assets/icons';
 import { useLoginStore } from '@/src/store/zustand/useLoginStore';
 import { validateLogin, getErrorMessage } from '@/src/utils';
-import { useAppToast } from '@/src/store/hooks/useAppToast';
+import { useAppToast, useNavigationHook } from '@/src/store/hooks';
 import { useLoginUserMutation } from '@/src/store/redux-toolkit/api/userApi';
 import { ReusableLabelWithStar } from '@/components/reusable/ReusableLabelWithStar';
-import useNavigationHook from '@/src/store/hooks/useNavigationHook';
+import { useUser } from "@/src/store/redux-toolkit/hooks";
+import UserExistCard from "../card/UserExistCard";
+
+const LoginForm = () => {
 
 
-
-export default function LoginForm() {
   const { email, password, secure, setEmail, setPassword, setSecure, reset } = useLoginStore();
   const { errors, valid } = validateLogin({ email, password });
   const { showToast } = useAppToast();
   const [loginUser, { isLoading }] = useLoginUserMutation();
   const { router } = useNavigationHook();
+  const {isAuthenticated}=useUser();
 
-  const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!valid) {
-      showToast(errors[0], 'error');
-      return;
-    }
-    try {
-      const payload = { email, password };
-      const res = await loginUser(payload).unwrap();
-      if (res.success) {
-        showToast(res.message, 'success');
-        reset();
-        router.replace('/notes');
-      } else {
-        showToast(res.message, 'error');
+  if (isAuthenticated) return <UserExistCard />
+    const onSubmit = async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!valid) {
+        showToast(errors[0], 'error');
+        return;
       }
-    } catch (error) {
-      showToast(getErrorMessage(error), 'error');
-    }
-  };
+      try {
+        const payload = { email, password };
+        const res = await loginUser(payload).unwrap();
+        if (res.success) {
+          showToast(res.message, 'success');
+          reset();
+          router.replace('/notes');
+        } else {
+          showToast(res.message, 'error');
+        }
+      } catch (error) {
+        showToast(getErrorMessage(error), 'error');
+      }
+    };
 
   return (
     <Card className='w-full max-w-sm'>
@@ -105,4 +108,6 @@ export default function LoginForm() {
       <CardFooter />
     </Card>
   );
-}
+};
+
+export default LoginForm;
