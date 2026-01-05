@@ -1,0 +1,68 @@
+'use client';
+
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@/components/ui/dialog';
+import { useDeleteNoteMutation } from '@/src/store/redux-toolkit/api/notesApi';
+import { useUser } from '@/src/store/redux-toolkit/hooks';
+import { MdDelete } from 'react-icons/md';
+
+const DeleteButton = ({ id }: { id: string }) => {
+  const { user } = useUser();
+  const userId = user?.user?._id as string;
+
+  const [deleteNote, { isLoading }] = useDeleteNoteMutation();
+
+  const onConfirm = async () => {
+    try {
+      await deleteNote({ id, userId }).unwrap();
+    } catch (error) {
+      console.error('Failed to delete note', error);
+    }
+  };
+
+  return (
+    <Dialog>
+      {/* Trigger */}
+      <DialogTrigger asChild>
+        <Button
+          variant='destructive'
+          size='icon'
+          aria-label='Delete note'
+>
+          <MdDelete size={18} />
+        </Button>
+      </DialogTrigger>
+
+      {/* Content */}
+      <DialogContent className='sm:max-w-[420px] rounded-2xl'>
+        <DialogHeader className='space-y-2'>
+          <DialogTitle className='flex items-center gap-2 text-destructive'>
+            <MdDelete size={20} />
+            Delete note
+          </DialogTitle>
+
+          <DialogDescription className='text-sm leading-relaxed'>
+            This note will be permanently removed.
+            <br />
+            <span className='font-medium text-destructive'>This action cannot be undone.</span>
+          </DialogDescription>
+        </DialogHeader>
+
+        {/* Footer */}
+        <DialogFooter className='gap-2'>
+          <DialogClose asChild>
+            <Button variant='outline' className='flex-1'>
+              Cancel
+            </Button>
+          </DialogClose>
+
+          <Button variant='destructive' onClick={onConfirm} disabled={isLoading} className='flex-1'>
+            {isLoading ? 'Deleting…' : 'Yes, delete'}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default DeleteButton;

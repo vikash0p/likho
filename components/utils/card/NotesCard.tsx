@@ -1,18 +1,16 @@
 /** biome-ignore-all assist/source/organizeImports: <ignore> */
 'use client';
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Calendar, Star, Pin } from 'lucide-react';
+import { Calendar, } from 'lucide-react';
 import type { INote } from '@/src/types/notes.types';
 import { formatDate } from '@/src/utils/formatDate';
 import { useCardBackgroundColor } from '@/src/store/hooks/useCardBackgroundColor';
-import { FaStar } from 'react-icons/fa6';
-import { MdPushPin, MdEditSquare, MdDelete } from 'react-icons/md';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 import PinnedButton from '@/components/notes/PinnedButton';
 import FavouriteButton from '@/components/notes/FavouriteButton';
 import useNavigationHook from '@/src/store/hooks/useNavigationHook';
-import path from 'path';
+import DeleteButton from "@/components/notes/DeleteButton";
+import { MdEditSquare } from "react-icons/md";
 
 interface NotesCardProps {
   note: INote;
@@ -48,12 +46,10 @@ const NotesCard: React.FC<NotesCardProps> = ({ note, index }) => {
         <p className='text-muted-foreground line-clamp-3'>{note.content || 'No content'} </p>
       </CardContent>
       <div className='absolute flex items-center justify-between w-full px-6 bottom-4 '>
-        <Button variant='destructive' size={'sm'} className='flex items-center gap-1 text-xs cursor-pointer '>
-          <MdDelete size={18} className='mb-1' />
-        </Button>
+        <DeleteButton id={note._id} />
         <Link href={`/notes/${note._id}`} className='flex items-center gap-1 text-xs text-yellow-500 hover:underline'>
           <MdEditSquare size={14} className='' />
-          <p>Edit Note</p>
+          <p>View and Edit Note</p>
         </Link>
       </div>
     </Card>

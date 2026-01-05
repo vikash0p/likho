@@ -43,6 +43,8 @@ export interface ICreateNoteDto {
   folder?: string;
   color?: string;
   reminder?: string | null;
+  isPinned:boolean;
+  isFavourite:boolean;
 }
 
 export type IUpdateNoteDto = Partial<{
