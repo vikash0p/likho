@@ -4,8 +4,9 @@
 import { Button } from '@/components/ui/button';
 import { Star, Heart, Plus, Sparkles } from 'lucide-react';
 import useNavigationHook from '@/src/store/hooks/useNavigationHook';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { cn } from '@/lib/utils';
+
 
 interface FavouriteNotesNotFoundProps {
   isLoading?: boolean;
@@ -15,6 +16,7 @@ interface FavouriteNotesNotFoundProps {
 const FavouriteNotesNotFound: React.FC<FavouriteNotesNotFoundProps> = ({ isLoading = false, hasRegularNotes = true }) => {
   const { navigate } = useNavigationHook();
   const [isNavigating, setIsNavigating] = useState(false);
+  const id=useId();
 
   const handleBrowseNotes = () => {
     setIsNavigating(true);
@@ -39,7 +41,7 @@ const FavouriteNotesNotFound: React.FC<FavouriteNotesNotFoundProps> = ({ isLoadi
       <div className='absolute inset-0 overflow-hidden pointer-events-none'>
         {[...Array(3)].map((_, i) => (
           <Heart
-            key={i}
+            key={id}
             className={cn(
               'absolute text-primary/10',
               i === 0 && 'top-4 left-4 h-8 w-8 animate-float-slow',
@@ -92,7 +94,9 @@ const FavouriteNotesNotFound: React.FC<FavouriteNotesNotFoundProps> = ({ isLoadi
 
               <p className='text-sm text-muted-foreground'>
                 or{' '}
-                <button onClick={handleCreateFavoriteNote} disabled={isNavigating || isLoading} className='text-primary hover:underline font-medium'>
+                <button
+                  type='button'
+                 onClick={handleCreateFavoriteNote} disabled={isNavigating || isLoading} className='text-primary hover:underline font-medium'>
                   create a new note
                 </button>
               </p>
