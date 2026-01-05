@@ -1,17 +1,18 @@
 'use client';
-
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 import { Mail, CheckCircle, Settings, Bell, Key, User } from '@/src/assets/icons';
-import LogoutUser from './LogoutUser';
-import DeleteUser from './DeleteUser';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
-import UserNotFound from '../utils/not-found/UserNotFound';
+import DeleteUser from './DeleteUser';
 import HelpCard from './HelpCard';
+import LogoutUser from './LogoutUser';
 import ProfileItem from './ProfileItem';
 import UserProfileHeader from './UserProfileHeader';
+import UserNotFound from '../utils/not-found/UserNotFound';
 
 const UserProfile = () => {
+
+
   const { isAuthenticated, user } = useUser();
 
   if (!isAuthenticated || !user) {

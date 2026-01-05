@@ -1,13 +1,12 @@
 'use client';
-import Link from "next/link";
+import Link from 'next/link';
+import { ArrowLeft } from '@/src/assets/icons';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TABS } from '@/src/constant/navbar.constant';
 import ThemeSelector from '../user/ThemeSelector';
 import UserProfile from '../user/UserProfile';
-import { ArrowLeft } from "@/src/assets/icons";
 
 const UserContainer = () => {
-
   return (
     <div className='min-h-screen bg-background'>
       <div className='mx-auto max-w-7xl'>

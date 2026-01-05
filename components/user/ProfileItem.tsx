@@ -1,5 +1,5 @@
 import { useAppToast } from '../../src/store/hooks/useAppToast';
-import { Button } from "../ui/button";
+import { Button } from '../ui/button';
 
 type ProfileItemProps = {
   label: string;
@@ -10,7 +10,9 @@ type ProfileItemProps = {
 };
 
 const ProfileItem = ({ label, value, icon, status, copyable = false }: ProfileItemProps) => {
-  const {showToast} = useAppToast();
+
+  
+  const { showToast } = useAppToast();
   const statusColors = {
     success: 'text-green-600 bg-green-50 border-green-100',
     warning: 'text-amber-600 bg-amber-50 border-amber-100',
@@ -28,15 +30,15 @@ const ProfileItem = ({ label, value, icon, status, copyable = false }: ProfileIt
       <div className='flex items-center justify-between mb-2'>
         <div className='flex items-center gap-2'>
           {icon}
-          <p className='text-xs font-medium text-muted-foreground'>{label}</p>
+          <p className='text-xs font-medium '>{label}</p>
         </div>
         {copyable && (
-          <Button variant='ghost' size='sm' className='h-6 px-2 text-xs' onClick={handleCopy}>
+          <Button variant='outline' size='sm' className='h-6 px-2 text-xs' onClick={handleCopy}>
             Copy
           </Button>
         )}
       </div>
-      <p className='font-medium text-base truncate'>{value}</p>
+      <p className='text-base font-medium truncate'>{value}</p>
     </div>
   );
 };
