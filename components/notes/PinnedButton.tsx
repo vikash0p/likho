@@ -29,7 +29,7 @@ const PinnedButton = ({ isPinned, id }: { isPinned: boolean; id: string }) => {
       disabled={isLoading}
       aria-label='Toggle favourite'
       className='transition-transform hover:scale-110 disabled:opacity-50'>
-      {isPinned ? <MdPushPin size={18} className='text-green-500' /> : <Pin size={18} className='' />}
+      {isPinned ? <MdPushPin size={20} className='dark:text-green-500' /> : <Pin size={18} className='' />}
     </button>
   );
 };

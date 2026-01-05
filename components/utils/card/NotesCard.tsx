@@ -15,8 +15,7 @@ interface NotesCardProps {
 }
 
 const NotesCard: React.FC<NotesCardProps> = ({ note, index }) => {
-
-  const { cardBackgroundColor } = useCardBackgroundColor({ index });
+  const { cardBackgroundColor } = useCardBackgroundColor({ noteId: note._id });
   const { pathname } = useNavigationHook();
 
   return (
@@ -45,7 +44,7 @@ const NotesCard: React.FC<NotesCardProps> = ({ note, index }) => {
       </CardContent>
       <div className='absolute flex items-center justify-between w-full px-6 bottom-4 '>
         <DeleteButton id={note._id} />
-        <Link href={`/notes/${note._id}`} className='flex items-center gap-1 text-xs text-yellow-500 hover:underline'>
+        <Link href={`/notes/${note._id}`} className='flex items-center gap-1 text-xs dark:text-yellow-500 hover:underline'>
           <MdEditSquare size={14} className='' />
           <p>View and Edit Note</p>
         </Link>

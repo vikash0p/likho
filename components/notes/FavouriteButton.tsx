@@ -34,7 +34,7 @@ const FavouriteButton: React.FC<FavouriteButtonProps> = ({ isFavourite, id }) =>
       disabled={isLoading}
       aria-label='Toggle favourite'
       className='transition-transform hover:scale-110 disabled:opacity-50'>
-      {isFavourite ? <FaStar size={18} className='text-yellow-500' /> : <Star size={18} />}
+      {isFavourite ? <FaStar size={18} className=' dark:text-yellow-500' /> : <Star size={18} />}
     </button>
   );
 };

@@ -1,25 +1,4 @@
-// export const COLORS_OPTIONS_DARK = [
-//   { color: '#3D3829', name: 'Dark Cream' },
-//   { color: '#25344D', name: 'Deep Sky' },
-//   { color: '#3D2A3D', name: 'Dark Pink Blush' },
-//   { color: '#274536', name: 'Dark Aqua' },
-//   { color: '#3A3D44', name: 'Charcoal Gray' },
-//   { color: '#2A3255', name: 'Dark Periwinkle' },
-//   { color: '#253D4D', name: 'Deep Ice Blue' },
-//   { color: '#3D2A4D', name: 'Dark Lilac' },
-//   { color: '#442A2D', name: 'Deep Rose' },
-//   { color: '#442929', name: 'Dark Blush' },
-//   { color: '#443A29', name: 'Dark Apricot' },
-//   { color: '#352A4D', name: 'Dark Violet' },
-//   { color: '#253D55', name: 'Deep Crystal Blue' },
-//   { color: '#274D44', name: 'Dark Mint' },
-//   { color: '#443629', name: 'Dark Peach' },
-//   { color: '#274D36', name: 'Dark Pastel Green' },
-//   { color: '#443D2D', name: 'Dark Sand' },
-//   { color: '#322A4D', name: 'Dark Lavender' },
-//   { color: '#253D55', name: 'Deep Arctic' },
-//   { color: '#443629', name: 'Dark Coral' },
-// ];
+
 export const COLORS_OPTIONS_LIGHT = [
   { color: '#FFFBEB', name: 'Light Cream' },
   { color: '#EFF6FF', name: 'Soft Sky' },
