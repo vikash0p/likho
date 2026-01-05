@@ -1,15 +1,14 @@
 'use client';
 import Link from 'next/link';
-import { NAV_ITEMS,MOBILE_NAV_ITEMS_NOT_LOGIN } from '@/src/constant/navbar.constant';
+import { NAV_ITEMS, MOBILE_NAV_ITEMS_NOT_LOGIN } from '@/src/constant/navbar.constant';
 import useNavigationHook from '@/src/store/hooks/useNavigationHook';
-import { useUser } from "@/src/store/redux-toolkit/hooks";
+import { useUser } from '@/src/store/redux-toolkit/hooks';
 
 const MobileNavbar = () => {
   const { pathname } = useNavigationHook();
-  const {isAuthenticated}=useUser();
+  const { isAuthenticated } = useUser();
 
   const NAV = isAuthenticated ? NAV_ITEMS : MOBILE_NAV_ITEMS_NOT_LOGIN;
-
 
   return (
     <nav className='fixed bottom-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-lg  lg:hidden' aria-label='Mobile navigation'>

@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 
 const ModernNotesHero = () => {
-  const { isAuthenticated } = useUser();
+  const { isAuthenticated, } = useUser();
 
   return (
     <div className='min-h-[calc(100vh-4.5rem)] flex items-center justify-center p-4 md:p-8 '>

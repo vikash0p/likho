@@ -7,8 +7,7 @@ import { useUser } from "@/src/store/redux-toolkit/hooks";
 
 const PinnedButton = ({ isPinned, id }: { isPinned: boolean; id: string }) => {
 
-  const {user}=useUser();
-  const userId=user?.user._id as string;
+  const {userId}=useUser();
   const [togglePin, { isLoading }] = useTogglePinMutation();
 
   const PinToggleHandler = async () => {

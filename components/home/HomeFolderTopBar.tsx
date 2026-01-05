@@ -17,8 +17,7 @@ const FolderSkeleton = () => (
 );
 
 const HomeFolderTopBar = () => {
-  const {user}=useUser()
-  const userId = user?.user._id ?? '';
+  const {userId}=useUser()
   const { data: foldersData, isLoading,isSuccess } = useGetAllFoldersByUserIdQuery(userId);
   const { setFolder, setPage, selectedFolder } = useNotesFilterStore();
   const [isPending, startTransition] = useTransition();

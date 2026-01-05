@@ -15,8 +15,7 @@ import NotesCard from '@/components/utils/card/NotesCard';
 
 const SearchPage = () => {
   const { search, debouncedSearch, setSearch } = useSearchState();
-  const { user } = useUser();
-  const userId = user?.user._id as string;
+  const { userId } = useUser();
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
 
   // Load recent searches from localStorage
@@ -43,7 +42,7 @@ const SearchPage = () => {
       keyword: debouncedSearch,
     },
     {
-      skip: !debouncedSearch,
+      skip: !debouncedSearch || debouncedSearch.trim() === '' || !userId,
     },
   );
 
@@ -68,13 +67,8 @@ const SearchPage = () => {
   };
 
   if (!search.trim()) {
-    return <SearchEmptyState
-    recentSearches={recentSearches}
-    onSearchClick={handleRecentSearchClick}
-    onClearRecent={handleClearRecentSearches} />;
+    return <SearchEmptyState recentSearches={recentSearches} onSearchClick={handleRecentSearchClick} onClearRecent={handleClearRecentSearches} />;
   }
-
-
 
   if (isError) {
     return <SearchErrorState onRetry={handleRetry} />;

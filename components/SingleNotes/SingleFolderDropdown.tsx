@@ -19,8 +19,7 @@ const SingleFolderDropdown = () => {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const { user } = useUser();
-  const userId = user?.user._id ?? '';
+  const { userId } = useUser();
   const { data, isLoading, refetch } = useGetAllFoldersByUserIdQuery(userId);
 
   const folders: string[] = data?.data ?? [];

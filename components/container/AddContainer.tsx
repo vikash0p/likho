@@ -9,8 +9,7 @@ import { useUser } from '@/src/store/redux-toolkit/hooks';
 import { useCreateNotesStore } from '@/src/store/zustand/useCreateNotesStore';
 
 const NoteEditor = () => {
-  const { user } = useUser();
-  const userId = user?.user._id as string;
+  const { userId } = useUser();
   const { replace } = useNavigationHook();
   const [createNote, { isLoading: isSaving }] = useCreateNoteMutation();
   const { title, content, folder, isPinned, isFavourite, setField } = useCreateNotesStore();
@@ -18,7 +17,7 @@ const NoteEditor = () => {
   const handleSave = async () => {
     try {
       await createNote({
-        userId: userId,
+        userId,
         payload: { title, content, folder, isPinned, isFavourite },
       }).unwrap();
       replace('/notes');

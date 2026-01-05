@@ -25,7 +25,7 @@ const userSlice = createSlice({
     setLoading: (state, action: PayloadAction<boolean>) => {
       state.isLoading = action.payload;
     },
-    setError: (state, action: PayloadAction<string | null>) => {
+    setError: (state, action: PayloadAction<string | null>  ) => {
       state.error = action.payload;
     },
     clearUser: state => {

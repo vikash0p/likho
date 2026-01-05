@@ -1,25 +1,24 @@
 'use client';
-
 import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff } from '@/src/assets/icons';
 import { useLoginStore } from '@/src/store/zustand/useLoginStore';
-import { validateLogin } from '@/src/utils/validators';
+import { validateLogin, getErrorMessage } from '@/src/utils';
 import { useAppToast } from '@/src/store/hooks/useAppToast';
 import { useLoginUserMutation } from '@/src/store/redux-toolkit/api/userApi';
-import { useRouter } from 'next/navigation';
-import { ReusableLabelWithStar } from "@/components/reusable/ReusableLabelWithStar";
+import { ReusableLabelWithStar } from '@/components/reusable/ReusableLabelWithStar';
+import useNavigationHook from '@/src/store/hooks/useNavigationHook';
+
+
 
 export default function LoginForm() {
-
   const { email, password, secure, setEmail, setPassword, setSecure, reset } = useLoginStore();
   const { errors, valid } = validateLogin({ email, password });
   const { showToast } = useAppToast();
-  const router = useRouter();
-
   const [loginUser, { isLoading }] = useLoginUserMutation();
+  const { router } = useNavigationHook();
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,10 +27,8 @@ export default function LoginForm() {
       return;
     }
     try {
-      const payload = { email, password,};
-
+      const payload = { email, password };
       const res = await loginUser(payload).unwrap();
-
       if (res.success) {
         showToast(res.message, 'success');
         reset();
@@ -40,11 +37,7 @@ export default function LoginForm() {
         showToast(res.message, 'error');
       }
     } catch (error) {
-      const err = error as { data?: { message?: string }; message?: string };
-      console.log('🚀 ~ RegisterForm.tsx:73 ~ err:', err);
-      const errMessage = err?.data?.message || err?.message || 'Something went wrong. Please try again.';
-      console.log('🚀 ~ RegisterForm.tsx:74 ~ errMessage:', errMessage);
-      showToast(errMessage, 'error');
+      showToast(getErrorMessage(error), 'error');
     }
   };
 
@@ -63,7 +56,6 @@ export default function LoginForm() {
 
       <CardContent>
         <form onSubmit={onSubmit} className='flex flex-col gap-6'>
-          {/* Email */}
           <div className='grid gap-2'>
             <ReusableLabelWithStar htmlFor='email' label='Email' required />
             <Input
@@ -78,16 +70,10 @@ export default function LoginForm() {
               spellCheck='false'
             />
           </div>
-
-          {/* Password */}
           <div className='relative grid gap-2'>
             <div className='flex items-center'>
               <ReusableLabelWithStar htmlFor='password' label='Password' required />
-              <Link href='/forgot-password' className='inline-block ml-auto text-sm underline-offset-4 hover:underline'>
-                Forgot password?
-              </Link>
             </div>
-
             <div className='relative'>
               <Input
                 id='password'
@@ -101,8 +87,6 @@ export default function LoginForm() {
                 onChange={e => setPassword(e.target.value)}
                 className='focus:outline-none focus:border-0 focus:ring-0 focus:ring-offset-0'
               />
-
-              {/* Eye Icon */}
               <button
                 type='button'
                 onClick={() => setSecure(!secure)}

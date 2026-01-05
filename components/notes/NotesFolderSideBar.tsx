@@ -18,8 +18,7 @@ const NotesFolderDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const { user } = useUser();
-  const userId = user?.user._id ?? '';
+  const { userId } = useUser();
   const { data: foldersData, isLoading } = useGetAllFoldersByUserIdQuery(userId);
   const { setFolder, setPage, selectedFolder, } = useNotesFilterStore();
   const { router } = useNavigationHook();

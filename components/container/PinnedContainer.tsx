@@ -9,8 +9,7 @@ import NotesNotFound from '../utils/not-found/NotesNotFound';
 import FavouriteNotesNotFound from '../utils/not-found/FavouriteNotesNotFound';
 
 const PinnedContainer = () => {
-  const { user } = useUser();
-  const userId = user?.user._id as string;
+  const { userId } = useUser();
   const {
     data: pinnedData,
     isLoading,

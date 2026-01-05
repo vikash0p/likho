@@ -2,21 +2,24 @@
 
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@/components/ui/dialog';
+import { useAppToast } from "@/src/store/hooks/useAppToast";
 import { useDeleteNoteMutation } from '@/src/store/redux-toolkit/api/notesApi';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 import { MdDelete } from 'react-icons/md';
 
 const DeleteButton = ({ id }: { id: string }) => {
-  const { user } = useUser();
-  const userId = user?.user?._id as string;
+  const { userId } = useUser();
+  const {showToast}=useAppToast();
 
   const [deleteNote, { isLoading }] = useDeleteNoteMutation();
 
   const onConfirm = async () => {
     try {
       await deleteNote({ id, userId }).unwrap();
+      showToast('Note deleted successfully', 'success');
     } catch (error) {
       console.error('Failed to delete note', error);
+      showToast('Failed to delete note', 'error');
     }
   };
 

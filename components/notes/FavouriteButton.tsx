@@ -13,8 +13,7 @@ interface FavouriteButtonProps {
 }
 
 const FavouriteButton: React.FC<FavouriteButtonProps> = ({ isFavourite, id }) => {
-  const { user } = useUser();
-  const userId = user?.user._id;
+  const { userId } = useUser();
 
   const [toggleFavourite, { isLoading }] = useToggleFavouriteMutation();
 
