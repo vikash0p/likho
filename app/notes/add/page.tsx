@@ -1,11 +1,7 @@
 import AddContainer from '@/components/container/AddContainer';
 
 const AddNotes = () => {
-  return (
-    <div>
-      <AddContainer />
-    </div>
-  );
+  return <AddContainer />;
 };
 
 export default AddNotes;

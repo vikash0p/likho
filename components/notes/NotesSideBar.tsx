@@ -76,7 +76,7 @@ export default function NotesSideBar() {
         </SidebarGroup>
 
         {isAuthenticated && (
-          <div className='px-3 pb-4 mt-auto'>
+          <div className={`px-3 pb-4 mt-auto ${pathname === '/notes/add' ? 'hidden' : 'block'}`}>
             <Button asChild className='w-full gap-2'>
               <Link href='/notes/add'>
                 <Plus className='size-4' />

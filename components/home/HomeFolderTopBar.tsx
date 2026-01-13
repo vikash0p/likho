@@ -7,6 +7,8 @@ import { useNotesFilterStore } from '@/src/store/zustand/useNotesFilterStore';
 import { useTransition } from 'react';
 import { useUser } from "@/src/store/redux-toolkit/hooks";
 
+
+// FIXME: add folder skeleton
 const FolderSkeleton = () => (
   <div className='flex gap-4 mb-4 overflow-x-auto pb-2 scrollbar-hide'>
     {Array.from({ length: 10 }).map((_, index) => (

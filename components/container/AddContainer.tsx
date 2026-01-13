@@ -28,10 +28,10 @@ const NoteEditor = () => {
   };
 
   return (
-    <form className=' px-4 pb-20 border rounded-xl'>
-      <div className=' p-6 space-y-6'>
+    <form className='px-4 pb-20 border rounded-xl'>
+      <div className='p-6 space-y-6 '>
         <div className='flex items-center justify-between'>
-          <div className='flex flex-row gap-10 w-full'>
+          <div className='flex flex-row w-full gap-10'>
             <SingleFolderDropdown />
             <div className='flex items-center gap-3'>
               <Button
@@ -54,7 +54,10 @@ const NoteEditor = () => {
             </div>
           </div>
           <div className=''>
-            <Button type='button' onClick={handleSave} disabled={isSaving} className=''>
+            <Button
+              onClick={handleSave}
+              disabled={isSaving || !title || !content}
+              className='disabled:cursor-not-allowed disabled:pointer-events-auto disabled:opacity-50'>
               {isSaving ? 'Saving…' : 'Save note'}
             </Button>
           </div>
@@ -64,11 +67,7 @@ const NoteEditor = () => {
           value={title}
           onChange={e => setField('title', e.target.value)}
           placeholder='Add a title...'
-          className='
-            w-full text-4xl font-semibold
-            bg-transparent focus:outline-none
-            placeholder:text-muted-foreground
-          '
+          className='w-full text-4xl font-semibold bg-transparent focus:outline-none placeholder:text-muted-foreground'
         />
         <textarea
           value={content}
