@@ -1,11 +1,9 @@
 'use client';
 import { useGetAllFavouriteNotesQuery } from "@/src/store/redux-toolkit/api/notesApi";
 import { useUser } from "@/src/store/redux-toolkit/hooks";
-import React from 'react';
 import NotesCard from "../utils/card/NotesCard";
 import NotesLoading from "../utils/loading/NotesLoading";
 import NotesError from "../utils/error/NotesError";
-import NotesNotFound from "../utils/not-found/NotesNotFound";
 import FavouriteNotesNotFound from "../utils/not-found/FavouriteNotesNotFound";
 
 const FavouriteContainer = () => {
