@@ -4,6 +4,7 @@ import { buildQuery } from '../utils/buildQuery';
 import { favouritesTag, foldersTag, noteTag, notesListTag, searchTag, pinnedTag } from '../tags/notesTags';
 
 export const notesApi = baseApi.injectEndpoints({
+  overrideExisting: true,
   endpoints: builder => ({
     createNote: builder.mutation<
       notesTypes.ISingleNoteResponse,

@@ -1,5 +1,10 @@
 import PinnedContainer from "@/components/container/PinnedContainer"
-import React from 'react'
+import { Metadata } from "next";
+
+export const metadata:Metadata = {
+  title: 'Pinned Notes | Likho',
+  description: 'View and manage your pinned notes easily.',
+};
 
 const PinnedPage = () => {
   return (
