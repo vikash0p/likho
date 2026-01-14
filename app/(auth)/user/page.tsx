@@ -1,6 +1,13 @@
 import UserContainer from '@/components/container/UserContainer';
+import { Metadata } from 'next';
 
-const UserPage = () => {
+export const metadata: Metadata = {
+  title: 'Profile | Likho',
+  description: 'Manage your profile and note preferences.',
+};
+
+
+const UserPage = async () => {
   return <UserContainer />;
 };
 

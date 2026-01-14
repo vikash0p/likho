@@ -1,7 +1,7 @@
 import type { BaseQueryFn, FetchArgs, FetchBaseQueryError } from '@reduxjs/toolkit/query';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
-const baseUrl = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api`;
+export const baseUrl = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api`;
 
 const baseQuery = fetchBaseQuery({
   baseUrl,
@@ -21,5 +21,7 @@ export const baseApi = createApi({
 });
 
 export const resetState= baseApi.util.resetApiState;
+
+
 
 export type BaseApi = typeof baseApi;
