@@ -15,7 +15,7 @@ import UserExistCard from "../card/UserExistCard";
 const RegisterForm = () => {
 
   const { router } = useNavigationHook();
-  const [registerUser, { isLoading, data }] = useRegisterUserMutation();
+  const [registerUser, { isLoading,  }] = useRegisterUserMutation();
 
   const {isAuthenticated}=useUser();
 
@@ -91,7 +91,6 @@ const RegisterForm = () => {
             <ReusableLabelWithStar label='Name' htmlFor='name' required />
             <Input id='name' value={name} onChange={e => setName(e.target.value)} placeholder='Your full name' autoComplete='name' />
           </div>
-          ={' '}
           <div className='grid gap-2'>
             <ReusableLabelWithStar label='Email' htmlFor='email' required />
             <Input id='email' type='email' value={email} onChange={e => setEmail(e.target.value)} placeholder='Enter your email' autoComplete='email' />

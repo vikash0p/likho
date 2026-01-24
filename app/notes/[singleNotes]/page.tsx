@@ -1,10 +1,6 @@
 import SingleContainer from '@/components/container/SingleContainer';
 
-type Props = {
-  params: Promise<{ singleNotes: string }>;
-};
-
-const SingleNotes: React.FC<Props> = async ({ params }) => {
+const SingleNotes = async () => {
   return <SingleContainer />;
 };
 
