@@ -1,10 +1,6 @@
+import { EditNameState } from "@/src/types/zustand.types";
 import { create } from 'zustand';
 
-interface EditNameState {
-  name: string;
-  setName: (value: string) => void;
-  reset: () => void;
-}
 
 const initialState = {
   name: '',

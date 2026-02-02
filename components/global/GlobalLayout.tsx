@@ -1,23 +1,25 @@
-import React from "react";
-import Navbar from "../layout/Navbar";
-import { ThemeProvider } from "./theme-provider";
-import ReduxToolkitProvider from "./reduxToolkit-provider";
-import { ToastContainer } from "react-toastify";
-import GlobalUserLoader from "./GlobalUserLoader";
+'use client';
+import Navbar from '../navbar/Navbar';
+import { ThemeProvider } from './theme-provider';
+import ReduxToolkitProvider from './reduxToolkit-provider';
+import { ToastContainer } from 'react-toastify';
+import GlobalUserLoader from './GlobalUserLoader';
+import Footer from '../navbar/Footer';
+import { usePathname } from 'next/navigation';
 
 const GlobalLayout = ({ children }: { children: React.ReactNode }) => {
+  const pathName = usePathname();
   return (
-    <React.Fragment>
-      <ReduxToolkitProvider>
-        <GlobalUserLoader>
-          <ThemeProvider attribute='class' defaultTheme='system' enableSystem disableTransitionOnChange>
-            <Navbar />
-            <div className='mt-22'>{children}</div>
-            <ToastContainer />
-          </ThemeProvider>
-        </GlobalUserLoader>
-      </ReduxToolkitProvider>
-    </React.Fragment>
+    <ReduxToolkitProvider>
+      <GlobalUserLoader>
+        <ThemeProvider attribute='class' defaultTheme='system' enableSystem disableTransitionOnChange>
+          {!pathName?.includes('/notes') && <Navbar />}
+          {children}
+          {!pathName?.includes('/notes') && <Footer />}
+          <ToastContainer />
+        </ThemeProvider>
+      </GlobalUserLoader>
+    </ReduxToolkitProvider>
   );
 };
 

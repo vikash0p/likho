@@ -1,28 +1,45 @@
 'use client';
+<<<<<<< HEAD
 export const dynamic = 'force-dynamic';
+=======
+>>>>>>> main
 import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff } from '@/src/assets/icons';
 import { useLoginStore } from '@/src/store/zustand/useLoginStore';
-import { validateLogin } from '@/src/utils/validators';
-import { useAppToast } from '@/src/store/hooks/useAppToast';
+import { validateLogin, getErrorMessage } from '@/src/utils';
+import { useAppToast, useNavigationHook } from '@/src/store/hooks';
 import { useLoginUserMutation } from '@/src/store/redux-toolkit/api/userApi';
+<<<<<<< HEAD
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ReusableLabelWithStar } from '@/components/reusable/ReusableLabelWithStar';
+=======
+import { ReusableLabelWithStar } from '@/components/reusable/ReusableLabelWithStar';
+import { useUser } from "@/src/store/redux-toolkit/hooks";
+import UserExistCard from "../card/UserExistCard";
 
-export function LoginForm() {
+const LoginForm = () => {
+
+>>>>>>> main
+
   const { email, password, secure, setEmail, setPassword, setSecure, reset } = useLoginStore();
   const { errors, valid } = validateLogin({ email, password });
   const { showToast } = useAppToast();
+<<<<<<< HEAD
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const callbackUrl = searchParams.get('callbackUrl')
 
+=======
+>>>>>>> main
   const [loginUser, { isLoading }] = useLoginUserMutation();
+  const { router } = useNavigationHook();
+  const {isAuthenticated}=useUser();
 
+<<<<<<< HEAD
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -46,15 +63,29 @@ export function LoginForm() {
         router.refresh();
       } else {
         showToast(res.message, 'error');
+=======
+  if (isAuthenticated) return <UserExistCard />
+    const onSubmit = async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!valid) {
+        showToast(errors[0], 'error');
+        return;
+>>>>>>> main
       }
-    } catch (error) {
-      const err = error as { data?: { message?: string }; message?: string };
-      console.log('🚀 ~ RegisterForm.tsx:73 ~ err:', err);
-      const errMessage = err?.data?.message || err?.message || 'Something went wrong. Please try again.';
-      console.log('🚀 ~ RegisterForm.tsx:74 ~ errMessage:', errMessage);
-      showToast(errMessage, 'error');
-    }
-  };
+      try {
+        const payload = { email, password };
+        const res = await loginUser(payload).unwrap();
+        if (res.success) {
+          showToast(res.message, 'success');
+          reset();
+          router.replace('/notes');
+        } else {
+          showToast(res.message, 'error');
+        }
+      } catch (error) {
+        showToast(getErrorMessage(error), 'error');
+      }
+    };
 
   return (
     <Card className='w-full max-w-sm'>
@@ -71,7 +102,6 @@ export function LoginForm() {
 
       <CardContent>
         <form onSubmit={onSubmit} className='flex flex-col gap-6'>
-          {/* Email */}
           <div className='grid gap-2'>
             <ReusableLabelWithStar htmlFor='email' label='Email' required />
             <Input
@@ -86,16 +116,10 @@ export function LoginForm() {
               spellCheck='false'
             />
           </div>
-
-          {/* Password */}
-          <div className='grid gap-2 relative'>
+          <div className='relative grid gap-2'>
             <div className='flex items-center'>
               <ReusableLabelWithStar htmlFor='password' label='Password' required />
-              <a href='#' className='ml-auto inline-block text-sm underline-offset-4 hover:underline'>
-                Forgot password?
-              </a>
             </div>
-
             <div className='relative'>
               <Input
                 id='password'
@@ -109,12 +133,10 @@ export function LoginForm() {
                 onChange={e => setPassword(e.target.value)}
                 className='focus:outline-none focus:border-0 focus:ring-0 focus:ring-offset-0'
               />
-
-              {/* Eye Icon */}
               <button
                 type='button'
                 onClick={() => setSecure(!secure)}
-                className='absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition'>
+                className='absolute transition -translate-y-1/2 right-3 top-1/2 text-muted-foreground hover:text-foreground'>
                 {secure ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>
@@ -129,4 +151,6 @@ export function LoginForm() {
       <CardFooter />
     </Card>
   );
-}
+};
+
+export default LoginForm;

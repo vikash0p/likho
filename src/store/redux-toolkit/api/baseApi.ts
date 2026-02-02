@@ -1,14 +1,22 @@
+<<<<<<< HEAD
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type { BaseQueryFn, FetchArgs, FetchBaseQueryError } from '@reduxjs/toolkit/query';
 import { clearUser } from '../slices/userSlice';
 
 /* Base URL */
 const baseUrl = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api`;
+=======
+import type { BaseQueryFn, FetchArgs, FetchBaseQueryError } from '@reduxjs/toolkit/query';
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+
+export const baseUrl = `${process.env.NEXT_PUBLIC_BACKEND_URL}/api`;
+>>>>>>> main
 
 /* Raw Base Query */
 const rawBaseQuery = fetchBaseQuery({
   baseUrl,
   credentials: 'include',
+<<<<<<< HEAD
   mode: 'cors',
   prepareHeaders: headers => {
     if (typeof window !== 'undefined') {
@@ -83,6 +91,23 @@ export const baseApi = createApi({
 
 // Export utility to reset API state (clear cache)
 export const resetApiState = baseApi.util.resetApiState;
+=======
+  headers: {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+  },
+  timeout: 10000,
+});
+
+export const baseApi = createApi({
+  reducerPath: 'api',
+  baseQuery: baseQuery as BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError>,
+  tagTypes: ['User', 'Notes'],
+  endpoints: () => ({}),
+});
+
+export const resetState= baseApi.util.resetApiState;
+>>>>>>> main
 
 
 

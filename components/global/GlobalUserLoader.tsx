@@ -1,13 +1,21 @@
 'use client';
+<<<<<<< HEAD
 
 import React, { useEffect, useRef } from 'react';
 import { useLazyGetUserProfileQuery } from '@/src/store/redux-toolkit/api/userApi';
 import { useAppDispatch, useAppSelector } from '@/src/store/redux-toolkit/hooks';
 import { setUser, clearUser, setError, setLoading } from '@/src/store/redux-toolkit/slices/userSlice';
 import { useRouter } from 'next/navigation';
+=======
+import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { useGetUserProfileQuery } from '@/src/store/redux-toolkit/api/userApi';
+import { setUser, setLoading, setError, clearUser } from '@/src/store/redux-toolkit/slices/userSlice';
+>>>>>>> main
 
-type Props = {
+interface GlobalUserLoaderProps {
   children: React.ReactNode;
+<<<<<<< HEAD
   requireAuth?: boolean;
   loadingComponent?: React.ReactNode;
 };
@@ -29,20 +37,41 @@ const GlobalUserLoader: React.FC<Props> = ({ children, requireAuth = false, load
       trigger(undefined);
     }
   }, [trigger]);
+=======
+}
+
+export const GlobalUserLoader: React.FC<GlobalUserLoaderProps> = ({ children }) => {
+  const dispatch = useDispatch();
+
+  const { data, isLoading, isError, error, isSuccess } = useGetUserProfileQuery(undefined, {
+    refetchOnMountOrArgChange: true,
+    refetchOnReconnect: true,
+    refetchOnFocus: true,
+    skip: false,
+  });
+
+  useEffect(() => {
+    dispatch(setLoading(isLoading));
+  }, [isLoading, dispatch]);
+>>>>>>> main
 
   /* 🔹 Loading state */
   useEffect(() => {
+<<<<<<< HEAD
     dispatch(setLoading(isLoading || isFetching));
   }, [isLoading, isFetching, dispatch]);
 
   /* 🔹 Success */
   useEffect(() => {
+=======
+>>>>>>> main
     if (isSuccess && data) {
       dispatch(setUser(data));
       dispatch(setError(null));
     }
   }, [isSuccess, data, dispatch]);
 
+<<<<<<< HEAD
   /* 🔹 Handle 401 ONLY ONCE */
   useEffect(() => {
     if (!isError || handled401Ref.current) return;
@@ -70,6 +99,21 @@ const GlobalUserLoader: React.FC<Props> = ({ children, requireAuth = false, load
   if ((isLoading || isFetching) && loadingComponent) {
     return <>{loadingComponent}</>;
   }
+=======
+  useEffect(() => {
+    if (isError) {
+      dispatch(clearUser());
+
+      const errorMessage = (error as any)?.data?.message || (error as any)?.message || 'Failed to load user profile';
+
+      dispatch(setError(errorMessage));
+
+      if ((error as any)?.status !== 401) {
+        console.error('Error loading user profile:', error);
+      }
+    }
+  }, [isError, error, dispatch]);
+>>>>>>> main
 
   return <>{children}</>;
 };

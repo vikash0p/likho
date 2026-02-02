@@ -1,6 +1,11 @@
+<<<<<<< HEAD
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { IGetUserProfileResponse, IUserState } from '@/src/types/user.types';
 import { resetApiState } from "../api/baseApi";
+=======
+import  { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import type { IGetUserProfileResponse, IUserState } from '@/src/types/user.types';
+>>>>>>> main
 
 const initialState: IUserState = {
   user: null,
@@ -26,7 +31,7 @@ const userSlice = createSlice({
     setLoading: (state, action: PayloadAction<boolean>) => {
       state.isLoading = action.payload;
     },
-    setError: (state, action: PayloadAction<string | null>) => {
+    setError: (state, action: PayloadAction<string | null>  ) => {
       state.error = action.payload;
     },
     clearUser: state => {
@@ -35,6 +40,7 @@ const userSlice = createSlice({
       state.error = null;
     },
   },
+<<<<<<< HEAD
   extraReducers: builder => {
     // Listen for the resetApiState action
     builder.addCase(resetApiState, () => {
@@ -42,6 +48,8 @@ const userSlice = createSlice({
       return initialState;
     });
   },
+=======
+>>>>>>> main
 });
 
 export const { setUser, setLoading, setError, clearUser } = userSlice.actions;

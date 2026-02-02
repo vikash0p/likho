@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import { baseApi,  } from './baseApi';
+=======
+import { baseApi } from './baseApi';
+>>>>>>> main
 import type * as UserTypes from '@/src/types/user.types';
 
 export const userApi = baseApi.injectEndpoints({
@@ -63,12 +67,5 @@ export const userApi = baseApi.injectEndpoints({
   overrideExisting: false,
 });
 
-export const {
-  useRegisterUserMutation,
-  useLoginUserMutation,
-  useLogoutUserMutation,
-  useGetUserProfileQuery,
-  useLazyGetUserProfileQuery,
-  useUpdateUserMutation,
-  useDeleteUserMutation,
-} = userApi;
+export const { useRegisterUserMutation, useLoginUserMutation, useLogoutUserMutation, useGetUserProfileQuery, useUpdateUserMutation, useDeleteUserMutation } =
+  userApi;

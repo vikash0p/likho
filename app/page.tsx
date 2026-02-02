@@ -1,20 +1,21 @@
-'use client';
-import React from 'react';
+import HomeLeft from '@/components/home/HomeLeft';
+import HomeRight from '@/components/home/HomeRight';
+import { HomeMetaData } from '@/components/metadata/HomeMetaData';
+import { Metadata } from 'next';
 
-const Home = () => {
+export const metadata: Metadata = HomeMetaData;
+
+const ModernNotesHero = () => {
   return (
-    <div className=''>
-      <p>
-        Home Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium rerum nesciunt architecto corporis dicta iusto quasi numquam, voluptatibus
-        possimus voluptatem beatae neque asperiores deserunt reiciendis corrupti totam assumenda ad? Nisi quidem error qui, iure ab dolorem commodi eum quisquam
-        omnis nam magnam aperiam corporis, laboriosam magni accusamus. Reiciendis, suscipit non. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsa
-        beatae corrupti quas corporis quia rerum error nihil nemo rem blanditiis molestias, quisquam, expedita hic veniam. Dicta, voluptate debitis iure
-        dolorem, nulla fuga, voluptatem doloribus cum cumque consectetur sit non qui aliquam? Temporibus maiores corporis exercitationem nesciunt corrupti,
-        voluptates quaerat repudiandae.
-      </p>
-
+    <div className='min-h-[calc(100vh-4.5rem)] flex items-center justify-center p-4 md:p-8'>
+      <div className='w-full max-w-7xl mx-auto'>
+        <div className='flex flex-col items-center gap-8 lg:flex-row lg:gap-12'>
+          <HomeLeft />
+          <HomeRight />
+        </div>
+      </div>
     </div>
   );
 };
 
-export default Home;
+export default ModernNotesHero;
