@@ -9,7 +9,7 @@ import NotesError from '../utils/error/NotesError';
 import { useNotes } from '@/src/store/hooks/useNotes';
 
 const NotesContainer = () => {
-  
+
   const { isLoading, isSuccess, isError, notes } = useNotes();
 
   if (isLoading ) {

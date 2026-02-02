@@ -19,7 +19,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { notesSideBarData } from '@/src/constant/navbar.constant';
 import NotesFolderSideBar from './NotesFolderSideBar';
-import {useNavigationHook} from '@/src/store/hooks';
+import { useNavigationHook } from '@/src/store/hooks';
 import { useNotesFilterStore } from '@/src/store/zustand/useNotesFilterStore';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 
@@ -38,19 +38,26 @@ export default function NotesSideBar() {
   };
 
   return (
-    <Sidebar>
+    <Sidebar collapsible='icon' className='group'>
       <SidebarContent>
+        {/* ---------------- Logo Section ---------------- */}
         <SidebarGroup>
           <SidebarGroupLabel>
             <div className='flex items-center justify-between w-full'>
-              <Link href='/'>
-                <Image src='/images/logo.png' alt='logo' width={100} height={100} className='w-16 h-auto sm:w-20' />
+              {/* Full Logo (visible when NOT collapsed) */}
+              <Link href='/notes' className='group-data-[collapsible=icon]:hidden'>
+                <Image src='/images/logo.png' alt='logo' width={100} height={40} className='w-20 h-auto' />
               </Link>
+
               <SidebarTrigger className='lg:hidden' />
             </div>
           </SidebarGroupLabel>
 
+          {/* ---------------- Navigation ---------------- */}
           <SidebarGroupContent>
+            <Link href='/notes' className='hidden group-data-[collapsible=icon]:block'>
+              <Image src='/images/splesh.png' alt='splash' width={32} height={32} className='w-8 h-8' />
+            </Link>
             <SidebarMenu className='mt-5'>
               {NOTES_SIDEBAR_NAV_ITEMS.map(item => {
                 const isActive = pathname === item.path;
@@ -61,9 +68,9 @@ export default function NotesSideBar() {
                       <Link
                         href={item.path}
                         onClick={() => handleNavClick(item.path)}
-                        className={isActive ? 'bg-primary text-primary-foreground font-semibold' : ''}>
+                        className={`flex items-center gap-2 ${isActive ? 'bg-primary text-primary-foreground font-semibold' : ''}`}>
                         <item.icon />
-                        <span>{item.name}</span>
+                        <span className='group-data-[collapsible=icon]:hidden'>{item.name}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -71,18 +78,33 @@ export default function NotesSideBar() {
               })}
             </SidebarMenu>
 
-            {isAuthenticated && <NotesFolderSideBar />}
+            {/* Notes Folder (hide in icon mode) */}
+            {isAuthenticated && (
+              <div className='group-data-[collapsible=icon]:hidden mt-4'>
+                <NotesFolderSideBar />
+              </div>
+            )}
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {isAuthenticated && (
-          <div className={`px-3 pb-4 mt-auto ${pathname === '/notes/add' ? 'hidden' : 'block'}`}>
-            <Button asChild className='w-full gap-2'>
+        {/* ---------------- Add Notes Button ---------------- */}
+        {isAuthenticated && pathname !== '/notes/add' && (
+          <div className='mt-auto pb-4 px-2 group-data-[collapsible=icon]:px-0'>
+            {/* Full Button (uses px-3) */}
+            <Button asChild className='w-full gap-2 group-data-[collapsible=icon]:hidden'>
               <Link href='/notes/add'>
-                <Plus className='size-4' />
                 Add Notes
               </Link>
             </Button>
+
+            {/* Icon Button (NO px-3 influence) */}
+            <div className='hidden group-data-[collapsible=icon]:flex px-0'>
+              <Button asChild size='icon' className='mx-auto'>
+                <Link href='/notes/add'>
+                  <Plus className='size-4' />
+                </Link>
+              </Button>
+            </div>
           </div>
         )}
       </SidebarContent>
