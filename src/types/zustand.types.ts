@@ -1,3 +1,5 @@
+<<<<<<< HEAD
+=======
 
 export interface ILoginState {
   email: string;
@@ -10,6 +12,7 @@ export interface ILoginState {
   reset: () => void;
 }
 
+>>>>>>> main
 export interface IRegisterState {
   name: string;
   email: string;
@@ -24,14 +27,38 @@ export interface IRegisterState {
   setConfirmPassword: (value: string) => void;
   toggleSecurePassword: () => void;
   toggleSecureConfirm: () => void;
+<<<<<<< HEAD
+
+  reset: () => void;
+}
+
+export interface ILoginState {
+  email: string;
+  password: string;
+  secure: boolean;
+
+  setEmail: (email: string) => void;
+  setPassword: (password: string) => void;
+  setSecure: (secure: boolean) => void;
+
+  reset: () => void;
+}
+
+export interface IEditAccountState {
+=======
   reset: () => void;
 }
 
 export interface EditAccountState {
+>>>>>>> main
   name: string;
   currentPassword: string;
   password: string;
   confirmPassword: string;
+<<<<<<< HEAD
+
+=======
+>>>>>>> main
   showCurrentPassword: boolean;
   showPassword: boolean;
   showConfirmPassword: boolean;
@@ -40,6 +67,14 @@ export interface EditAccountState {
   setCurrentPassword: (value: string) => void;
   setPassword: (value: string) => void;
   setConfirmPassword: (value: string) => void;
+<<<<<<< HEAD
+
+  toggleCurrentPassword: () => void;
+  togglePassword: () => void;
+  toggleConfirmPassword: () => void;
+
+  reset: () => void;
+=======
   toggleCurrentPassword: () => void;
   togglePassword: () => void;
   toggleConfirmPassword: () => void;
@@ -90,4 +125,5 @@ export interface SearchState {
   debouncedSearch: string;
   setSearch: (value: string) => void;
   clearSearch: () => void;
+>>>>>>> main
 }

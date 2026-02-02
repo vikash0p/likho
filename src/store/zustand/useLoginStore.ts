@@ -1,7 +1,12 @@
 'use client';
 
+<<<<<<< HEAD
+import { create } from "zustand";
+import type { ILoginState } from "@/src/types/zustand.types";
+=======
 import { create } from 'zustand';
 import type { ILoginState } from '@/src/types/zustand.types';
+>>>>>>> main
 
 const initialState = {
   email: '',

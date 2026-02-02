@@ -1,5 +1,9 @@
 import { create } from 'zustand';
+<<<<<<< HEAD
+import type { IEditAccountState } from '@/src/types/zustand.types';
+=======
 import type { EditAccountState } from '@/src/types/zustand.types';
+>>>>>>> main
 
 const initialState = {
   name: '',
@@ -11,7 +15,7 @@ const initialState = {
   showConfirmPassword: false,
 };
 
-export const useEditAccountStore = create<EditAccountState>(set => ({
+export const useEditAccountStore = create<IEditAccountState>(set => ({
   ...initialState,
 
   setName: value => set({ name: value }),

@@ -1,4 +1,8 @@
 'use client';
+<<<<<<< HEAD
+export const dynamic = 'force-dynamic';
+=======
+>>>>>>> main
 import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -8,26 +12,65 @@ import { useLoginStore } from '@/src/store/zustand/useLoginStore';
 import { validateLogin, getErrorMessage } from '@/src/utils';
 import { useAppToast, useNavigationHook } from '@/src/store/hooks';
 import { useLoginUserMutation } from '@/src/store/redux-toolkit/api/userApi';
+<<<<<<< HEAD
+import { useRouter, useSearchParams } from 'next/navigation';
+import { ReusableLabelWithStar } from '@/components/reusable/ReusableLabelWithStar';
+=======
 import { ReusableLabelWithStar } from '@/components/reusable/ReusableLabelWithStar';
 import { useUser } from "@/src/store/redux-toolkit/hooks";
 import UserExistCard from "../card/UserExistCard";
 
 const LoginForm = () => {
 
+>>>>>>> main
 
   const { email, password, secure, setEmail, setPassword, setSecure, reset } = useLoginStore();
   const { errors, valid } = validateLogin({ email, password });
   const { showToast } = useAppToast();
+<<<<<<< HEAD
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const callbackUrl = searchParams.get('callbackUrl')
+
+=======
+>>>>>>> main
   const [loginUser, { isLoading }] = useLoginUserMutation();
   const { router } = useNavigationHook();
   const {isAuthenticated}=useUser();
 
+<<<<<<< HEAD
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!valid) {
+      showToast(errors[0], 'error');
+      return;
+    }
+
+    try {
+      const payload = {
+        email,
+        password,
+      };
+
+      const res = await loginUser(payload).unwrap();
+
+      if (res.success) {
+        showToast(res.message, 'success');
+        reset();
+        router.push(callbackUrl || '/');
+        router.refresh();
+      } else {
+        showToast(res.message, 'error');
+=======
   if (isAuthenticated) return <UserExistCard />
     const onSubmit = async (e: React.FormEvent) => {
       e.preventDefault();
       if (!valid) {
         showToast(errors[0], 'error');
         return;
+>>>>>>> main
       }
       try {
         const payload = { email, password };

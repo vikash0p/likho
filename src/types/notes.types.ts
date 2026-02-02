@@ -3,7 +3,10 @@ export interface IUser {
   name: string;
   email: string;
 }
+<<<<<<< HEAD
+=======
 
+>>>>>>> main
 export interface INote {
   _id: string;
   title: string;
@@ -43,8 +46,11 @@ export interface ICreateNoteDto {
   folder?: string;
   color?: string;
   reminder?: string | null;
+<<<<<<< HEAD
+=======
   isPinned:boolean;
   isFavourite:boolean;
+>>>>>>> main
 }
 
 export type IUpdateNoteDto = Partial<{
