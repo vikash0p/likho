@@ -1,7 +1,8 @@
+import { Metadata } from 'next';
+
 import HomeLeft from '@/components/home/HomeLeft';
 import HomeRight from '@/components/home/HomeRight';
 import { HomeMetaData } from '@/components/metadata/HomeMetaData';
-import { Metadata } from 'next';
 
 export const metadata: Metadata = HomeMetaData;
 
