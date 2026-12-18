@@ -1,5 +1,5 @@
-import UserContainer from '@/components/container/UserContainer';
 import { Metadata } from 'next';
+import UserContainer from '@/components/container/UserContainer';
 
 export const metadata: Metadata = {
   title: 'Profile | Likho',

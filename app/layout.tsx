@@ -1,3 +1,4 @@
+// @ts-expect-error CSS is handled by the Next.js bundler.
 import './globals.css';
 import type { Metadata } from 'next';
 import GlobalLayout from '@/components/global/GlobalLayout';
