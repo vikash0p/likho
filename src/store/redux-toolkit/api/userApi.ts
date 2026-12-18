@@ -1,5 +1,5 @@
-import { baseApi } from './baseApi';
 import type * as UserTypes from '@/src/types/user.types';
+import { baseApi } from './baseApi';
 
 export const userApi = baseApi.injectEndpoints({
   endpoints: builder => ({

@@ -1,5 +1,5 @@
-import { toast, Bounce, TypeOptions } from "react-toastify";
 import { useTheme } from "next-themes";
+import { Bounce, type TypeOptions, toast } from "react-toastify";
 
 export const useAppToast = () => {
   const { theme, systemTheme } = useTheme();

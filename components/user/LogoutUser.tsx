@@ -1,13 +1,13 @@
 'use client';
 
-import { LogOut } from '@/src/assets/icons';
 import { Button } from '@/components/ui/button';
-import { useAppToast } from '@/src/store/hooks/useAppToast';
-import { useAppDispatch } from '@/src/store/redux-toolkit/hooks';
-import { useLogoutUserMutation } from '@/src/store/redux-toolkit/api/userApi';
-import { resetState } from '@/src/store/redux-toolkit/api/baseApi';
-import { clearUser } from '@/src/store/redux-toolkit/slices/userSlice';
+import { LogOut } from '@/src/assets/icons';
 import { useNavigationHook } from "@/src/store/hooks";
+import { useAppToast } from '@/src/store/hooks/useAppToast';
+import { resetState } from '@/src/store/redux-toolkit/api/baseApi';
+import { useLogoutUserMutation } from '@/src/store/redux-toolkit/api/userApi';
+import { useAppDispatch } from '@/src/store/redux-toolkit/hooks';
+import { clearUser } from '@/src/store/redux-toolkit/slices/userSlice';
 
 
 const LogoutUser = () => {

@@ -1,7 +1,7 @@
 import type * as notesTypes from '@/src/types/notes.types';
-import { baseApi } from './baseApi';
+import { favouritesTag, foldersTag, notesListTag, noteTag, pinnedTag, searchTag } from '../tags/notesTags';
 import { buildQuery } from '../utils/buildQuery';
-import { favouritesTag, foldersTag, noteTag, notesListTag, searchTag, pinnedTag } from '../tags/notesTags';
+import { baseApi } from './baseApi';
 
 export const notesApi = baseApi.injectEndpoints({
   overrideExisting: true,

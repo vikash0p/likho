@@ -1,8 +1,8 @@
 'use client';
-import SearchBar from '../navbar/SearchBar';
-import NavbarLinks from '../navbar/NavbarLinks';
-import MobileNavbar from '../navbar/MobileNavbar';
 import {  SidebarTrigger } from '@/components/ui/sidebar';
+import MobileNavbar from '../navbar/MobileNavbar';
+import NavbarLinks from '../navbar/NavbarLinks';
+import SearchBar from '../navbar/SearchBar';
 
 const NotesNavbar = () => {
   return (

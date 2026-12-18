@@ -1,17 +1,18 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardAction } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import Link from 'next/link';
+import { ReusableLabelWithStar } from '@/components/reusable/ReusableLabelWithStar';
+import { Button } from '@/components/ui/button';
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import { Eye, EyeOff } from '@/src/assets/icons';
-import { validateRegister, getErrorMessage } from '@/src/utils';
 import { useAppToast, useNavigationHook } from '@/src/store/hooks';
 import { useRegisterUserMutation } from '@/src/store/redux-toolkit/api/userApi';
-import { ReusableLabelWithStar } from '@/components/reusable/ReusableLabelWithStar';
-import { useRegisterStore } from '@/src/store/zustand/useRegisterStore';
 import { useUser } from "@/src/store/redux-toolkit/hooks";
+import { useRegisterStore } from '@/src/store/zustand/useRegisterStore';
+import { getErrorMessage, validateRegister } from '@/src/utils';
 import UserExistCard from "../card/UserExistCard";
+
 const RegisterForm = () => {
 
   const { router } = useNavigationHook();

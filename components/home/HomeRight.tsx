@@ -1,9 +1,9 @@
 'use client';
 
-import { ArrowRight, CheckCircle, Sparkles, Shield, Users, Zap } from '@/src/assets/icons';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import Link from 'next/link';
+import { ArrowRight, CheckCircle, Shield, Sparkles, Users, Zap } from '@/src/assets/icons';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 
 const HomeRight = () => {

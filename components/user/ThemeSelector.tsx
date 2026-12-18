@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { useTheme } from 'next-themes';
+import { useEffect, useState } from 'react';
 
 import ThemeHeader from '../theme/ThemeHeader';
-import ThemeOptionsGrid from '../theme/ThemeOptionsGrid';
 import ThemeInformationCard from '../theme/ThemeInformationCard';
+import ThemeOptionsGrid from '../theme/ThemeOptionsGrid';
 import ThemeTipsCard from '../theme/ThemeTipsCard';
 
 const ThemeSelector = () => {

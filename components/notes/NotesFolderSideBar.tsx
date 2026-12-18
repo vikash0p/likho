@@ -1,14 +1,13 @@
 'use client';
-import { useState, useRef, useEffect } from 'react';
-import { ChevronDown, Folder, FolderOpen } from '@/src/assets/icons';
-import { motion, AnimatePresence } from 'framer-motion';
-import { cn } from '@/lib/utils';
-
-import { useGetAllFoldersByUserIdQuery } from '@/src/store/redux-toolkit/api/notesApi';
-import { useNotesFilterStore } from '@/src/store/zustand/useNotesFilterStore';
-import { useUser } from '@/src/store/redux-toolkit/hooks';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { cn } from '@/lib/utils';
+import { ChevronDown, Folder, FolderOpen } from '@/src/assets/icons';
 import { useNavigationHook } from '@/src/store/hooks';
+import { useGetAllFoldersByUserIdQuery } from '@/src/store/redux-toolkit/api/notesApi';
+import { useUser } from '@/src/store/redux-toolkit/hooks';
+import { useNotesFilterStore } from '@/src/store/zustand/useNotesFilterStore';
 
 const NotesFolderDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);

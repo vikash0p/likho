@@ -1,8 +1,8 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import GlobalLayout from '@/components/global/GlobalLayout';
-import { aldrich } from '@/src/assets/fonts';
 import { LayoutMetaData } from '@/components/metadata/LayoutMetaData';
+import { aldrich } from '@/src/assets/fonts';
 
 export const metadata: Metadata = LayoutMetaData;
 

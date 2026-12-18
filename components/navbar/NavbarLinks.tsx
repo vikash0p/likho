@@ -1,10 +1,10 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Avatar, AvatarFallback } from '../ui/avatar';
 import { NAVBAR, NAVBAR_LOGGED_IN } from '@/src/constant/navbar.constant';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 import { getInitials } from '@/src/utils/getInitials';
+import { Avatar, AvatarFallback } from '../ui/avatar';
 
 const NavbarLinks = () => {
   const pathname = usePathname();

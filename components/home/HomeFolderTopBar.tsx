@@ -1,11 +1,11 @@
 'use client';
+import { useTransition } from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
 /** biome-ignore-all lint/suspicious/noArrayIndexKey: <ignore> */
 import { useGetAllFoldersByUserIdQuery } from '@/src/store/redux-toolkit/api/notesApi';
-import { Button } from '../ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
-import { useNotesFilterStore } from '@/src/store/zustand/useNotesFilterStore';
-import { useTransition } from 'react';
 import { useUser } from "@/src/store/redux-toolkit/hooks";
+import { useNotesFilterStore } from '@/src/store/zustand/useNotesFilterStore';
+import { Button } from '../ui/button';
 
 
 // FIXME: add folder skeleton

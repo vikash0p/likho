@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import UserContainer from '@/components/container/UserContainer';
 
 export const metadata: Metadata = {

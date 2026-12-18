@@ -1,5 +1,5 @@
-import { NoteEditorState } from "@/src/types/zustand.types";
 import { create } from 'zustand';
+import type { NoteEditorState } from "@/src/types/zustand.types";
 
 
 

@@ -1,8 +1,8 @@
 'use client';
 
-import { SearchX, RotateCcw } from '@/src/assets/icons';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { RotateCcw, SearchX } from '@/src/assets/icons';
 
 interface SearchErrorStateProps {
   onRetry?: () => void;

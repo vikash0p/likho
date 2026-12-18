@@ -1,9 +1,8 @@
-import { FaNoteSticky } from 'react-icons/fa6';
-import { AiFillHeart, AiFillSetting, TiHome, FaPlus, User, Palette } from '@/src/assets/icons';
-import { FaRegistered } from 'react-icons/fa6';
-import { RiLoginCircleFill } from 'react-icons/ri';
 import type { IconType } from 'react-icons';
+import { FaNoteSticky, FaRegistered } from 'react-icons/fa6';
 import { MdPushPin } from 'react-icons/md';
+import { RiLoginCircleFill } from 'react-icons/ri';
+import { AiFillHeart, AiFillSetting, FaPlus, Palette, TiHome, User } from '@/src/assets/icons';
 
 export interface NavItem {
   name: string;

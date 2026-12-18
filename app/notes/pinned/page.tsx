@@ -1,5 +1,5 @@
+import type { Metadata } from "next";
 import PinnedContainer from "@/components/container/PinnedContainer"
-import { Metadata } from "next";
 
 export const metadata:Metadata = {
   title: 'Pinned Notes | Likho',

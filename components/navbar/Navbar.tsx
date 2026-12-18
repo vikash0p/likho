@@ -1,11 +1,11 @@
 'use client';
 
 import Image from 'next/image';
-import SearchBar from './SearchBar';
-import NavbarLinks from './NavbarLinks';
-import MobileNavbar from './MobileNavbar';
 import Link from 'next/link';
 import { useUser } from "@/src/store/redux-toolkit/hooks";
+import MobileNavbar from './MobileNavbar';
+import NavbarLinks from './NavbarLinks';
+import SearchBar from './SearchBar';
 
 const Navbar = () => {
   const {isAuthenticated}=useUser();

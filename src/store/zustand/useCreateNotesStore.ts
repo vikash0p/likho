@@ -1,5 +1,6 @@
 import { create } from 'zustand';
-import { CreateNoteState } from '../../types/zustand.types';
+import type { CreateNoteState } from '../../types/zustand.types';
+
 const initialState = {
   title: '',
   content: '',

@@ -1,15 +1,15 @@
 'use client';
-import React from 'react';
-import { Eye, EyeOff } from '@/src/assets/icons';
+import type React from 'react';
 import { Button } from '@/components/ui/button';
 import { DialogClose, DialogFooter } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useAppToast } from '@/src/store/hooks/useAppToast';
+import { Eye, EyeOff } from '@/src/assets/icons';
 import { useNavigationHook } from '@/src/store/hooks';
-import { useEditAccountStore } from '@/src/store/zustand/useEditAccountStore';
+import { useAppToast } from '@/src/store/hooks/useAppToast';
 import { useUpdateUserMutation } from '@/src/store/redux-toolkit/api/userApi';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
+import { useEditAccountStore } from '@/src/store/zustand/useEditAccountStore';
 import { ReusableLabelWithStar } from '../reusable/ReusableLabelWithStar';
 
 

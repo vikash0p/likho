@@ -1,13 +1,13 @@
 'use client';
 import Link from 'next/link';
-import type { INote } from '@/src/types/notes.types';
-import { Calendar, MdEditSquare } from '@/src/assets/icons';
-import { formatDate } from '@/src/utils/formatDate';
-import { useCardBackgroundColor, useNavigationHook } from '@/src/store/hooks';
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import DeleteButton from '@/components/notes/DeleteButton';
 import FavouriteButton from '@/components/notes/FavouriteButton';
 import PinnedButton from '@/components/notes/PinnedButton';
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Calendar, MdEditSquare } from '@/src/assets/icons';
+import { useCardBackgroundColor, useNavigationHook } from '@/src/store/hooks';
+import type { INote } from '@/src/types/notes.types';
+import { formatDate } from '@/src/utils/formatDate';
 
 interface NotesCardProps {
   note: INote;

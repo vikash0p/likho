@@ -1,8 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import Image from 'next/image';
-import { Plus } from '@/src/assets/icons';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 import {
   Sidebar,
@@ -15,13 +15,12 @@ import {
   SidebarMenuItem,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
-
-import { Button } from '@/components/ui/button';
+import { Plus } from '@/src/assets/icons';
 import { notesSideBarData } from '@/src/constant/navbar.constant';
-import NotesFolderSideBar from './NotesFolderSideBar';
 import { useNavigationHook } from '@/src/store/hooks';
-import { useNotesFilterStore } from '@/src/store/zustand/useNotesFilterStore';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
+import { useNotesFilterStore } from '@/src/store/zustand/useNotesFilterStore';
+import NotesFolderSideBar from './NotesFolderSideBar';
 
 export default function NotesSideBar() {
   const { pathname } = useNavigationHook();

@@ -1,10 +1,11 @@
 'use client';
-import { Edit } from '@/src/assets/icons';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Edit } from '@/src/assets/icons';
 import { EditUserName } from './EditUserName';
 import { EditUserPassword } from './EditUserPassword';
+
 const EditUserDialog = () => {
   return (
     <Dialog>

@@ -1,5 +1,5 @@
+import type { Metadata } from "next";
 import FavouriteContainer from "@/components/container/FavouriteContainer";
-import { Metadata } from "next";
 
 export const metadata:Metadata = {
   title: 'Favourite Notes | Likho',

@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect } from 'react';
 import { useParams } from 'next/navigation';
+import { useEffect } from 'react';
+import { FaStar, MdPushPin, Pin, Star } from '@/src/assets/icons';
+import {useNavigationHook} from "@/src/store/hooks";
 import { useGetNoteByIdQuery, useUpdateNoteMutation } from '@/src/store/redux-toolkit/api/notesApi';
 import { useNoteEditorStore } from '@/src/store/zustand/useNoteEditorStore';
-import { Button } from '../ui/button';
 import SingleFolderDropdown from '../SingleNotes/SingleFolderDropdown';
-import { MdPushPin, Pin, Star, FaStar } from '@/src/assets/icons';
-import {useNavigationHook} from "@/src/store/hooks";
+import { Button } from '../ui/button';
 
 const NoteEditor = () => {
   const { singleNotes } = useParams() as any;

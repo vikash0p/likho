@@ -1,7 +1,7 @@
 'use client';
 
-import { Notebook, CheckCircle, FileText, Sparkles, Shield, Zap } from '@/src/assets/icons';
 import { Card, CardContent } from '@/components/ui/card';
+import { CheckCircle, FileText, Notebook, Shield, Sparkles, Zap } from '@/src/assets/icons';
 
 const HomeLeft = () => {
   return (

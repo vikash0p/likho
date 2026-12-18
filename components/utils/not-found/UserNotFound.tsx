@@ -2,9 +2,9 @@
 
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import {  ArrowRight, } from '@/src/assets/icons';
 import {useNavigationHook} from '@/src/store/hooks';
-import { cn } from '@/lib/utils';
 
 const UserNotFound = () => {
 

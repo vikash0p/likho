@@ -1,15 +1,15 @@
 'use client';
+import Link from 'next/link';
+import { ReusableLabelWithStar } from '@/components/reusable/ReusableLabelWithStar';
 import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import Link from 'next/link';
 import { Eye, EyeOff } from '@/src/assets/icons';
-import { useLoginStore } from '@/src/store/zustand/useLoginStore';
-import { validateLogin, getErrorMessage } from '@/src/utils';
 import { useAppToast, useNavigationHook } from '@/src/store/hooks';
 import { useLoginUserMutation } from '@/src/store/redux-toolkit/api/userApi';
-import { ReusableLabelWithStar } from '@/components/reusable/ReusableLabelWithStar';
 import { useUser } from "@/src/store/redux-toolkit/hooks";
+import { useLoginStore } from '@/src/store/zustand/useLoginStore';
+import { getErrorMessage, validateLogin } from '@/src/utils';
 import UserExistCard from "../card/UserExistCard";
 
 const LoginForm = () => {

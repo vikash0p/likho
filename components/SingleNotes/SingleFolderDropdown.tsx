@@ -1,15 +1,15 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
-import { ChevronDown, Folder, FolderOpen, Plus, Check } from '@/src/assets/icons';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
+import { Check, ChevronDown, Folder, FolderOpen, Plus } from '@/src/assets/icons';
 import { useGetAllFoldersByUserIdQuery } from '@/src/store/redux-toolkit/api/notesApi';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
-import { Skeleton } from '@/components/ui/skeleton';
 import { useNoteEditorStore } from '@/src/store/zustand/useNoteEditorStore';
-import { Input } from '../ui/input';
 import { Button } from '../ui/button';
+import { Input } from '../ui/input';
 
 const SingleFolderDropdown = () => {
 

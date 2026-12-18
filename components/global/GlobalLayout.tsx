@@ -1,11 +1,11 @@
 'use client';
-import Navbar from '../navbar/Navbar';
-import { ThemeProvider } from './theme-provider';
-import ReduxToolkitProvider from './reduxToolkit-provider';
-import { ToastContainer } from 'react-toastify';
-import GlobalUserLoader from './GlobalUserLoader';
-import Footer from '../navbar/Footer';
 import { usePathname } from 'next/navigation';
+import { ToastContainer } from 'react-toastify';
+import Footer from '../navbar/Footer';
+import Navbar from '../navbar/Navbar';
+import GlobalUserLoader from './GlobalUserLoader';
+import ReduxToolkitProvider from './reduxToolkit-provider';
+import { ThemeProvider } from './theme-provider';
 
 const GlobalLayout = ({ children }: { children: React.ReactNode }) => {
   const pathName = usePathname();

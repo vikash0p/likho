@@ -2,8 +2,8 @@
 import { useGetAllFavouriteNotesQuery } from "@/src/store/redux-toolkit/api/notesApi";
 import { useUser } from "@/src/store/redux-toolkit/hooks";
 import NotesCard from "../utils/card/NotesCard";
-import NotesLoading from "../utils/loading/NotesLoading";
 import NotesError from "../utils/error/NotesError";
+import NotesLoading from "../utils/loading/NotesLoading";
 import FavouriteNotesNotFound from "../utils/not-found/FavouriteNotesNotFound";
 
 const FavouriteContainer = () => {

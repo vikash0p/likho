@@ -1,12 +1,12 @@
 'use client';
 
+import { useRouter } from "next/navigation";
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
-import { useEditNameStore } from '@/src/store/zustand/useEditNameStore';
 import { useAppToast } from '@/src/store/hooks/useAppToast';
 import { useUpdateUserMutation } from "@/src/store/redux-toolkit/api/userApi";
-import { useRouter } from "next/navigation";
+import { useEditNameStore } from '@/src/store/zustand/useEditNameStore';
 import { ReusableLabelWithStar } from "../reusable/ReusableLabelWithStar";
 
 

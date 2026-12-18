@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { useGetUserProfileQuery } from '@/src/store/redux-toolkit/api/userApi';
-import { setUser, setLoading, setError, clearUser } from '@/src/store/redux-toolkit/slices/userSlice';
+import { clearUser, setError, setLoading, setUser } from '@/src/store/redux-toolkit/slices/userSlice';
 
 interface GlobalUserLoaderProps {
   children: React.ReactNode;

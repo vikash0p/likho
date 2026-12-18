@@ -1,8 +1,8 @@
 'use client';
 
-import { Search, CheckCircle } from '@/src/assets/icons';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import { CheckCircle, Search } from '@/src/assets/icons';
 
 interface SearchResultsHeaderProps {
   searchTerm: string;

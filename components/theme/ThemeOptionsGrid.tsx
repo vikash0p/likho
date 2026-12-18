@@ -1,8 +1,8 @@
 'use client';
 
-import { Check } from '@/src/assets/icons';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { Check } from '@/src/assets/icons';
 import { THEME_OPTIONS } from '@/src/constant/theme.constant';
 
 interface ThemeOptionsGridProps {

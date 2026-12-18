@@ -1,9 +1,9 @@
 'use client';
 
+import { useUser } from '@/src/store/redux-toolkit/hooks';
+import type { IGetNotesArgs } from '@/src/types/notes.types';
 import { useGetNotesByUserIdQuery } from '../redux-toolkit/api/notesApi';
 import { useNotesFilterStore } from '../zustand/useNotesFilterStore';
-import type { IGetNotesArgs } from '@/src/types/notes.types';
-import { useUser } from '@/src/store/redux-toolkit/hooks';
 export const useNotes = () => {
   const { currentPage, selectedFolder } = useNotesFilterStore();
   const { userId } = useUser();

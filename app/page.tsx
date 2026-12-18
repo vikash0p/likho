@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 
 import HomeLeft from '@/components/home/HomeLeft';
 import HomeRight from '@/components/home/HomeRight';

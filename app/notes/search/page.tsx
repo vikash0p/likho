@@ -1,5 +1,5 @@
+import type { Metadata } from "next";
 import SearchContainer from '@/components/container/SearchContainer';
-import { Metadata } from "next";
 
 export const metadata:Metadata = {
   title: 'Search Notes | Likho',

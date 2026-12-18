@@ -1,9 +1,9 @@
 'use client';
-import React from 'react';
-import { Star, FaStar} from '@/src/assets/icons';
+import type React from 'react';
+import { FaStar, Star } from '@/src/assets/icons';
+import { useAppToast } from "@/src/store/hooks";
 import { useToggleFavouriteMutation } from '@/src/store/redux-toolkit/api/notesApi';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
-import { useAppToast } from "@/src/store/hooks";
 import { getErrorMessage } from "@/src/utils";
 
 interface FavouriteButtonProps {

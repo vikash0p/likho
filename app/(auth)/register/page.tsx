@@ -1,5 +1,5 @@
+import type { Metadata } from "next";
 import RegisterForm from "@/components/utils/forms/RegisterForm";
-import { Metadata } from "next";
 
 
 export const metadata:Metadata = {

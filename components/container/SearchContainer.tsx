@@ -1,16 +1,15 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useUser } from '@/src/store/redux-toolkit/hooks';
-import { useSearchState } from '@/src/store/zustand/useSearchState';
-
-import { useSearchNotesQuery } from '@/src/store/redux-toolkit/api/notesApi';
+import { useEffect, useState } from 'react';
 import { SearchEmptyState } from '@/components/search/SearchEmptyState';
 import { SearchErrorState } from '@/components/search/SearchErrorState';
 import { SearchNoResults } from '@/components/search/SearchNoResults';
 import { SearchResultsHeader } from '@/components/search/SearchResultsHeader';
-import NotesLoading from '@/components/utils/loading/NotesLoading';
 import NotesCard from '@/components/utils/card/NotesCard';
+import NotesLoading from '@/components/utils/loading/NotesLoading';
+import { useSearchNotesQuery } from '@/src/store/redux-toolkit/api/notesApi';
+import { useUser } from '@/src/store/redux-toolkit/hooks';
+import { useSearchState } from '@/src/store/zustand/useSearchState';
 
 const SearchContainer = () => {
   const { search, debouncedSearch, setSearch } = useSearchState();

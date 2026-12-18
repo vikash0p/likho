@@ -1,11 +1,11 @@
 'use client';
 
+import { MdDelete } from 'react-icons/md';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '@/components/ui/dialog';
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { useAppToast } from "@/src/store/hooks/useAppToast";
 import { useDeleteNoteMutation } from '@/src/store/redux-toolkit/api/notesApi';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
-import { MdDelete } from 'react-icons/md';
 
 const DeleteButton = ({ id }: { id: string }) => {
   const { userId } = useUser();

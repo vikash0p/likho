@@ -1,5 +1,5 @@
-import { EditNameState } from "@/src/types/zustand.types";
 import { create } from 'zustand';
+import type { EditNameState } from "@/src/types/zustand.types";
 
 
 const initialState = {

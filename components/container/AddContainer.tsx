@@ -1,12 +1,12 @@
 'use client';
 
+import { FaStar, MdPushPin, Pin, Star } from '@/src/assets/icons';
+import { useNavigationHook } from "@/src/store/hooks";
 import { useCreateNoteMutation } from '@/src/store/redux-toolkit/api/notesApi';
-import { Button } from '../ui/button';
-import SingleFolderDropdown from '../SingleNotes/SingleFolderDropdown';
-import { MdPushPin, Pin, Star, FaStar } from '@/src/assets/icons';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 import { useCreateNotesStore } from '@/src/store/zustand/useCreateNotesStore';
-import { useNavigationHook } from "@/src/store/hooks";
+import SingleFolderDropdown from '../SingleNotes/SingleFolderDropdown';
+import { Button } from '../ui/button';
 
 
 const NoteEditor = () => {

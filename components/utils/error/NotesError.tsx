@@ -1,14 +1,14 @@
 /** biome-ignore-all lint/style/useImportType: <ignore> */
 'use client';
 
+import { SerializedError } from '@reduxjs/toolkit';
+import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
+import Image from 'next/image';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import Image from 'next/image';
-import { AlertCircle, RefreshCcw, Loader2, ArrowRight, UserX } from '@/src/assets/icons';
-import { FetchBaseQueryError } from '@reduxjs/toolkit/query';
-import { SerializedError } from '@reduxjs/toolkit';
-import { useState } from 'react';
 import { cn } from '@/lib/utils';
+import { AlertCircle, ArrowRight, Loader2, RefreshCcw, UserX } from '@/src/assets/icons';
 import {useNavigationHook} from '@/src/store/hooks';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 

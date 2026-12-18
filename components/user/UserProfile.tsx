@@ -1,14 +1,14 @@
 'use client';
-import { Mail, CheckCircle, Settings, Bell, Key, User } from '@/src/assets/icons';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { Bell, CheckCircle, Key, Mail, Settings, User } from '@/src/assets/icons';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
+import UserNotFound from '../utils/not-found/UserNotFound';
 import DeleteUser from './DeleteUser';
 import HelpCard from './HelpCard';
 import LogoutUser from './LogoutUser';
 import ProfileItem from './ProfileItem';
 import UserProfileHeader from './UserProfileHeader';
-import UserNotFound from '../utils/not-found/UserNotFound';
 
 const UserProfile = () => {
 

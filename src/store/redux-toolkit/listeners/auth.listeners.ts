@@ -1,9 +1,9 @@
 import { isRejectedWithValue } from '@reduxjs/toolkit';
 import { baseApi } from '../api/baseApi';
 import { userApi } from '../api/userApi';
+import { listenerMiddleware } from '../listenerMiddleware';
 import { clearUser } from '../slices/userSlice';
 import type { RootState } from '../store';
-import { listenerMiddleware } from '../listenerMiddleware';
 
 export function setupAuthListeners() {
   // ✅ LOGIN SUCCESS

@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
-import { ArrowLeft } from '@/src/assets/icons';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { ArrowLeft } from '@/src/assets/icons';
 import { TABS } from '@/src/constant/navbar.constant';
 import ThemeSelector from '../user/ThemeSelector';
 import UserProfile from '../user/UserProfile';

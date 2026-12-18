@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect } from 'react';
 import {
   Pagination,
@@ -13,7 +14,6 @@ import {
 import { useNotes } from '@/src/store/hooks/useNotes';
 import { useNotesFilterStore } from '@/src/store/zustand/useNotesFilterStore';
 import PaginationSkeleton from '../utils/loading/PaginationSkeleton';
-import { useSearchParams, useRouter } from 'next/navigation';
 
 const NotesPagination = () => {
   const { notesBottomData, isLoading, isFetching } = useNotes();

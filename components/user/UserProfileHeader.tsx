@@ -1,11 +1,11 @@
 'use client';
 
-import { CardHeader } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Mail, CheckCircle } from '@/src/assets/icons';
-import EditUserDialog from './EditUserDialog';
-import { getInitials } from '@/src/utils/getInitials';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { CardHeader } from '@/components/ui/card';
+import { CheckCircle, Mail } from '@/src/assets/icons';
+import { getInitials } from '@/src/utils/getInitials';
+import EditUserDialog from './EditUserDialog';
 
 type UserProfileHeaderProps = {
   name: string;

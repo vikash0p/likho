@@ -1,12 +1,12 @@
 /** biome-ignore-all lint/style/useImportType: <ignore> */
 'use client';
 
-import { Button } from '@/components/ui/button';
 import Image from 'next/image';
-import { Plus, Loader2 } from '@/src/assets/icons';
-import {useNavigationHook} from '@/src/store/hooks';
 import { useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { Loader2, Plus } from '@/src/assets/icons';
+import {useNavigationHook} from '@/src/store/hooks';
 
 interface NotesNotFoundProps {
   isLoading?: boolean;

@@ -1,14 +1,14 @@
 'use client';
 
+import clsx from 'clsx';
 import { useId } from 'react';
-import { Search } from '@/src/assets/icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useSearchState } from '@/src/store/zustand/useSearchState';
-import { useNotes } from '@/src/store/hooks/useNotes';
-import clsx from 'clsx';
+import { Search } from '@/src/assets/icons';
 import { useNavigationHook } from '@/src/store/hooks';
+import { useNotes } from '@/src/store/hooks/useNotes';
+import { useSearchState } from '@/src/store/zustand/useSearchState';
 
 const SearchBar = () => {
   const id = useId();

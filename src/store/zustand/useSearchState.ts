@@ -1,5 +1,5 @@
-import { SearchState } from "@/src/types/zustand.types";
 import { create } from 'zustand';
+import type { SearchState } from "@/src/types/zustand.types";
 
 
 

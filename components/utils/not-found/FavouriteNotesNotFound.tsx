@@ -1,11 +1,11 @@
 /** biome-ignore-all lint/style/useImportType: <ignore> */
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { Star, Heart, Plus, Sparkles } from '@/src/assets/icons';
-import {useNavigationHook} from '@/src/store/hooks';
 import { useId, useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { Heart, Plus, Sparkles, Star } from '@/src/assets/icons';
+import {useNavigationHook} from '@/src/store/hooks';
 
 
 interface FavouriteNotesNotFoundProps {
