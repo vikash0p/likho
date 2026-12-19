@@ -26,7 +26,7 @@ const SearchBar = () => {
   };
 
   return (
-    <div className='w-full max-w-md space-y-2'>
+    <div className='min-w-0 w-full max-w-md flex-1 space-y-2'>
       <Label htmlFor={id} className='text-sm font-medium sr-only'>
         Search notes
       </Label>

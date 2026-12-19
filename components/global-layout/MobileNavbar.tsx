@@ -16,7 +16,7 @@ const MobileNavbar = () => {
       aria-label='Mobile navigation'
       className='fixed inset-x-0 bottom-0 z-50 border-t border-border/70 bg-background/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(20,20,40,0.08)] backdrop-blur-xl lg:hidden'>
       <ul className='mx-auto flex max-w-lg items-stretch justify-around px-2 pt-1.5'>
-        {navItems.map(({ name, path, icon: Icon, isPrimary }) => {
+        {navItems.map(({ name, path, mobileIcon: Icon, isPrimary }) => {
           const isActive = pathname === path || (path !== '/' && pathname.startsWith(`${path}/`));
 
           return (
@@ -39,7 +39,7 @@ const MobileNavbar = () => {
                         ? 'bg-primary/10'
                         : 'group-hover:bg-accent',
                   )}>
-                  <Icon aria-hidden='true' className='text-lg' />
+                  <Icon aria-hidden='true' size={20} strokeWidth={isActive ? 2.5 : 2} />
                 </span>
                 <span>{name}</span>
               </Link>

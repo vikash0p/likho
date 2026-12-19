@@ -10,7 +10,7 @@ const NotesNavbar = () => {
   return (
     <>
       <nav className='sticky top-0 left-0 z-40 w-full border-b border-border/70 bg-background/90 backdrop-blur-xl'>
-        <div className='flex items-center justify-between gap-3 px-3 py-3 sm:px-5'>
+        <div className='flex items-center gap-3 px-3 py-3 sm:px-5'>
           <SidebarTrigger className='shrink-0 rounded-xl' variant='outline' size='icon' />
           <SearchBar />
           <NavbarLinks />
