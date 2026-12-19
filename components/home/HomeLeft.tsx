@@ -1,4 +1,4 @@
-'use client';
+
 
 import { Card, CardContent } from '@/components/ui/card';
 import { CheckCircle, FileText, Notebook, Shield, Sparkles, Zap } from '@/src/assets/icons';

@@ -1,12 +1,14 @@
 'use client';
-
 import Link from 'next/link';
+import { memo } from 'react';
+
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ArrowRight, CheckCircle, Shield, Sparkles, Users, Zap } from '@/src/assets/icons';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 
 const HomeRight = () => {
+
   const { isAuthenticated } = useUser();
 
   return (
@@ -53,4 +55,4 @@ const HomeRight = () => {
   );
 };
 
-export default HomeRight;
+export default memo(HomeRight);

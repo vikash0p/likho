@@ -16,6 +16,8 @@ const LoginForm = () => {
 
 
   const { email, password, secure, setEmail, setPassword, setSecure, reset } = useLoginStore();
+  console.log('%c🚩 [LoginForm.tsx:18] LoginForm → email:', 'color:aqua', email);
+
   const { errors, valid } = validateLogin({ email, password });
   const { showToast } = useAppToast();
   const [loginUser, { isLoading }] = useLoginUserMutation();
