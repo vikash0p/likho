@@ -1,7 +1,6 @@
 'use client';
 import { useTransition } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
-/** biome-ignore-all lint/suspicious/noArrayIndexKey: <ignore> */
 import { useGetAllFoldersByUserIdQuery } from '@/src/store/redux-toolkit/api/notesApi';
 import { useUser } from "@/src/store/redux-toolkit/hooks";
 import { useNotesFilterStore } from '@/src/store/zustand/useNotesFilterStore';

@@ -1,12 +1,12 @@
 'use client';
-import React from 'react';
-import {  useGetAllPinnedNotesQuery } from '@/src/store/redux-toolkit/api/notesApi';
+import React, { memo } from 'react';
+import { useGetAllPinnedNotesQuery } from '@/src/store/redux-toolkit/api/notesApi';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
-import NotesCard from '../utils/card/NotesCard';
-import NotesError from '../utils/error/NotesError';
-import NotesLoading from '../utils/loading/NotesLoading';
-import FavouriteNotesNotFound from '../utils/not-found/FavouriteNotesNotFound';
-import NotesNotFound from '../utils/not-found/NotesNotFound';
+import NotesCard from './NotesCard';
+import NotesError from './NotesError';
+import NotesLoading from './NotesLoading';
+import FavouriteNotesNotFound from './FavouriteNotesNotFound';
+import NotesNotFound from './NotesNotFound';
 
 const PinnedContainer = () => {
   const { userId } = useUser();
@@ -47,4 +47,4 @@ const PinnedContainer = () => {
   );
 };
 
-export default PinnedContainer;
+export default memo(PinnedContainer);

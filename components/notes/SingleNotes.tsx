@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, memo } from 'react';
 import { useParams } from 'next/navigation';
 
 import { FaStar, MdPushPin, Pin, Star } from '@/src/assets/icons';
@@ -8,7 +8,7 @@ import { useNavigationHook } from '@/src/store/hooks';
 import { useGetNoteByIdQuery, useUpdateNoteMutation } from '@/src/store/redux-toolkit/api/notesApi';
 import { useNoteEditorStore } from '@/src/store/zustand/useNoteEditorStore';
 
-import SingleFolderDropdown from '../SingleNotes/SingleFolderDropdown';
+import SingleFolderDropdown from './SingleFolderDropdown';
 import { Button } from '../ui/button';
 
 const SingleNotes = () => {
@@ -109,4 +109,4 @@ const SingleNotes = () => {
   );
 };
 
-export default SingleNotes;
+export default memo(SingleNotes);

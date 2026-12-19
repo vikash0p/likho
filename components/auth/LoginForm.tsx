@@ -1,10 +1,10 @@
 'use client';
 
-import { useCallback, useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useCallback, useMemo, useState, type ChangeEvent, type FormEvent, memo } from 'react';
 
 import Link from 'next/link';
 
-import { ReusableLabelWithStar } from '@/components/reusable/ReusableLabelWithStar';
+import { ReusableLabelWithStar } from '@/components/auth/ReusableLabelWithStar';
 import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -17,8 +17,7 @@ import { useLoginUserMutation } from '@/src/store/redux-toolkit/api/userApi';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 
 import { getErrorMessage, validateLogin } from '@/src/utils';
-import UserExistCard from '../card/UserExistCard';
-
+import UserExistCard from '@/components/auth/UserExistCard';
 
 type LoginFormState = {
   email: string;
@@ -199,4 +198,4 @@ const LoginForm = () => {
   );
 };
 
-export default LoginForm;
+export default memo(LoginForm);

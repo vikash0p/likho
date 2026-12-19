@@ -1,5 +1,6 @@
+import { memo } from 'react';
 import type { Metadata } from 'next';
-import NotesContainer from '@/components/container/NotesContainer';
+import NotesContainer from '@/components/notes/NotesContainer';
 
 export const metadata: Metadata = {
   title: 'Your Notes',
@@ -10,4 +11,4 @@ const NotesPage = () => {
   return <NotesContainer />;
 };
 
-export default NotesPage;
+export default memo(NotesPage);

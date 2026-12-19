@@ -1,4 +1,4 @@
-import SingleNotes from '@/components/container/SingleNotes';
+import SingleNotes from '@/components/notes/SingleNotes';
 
 const SingleNotesPage = async () => {
   return <SingleNotes />;

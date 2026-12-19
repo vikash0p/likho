@@ -1,8 +1,8 @@
 'use client';
 import { usePathname } from 'next/navigation';
 import { ToastContainer } from 'react-toastify';
-import Footer from '../navbar/Footer';
-import Navbar from '../navbar/Navbar';
+import Footer from './Footer';
+import Navbar from './Navbar';
 import GlobalUserLoader from './GlobalUserLoader';
 import ReduxToolkitProvider from './reduxToolkit-provider';
 import { ThemeProvider } from './theme-provider';

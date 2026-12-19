@@ -1,5 +1,5 @@
-import { useAppToast } from '../../src/store/hooks/useAppToast';
-import { Button } from '../ui/button';
+import { useAppToast } from '../../../src/store/hooks/useAppToast';
+import { Button } from '../../ui/button';
 
 type ProfileItemProps = {
   label: string;
@@ -10,8 +10,6 @@ type ProfileItemProps = {
 };
 
 const ProfileItem = ({ label, value, icon, status, copyable = false }: ProfileItemProps) => {
-
-  
   const { showToast } = useAppToast();
   const statusColors = {
     success: 'text-green-600 bg-green-50 border-green-100',

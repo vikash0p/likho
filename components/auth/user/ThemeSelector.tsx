@@ -1,12 +1,12 @@
 'use client';
 
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, memo } from 'react';
 
-import ThemeHeader from '../theme/ThemeHeader';
-import ThemeInformationCard from '../theme/ThemeInformationCard';
-import ThemeOptionsGrid from '../theme/ThemeOptionsGrid';
-import ThemeTipsCard from '../theme/ThemeTipsCard';
+import ThemeHeader from '../../theme/ThemeHeader';
+import ThemeInformationCard from '../../theme/ThemeInformationCard';
+import ThemeOptionsGrid from '../../theme/ThemeOptionsGrid';
+import ThemeTipsCard from '../../theme/ThemeTipsCard';
 
 const ThemeSelector = () => {
   const { theme, setTheme, systemTheme } = useTheme();
@@ -44,4 +44,4 @@ const ThemeSelector = () => {
   );
 };
 
-export default ThemeSelector;
+export default memo(ThemeSelector);

@@ -1,0 +1,50 @@
+'use client';
+
+import { memo } from 'react';
+import { useGetAllFavouriteNotesQuery } from '@/src/store/redux-toolkit/api/notesApi';
+import { useUser } from '@/src/store/redux-toolkit/hooks';
+import NotesCard from './NotesCard';
+import NotesError from './NotesError';
+import NotesLoading from './NotesLoading';
+import FavouriteNotesNotFound from './FavouriteNotesNotFound';
+
+const FavouriteContainer = () => {
+  const { userId } = useUser();
+  const {
+    data: favouriteData,
+    isLoading,
+    isSuccess,
+    isError,
+  } = useGetAllFavouriteNotesQuery(userId, {
+    refetchOnMountOrArgChange: true,
+  });
+
+  const favouriteNotes = isSuccess && favouriteData ? favouriteData.data : [];
+
+  if (isLoading) {
+    return (
+      <section className='grid grid-cols-1 gap-4 mt-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'>
+        <NotesLoading />
+      </section>
+    );
+  }
+
+  if (isError) {
+    return <NotesError />;
+  }
+  if (isSuccess && favouriteNotes.length === 0) {
+    return <FavouriteNotesNotFound />;
+  }
+
+  return (
+    <div>
+      <section className='grid grid-cols-1 gap-4 mt-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'>
+        {favouriteNotes.map((note, index) => (
+          <NotesCard key={note._id} index={index} note={note} />
+        ))}
+      </section>
+    </div>
+  );
+};
+
+export default memo(FavouriteContainer);

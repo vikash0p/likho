@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Separator } from '@/components/ui/separator';
 import { Bell, CheckCircle, Key, Mail, Settings, User } from '@/src/assets/icons';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
-import UserNotFound from '../utils/not-found/UserNotFound';
+import UserNotFound from './UserNotFound';
 import DeleteUser from './DeleteUser';
 import HelpCard from './HelpCard';
 import LogoutUser from './LogoutUser';

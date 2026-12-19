@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/pagination';
 import { useNotes } from '@/src/store/hooks/useNotes';
 import { useNotesFilterStore } from '@/src/store/zustand/useNotesFilterStore';
-import PaginationSkeleton from '../utils/loading/PaginationSkeleton';
+import PaginationSkeleton from './PaginationSkeleton';
 
 const NotesPagination = () => {
   const { notesBottomData, isLoading, isFetching } = useNotes();

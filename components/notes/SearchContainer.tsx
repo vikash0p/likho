@@ -1,14 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useSyncExternalStore, memo } from 'react';
 
-import { SearchEmptyState } from '@/components/search/SearchEmptyState';
-import { SearchErrorState } from '@/components/search/SearchErrorState';
-import { SearchNoResults } from '@/components/search/SearchNoResults';
-import { SearchResultsHeader } from '@/components/search/SearchResultsHeader';
+import { SearchEmptyState } from '../search/SearchEmptyState';
+import { SearchErrorState } from '../search/SearchErrorState';
+import { SearchNoResults } from '../search/SearchNoResults';
+import { SearchResultsHeader } from '../search/SearchResultsHeader';
 
-import NotesCard from '@/components/utils/card/NotesCard';
-import NotesLoading from '@/components/utils/loading/NotesLoading';
+import NotesCard from '@/components/notes/NotesCard';
+import NotesLoading from '@/components/notes/NotesLoading';
 
 import { useSearchNotesQuery } from '@/src/store/redux-toolkit/api/notesApi';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
@@ -22,7 +22,6 @@ const EMPTY_SEARCHES: string[] = [];
 let cachedRecentSearches: string[] | null = null;
 
 const readRecentSearches = (): string[] => {
-  
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
 
@@ -175,4 +174,4 @@ const SearchContainer = () => {
   );
 };
 
-export default SearchContainer;
+export default memo(SearchContainer);

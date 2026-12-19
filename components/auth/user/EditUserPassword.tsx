@@ -10,8 +10,7 @@ import { useAppToast } from '@/src/store/hooks/useAppToast';
 import { useUpdateUserMutation } from '@/src/store/redux-toolkit/api/userApi';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 import { useEditAccountStore } from '@/src/store/zustand/useEditAccountStore';
-import { ReusableLabelWithStar } from '../reusable/ReusableLabelWithStar';
-
+import { ReusableLabelWithStar } from '@/components/auth/ReusableLabelWithStar';
 
 export const EditUserPassword = () => {
   const {

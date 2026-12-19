@@ -1,8 +1,10 @@
 'use client';
-import {  SidebarTrigger } from '@/components/ui/sidebar';
-import MobileNavbar from '../navbar/MobileNavbar';
-import NavbarLinks from '../navbar/NavbarLinks';
-import SearchBar from '../navbar/SearchBar';
+import { memo } from 'react';
+
+import { SidebarTrigger } from '@/components/ui/sidebar';
+import MobileNavbar from '../global-layout/MobileNavbar';
+import NavbarLinks from '../global-layout/NavbarLinks';
+import SearchBar from '../global-layout/SearchBar';
 
 const NotesNavbar = () => {
   return (
@@ -17,4 +19,4 @@ const NotesNavbar = () => {
   );
 };
 
-export default NotesNavbar;
+export default memo(NotesNavbar);
