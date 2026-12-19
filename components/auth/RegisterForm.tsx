@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useMemo, useState, type ChangeEvent, type FormEvent, memo } from 'react';
+import { useCallback, useMemo, useState, type ChangeEvent, type FocusEvent, type FormEvent, memo } from 'react';
 
 import Link from 'next/link';
 
@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
-import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { Eye, EyeOff } from '@/src/assets/icons';
 
 import { useAppToast, useNavigationHook } from '@/src/store/hooks';
@@ -43,6 +42,7 @@ const INITIAL_FORM_STATE: RegisterFormState = {
 
 const RegisterForm = () => {
   const [form, setForm] = useState<RegisterFormState>(INITIAL_FORM_STATE);
+  const [touched, setTouched] = useState<Partial<Record<FormField, boolean>>>({});
 
   const { name, email, password, confirmPassword, securePassword, secureConfirm, hasSubmitted } = form;
 
@@ -55,27 +55,14 @@ const RegisterForm = () => {
   const formValues = useMemo(
     () => ({
       name,
-      email,
+      email: email.trim(),
       password,
       confirmPassword,
     }),
     [name, email, password, confirmPassword],
   );
 
-  const debouncedValues = useDebouncedValue(formValues, 350);
-
-  const debouncedValidation = useMemo(() => validateRegister(debouncedValues), [debouncedValues]);
-
   const currentValidation = useMemo(() => validateRegister(formValues), [formValues]);
-
-  const isDebouncedCurrent = useMemo(
-    () =>
-      name === debouncedValues.name &&
-      email === debouncedValues.email &&
-      password === debouncedValues.password &&
-      confirmPassword === debouncedValues.confirmPassword,
-    [name, email, password, confirmPassword, debouncedValues],
-  );
 
   const handleInputChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
     const field = e.target.name as FormField;
@@ -85,6 +72,11 @@ const RegisterForm = () => {
       ...prev,
       [field]: value,
     }));
+  }, []);
+
+  const handleInputBlur = useCallback((e: FocusEvent<HTMLInputElement>) => {
+    const field = e.target.name as FormField;
+    setTouched(prev => ({ ...prev, [field]: true }));
   }, []);
 
   const toggleSecurePassword = useCallback(() => {
@@ -128,6 +120,7 @@ const RegisterForm = () => {
         if (res.success) {
           showToast(res.message, 'success');
           setForm({ ...INITIAL_FORM_STATE });
+          setTouched({});
           router.replace('/login');
         } else {
           showToast(res.message, 'error');
@@ -162,7 +155,21 @@ const RegisterForm = () => {
           <div className='grid gap-2'>
             <ReusableLabelWithStar label='Name' htmlFor='name' required />
 
-            <Input id='name' name='name' type='text' value={name} onChange={handleInputChange} placeholder='Your full name' autoComplete='name' />
+            <Input
+              id='name'
+              name='name'
+              type='text'
+              value={name}
+              onChange={handleInputChange}
+              onBlur={handleInputBlur}
+              aria-invalid={Boolean((touched.name || hasSubmitted) && currentValidation.fieldErrors.name?.length)}
+              aria-describedby={(touched.name || hasSubmitted) && currentValidation.fieldErrors.name?.[0] ? 'register-name-error' : undefined}
+              placeholder='Your full name'
+              autoComplete='name'
+            />
+            <p id='register-name-error' className='min-h-4 text-xs leading-4 text-destructive'>
+              {(touched.name || hasSubmitted) && currentValidation.fieldErrors.name?.[0]}
+            </p>
           </div>
 
           <div className='grid gap-2'>
@@ -174,12 +181,18 @@ const RegisterForm = () => {
               type='email'
               value={email}
               onChange={handleInputChange}
+              onBlur={handleInputBlur}
+              aria-invalid={Boolean((touched.email || hasSubmitted) && currentValidation.fieldErrors.email?.length)}
+              aria-describedby={(touched.email || hasSubmitted) && currentValidation.fieldErrors.email?.[0] ? 'register-email-error' : undefined}
               placeholder='Enter your email'
               autoComplete='email'
               autoCorrect='off'
               autoCapitalize='off'
               spellCheck={false}
             />
+            <p id='register-email-error' className='min-h-4 text-xs leading-4 text-destructive'>
+              {(touched.email || hasSubmitted) && currentValidation.fieldErrors.email?.[0]}
+            </p>
           </div>
 
           <div className='grid gap-2'>
@@ -192,6 +205,9 @@ const RegisterForm = () => {
                 type={securePassword ? 'password' : 'text'}
                 value={password}
                 onChange={handleInputChange}
+                onBlur={handleInputBlur}
+                aria-invalid={Boolean((touched.password || hasSubmitted) && currentValidation.fieldErrors.password?.length)}
+                aria-describedby={(touched.password || hasSubmitted) && currentValidation.fieldErrors.password?.[0] ? 'register-password-error' : undefined}
                 placeholder='Enter your password'
                 autoComplete='new-password'
                 className='pr-10'
@@ -206,6 +222,9 @@ const RegisterForm = () => {
                 {securePassword ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>
+            <p id='register-password-error' className='min-h-4 text-xs leading-4 text-destructive'>
+              {(touched.password || hasSubmitted) && currentValidation.fieldErrors.password?.[0]}
+            </p>
           </div>
 
           <div className='grid gap-2'>
@@ -218,6 +237,13 @@ const RegisterForm = () => {
                 type={secureConfirm ? 'password' : 'text'}
                 value={confirmPassword}
                 onChange={handleInputChange}
+                onBlur={handleInputBlur}
+                aria-invalid={Boolean((touched.confirmPassword || hasSubmitted) && currentValidation.fieldErrors.confirmPassword?.length)}
+                aria-describedby={
+                  (touched.confirmPassword || hasSubmitted) && currentValidation.fieldErrors.confirmPassword?.[0]
+                    ? 'register-confirm-password-error'
+                    : undefined
+                }
                 placeholder='Confirm your password'
                 autoComplete='new-password'
                 className='pr-10'
@@ -232,15 +258,11 @@ const RegisterForm = () => {
                 {secureConfirm ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>
-
+            <p id='register-confirm-password-error' className='min-h-8 text-xs leading-4 text-destructive'>
+              {(touched.confirmPassword || hasSubmitted) && currentValidation.fieldErrors.confirmPassword?.[0]}
+            </p>
             <p className='text-xs text-muted-foreground'>Use a strong password that you can securely remember or store.</p>
           </div>
-
-          {hasSubmitted && isDebouncedCurrent && !debouncedValidation.valid && (
-            <p className='text-xs text-destructive' role='alert' aria-live='polite'>
-              {debouncedValidation.errors[0]}
-            </p>
-          )}
 
           <Button type='submit' className='h-11 w-full rounded-xl' disabled={isLoading}>
             {isLoading ? 'Registering...' : 'Register'}

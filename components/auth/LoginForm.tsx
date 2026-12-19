@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useMemo, useState, type ChangeEvent, type FormEvent, memo } from 'react';
+import { useCallback, useMemo, useState, type ChangeEvent, type FocusEvent, type FormEvent, memo } from 'react';
 
 import Link from 'next/link';
 
@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
-import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { Eye, EyeOff } from '@/src/assets/icons';
 
 import { useAppToast, useNavigationHook } from '@/src/store/hooks';
@@ -35,6 +34,8 @@ const INITIAL_FORM_STATE: LoginFormState = {
 
 const LoginForm = () => {
   const [form, setForm] = useState<LoginFormState>(INITIAL_FORM_STATE);
+  const [touched, setTouched] = useState<Partial<Record<FormField, boolean>>>({});
+  const [hasSubmitted, setHasSubmitted] = useState(false);
 
   const { email, password, secure } = form;
 
@@ -46,14 +47,7 @@ const LoginForm = () => {
     [email, password],
   );
 
-  const debouncedValues = useDebouncedValue(formValues, 350);
-
-  const debouncedValidation = useMemo(() => validateLogin(debouncedValues), [debouncedValues]);
-
   const currentValidation = useMemo(() => validateLogin(formValues), [formValues]);
-
-  const isEmailValidationCurrent = email === debouncedValues.email;
-  const isPasswordValidationCurrent = password === debouncedValues.password;
 
   const { showToast } = useAppToast();
   const { router } = useNavigationHook();
@@ -78,9 +72,15 @@ const LoginForm = () => {
     }));
   }, []);
 
+  const handleInputBlur = useCallback((e: FocusEvent<HTMLInputElement>) => {
+    const field = e.target.name as FormField;
+    setTouched(prev => ({ ...prev, [field]: true }));
+  }, []);
+
   const onSubmit = useCallback(
     async (e: FormEvent<HTMLFormElement>) => {
       e.preventDefault();
+      setHasSubmitted(true);
 
       if (!currentValidation.valid) {
         showToast(currentValidation.errors[0], 'error');
@@ -99,6 +99,8 @@ const LoginForm = () => {
           showToast(res.message, 'success');
 
           setForm({ ...INITIAL_FORM_STATE });
+          setTouched({});
+          setHasSubmitted(false);
 
           router.replace('/notes');
         } else {
@@ -130,7 +132,7 @@ const LoginForm = () => {
       </CardHeader>
 
       <CardContent>
-        <form onSubmit={onSubmit} className='flex flex-col gap-6' noValidate>
+        <form onSubmit={onSubmit} className='flex flex-col gap-4' noValidate>
           <div className='grid gap-2'>
             <ReusableLabelWithStar htmlFor='email' label='Email' required />
 
@@ -140,7 +142,9 @@ const LoginForm = () => {
               type='email'
               value={email}
               onChange={handleInputChange}
-              aria-invalid={Boolean(isEmailValidationCurrent && email.trim() && debouncedValidation.fieldErrors.email?.length)}
+              onBlur={handleInputBlur}
+              aria-invalid={Boolean((touched.email || hasSubmitted) && currentValidation.fieldErrors.email?.length)}
+              aria-describedby={(touched.email || hasSubmitted) && currentValidation.fieldErrors.email?.[0] ? 'login-email-error' : undefined}
               placeholder='Enter your email'
               autoComplete='email'
               autoCorrect='off'
@@ -148,9 +152,9 @@ const LoginForm = () => {
               spellCheck={false}
             />
 
-            {isEmailValidationCurrent && email.trim() && debouncedValidation.fieldErrors.email?.[0] && (
-              <p className='text-xs text-destructive'>{debouncedValidation.fieldErrors.email[0]}</p>
-            )}
+            <p id='login-email-error' className='min-h-4 text-xs leading-4 text-destructive'>
+              {(touched.email || hasSubmitted) && currentValidation.fieldErrors.email?.[0]}
+            </p>
           </div>
 
           <div className='grid gap-2'>
@@ -163,7 +167,9 @@ const LoginForm = () => {
                 type={secure ? 'password' : 'text'}
                 value={password}
                 onChange={handleInputChange}
-                aria-invalid={Boolean(isPasswordValidationCurrent && password && debouncedValidation.fieldErrors.password?.length)}
+                onBlur={handleInputBlur}
+                aria-invalid={Boolean((touched.password || hasSubmitted) && currentValidation.fieldErrors.password?.length)}
+                aria-describedby={(touched.password || hasSubmitted) && currentValidation.fieldErrors.password?.[0] ? 'login-password-error' : undefined}
                 placeholder='Enter your password'
                 autoComplete='current-password'
                 autoCorrect='off'
@@ -182,9 +188,9 @@ const LoginForm = () => {
               </button>
             </div>
 
-            {isPasswordValidationCurrent && password && debouncedValidation.fieldErrors.password?.[0] && (
-              <p className='text-xs text-destructive'>{debouncedValidation.fieldErrors.password[0]}</p>
-            )}
+            <p id='login-password-error' className='min-h-4 text-xs leading-4 text-destructive'>
+              {(touched.password || hasSubmitted) && currentValidation.fieldErrors.password?.[0]}
+            </p>
           </div>
 
           <Button type='submit' className='h-11 w-full rounded-xl' disabled={isLoading}>
