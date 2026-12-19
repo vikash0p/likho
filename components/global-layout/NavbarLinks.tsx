@@ -12,14 +12,19 @@ const NavbarLinks = () => {
 
   const MENU = isAuthenticated ? NAVBAR_LOGGED_IN : NAVBAR;
 
-  const isActive = (path: string) => (pathname === path ? 'text-primary font-semibold' : '');
+  const isActive = (path: string) => pathname === path || (path === '/notes' && pathname.startsWith('/notes'));
 
   const name = getInitials(user?.user?.name);
   return (
-    <ul className='hidden lg:flex items-center gap-6'>
+    <ul className='hidden items-center gap-1 lg:flex'>
       {MENU.map(link => (
         <li key={link.path}>
-          <Link href={link.path} className={`${isActive(link.path)} transition-colors text-xl`}>
+          <Link
+            href={link.path}
+            aria-current={isActive(link.path) ? 'page' : undefined}
+            className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+              isActive(link.path) ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+            }`}>
             {link.name}
           </Link>
         </li>
@@ -27,13 +32,13 @@ const NavbarLinks = () => {
 
       {isAuthenticated && (
         <li>
-          <Avatar className='h-12 w-12'>
-            <AvatarFallback className='bg-secondary text-lg font-semibold'>
-              <Link href='/user' className={`${isActive('/user')} transition-colors`}>
+          <Link href='/user' aria-label='Your profile' aria-current={isActive('/user') ? 'page' : undefined} className='ml-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'>
+            <Avatar className='h-9 w-9'>
+              <AvatarFallback className='bg-secondary text-sm font-semibold text-secondary-foreground'>
                 {name}
-              </Link>
-            </AvatarFallback>
-          </Avatar>
+              </AvatarFallback>
+            </Avatar>
+          </Link>
         </li>
       )}
     </ul>

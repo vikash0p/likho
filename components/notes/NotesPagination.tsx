@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import {
   Pagination,
   PaginationContent,
@@ -30,12 +30,19 @@ const NotesPagination = () => {
     }
   }, [pageFromUrl, currentPage, setPage]);
 
+  const totalPages = notesBottomData?.pages ?? 0;
+  const firstVisiblePage = Math.max(1, Math.min(currentPage - 2, totalPages - 4));
+  const visiblePages = Array.from({ length: Math.min(5, totalPages) }, (_, index) => firstVisiblePage + index);
+  const lastVisiblePage = visiblePages[visiblePages.length - 1] ?? 0;
+
   const updatePage = (page: number) => {
     if (!notesBottomData) return;
     if (page < 1 || page > notesBottomData.pages) return;
 
     setPage(page);
-    router.push(`?page=${page}`, { scroll: false });
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('page', String(page));
+    router.push(`?${params.toString()}`, { scroll: false });
     window.scrollTo(0, 0);
   };
 
@@ -48,16 +55,30 @@ const NotesPagination = () => {
           <PaginationPrevious onClick={() => updatePage(currentPage - 1)} className={currentPage === 1 ? 'pointer-events-none opacity-50' : 'cursor-pointer'} />
         </PaginationItem>
 
+        {firstVisiblePage > 1 && (
+          <>
+            <PaginationItem>
+              <PaginationLink onClick={() => updatePage(1)} isActive={currentPage === 1}>
+                1
+              </PaginationLink>
+            </PaginationItem>
+            {firstVisiblePage > 2 && (
+              <PaginationItem>
+                <PaginationEllipsis />
+              </PaginationItem>
+            )}
+          </>
+        )}
+
         {isLoading || isFetching ? (
           <PaginationItem>
             <PaginationSkeleton />
           </PaginationItem>
         ) : (
-          Array.from({ length: notesBottomData.pages }, (_, i) => {
-            const pageNum = i + 1;
+          visiblePages.map(pageNum => {
             return (
               <PaginationItem key={pageNum}>
-                <PaginationLink onClick={() => updatePage(pageNum)} isActive={currentPage === pageNum} className="cursor-pointer" >
+                <PaginationLink onClick={() => updatePage(pageNum)} isActive={currentPage === pageNum} className='cursor-pointer'>
                   {pageNum}
                 </PaginationLink>
               </PaginationItem>
@@ -65,10 +86,19 @@ const NotesPagination = () => {
           })
         )}
 
-        {notesBottomData.pages > 5 && currentPage < notesBottomData.pages - 2 && (
-          <PaginationItem>
-            <PaginationEllipsis />
-          </PaginationItem>
+        {lastVisiblePage < notesBottomData.pages && (
+          <>
+            {lastVisiblePage < notesBottomData.pages - 1 && (
+              <PaginationItem>
+                <PaginationEllipsis />
+              </PaginationItem>
+            )}
+            <PaginationItem>
+              <PaginationLink onClick={() => updatePage(notesBottomData.pages)} isActive={currentPage === notesBottomData.pages}>
+                {notesBottomData.pages}
+              </PaginationLink>
+            </PaginationItem>
+          </>
         )}
 
         <PaginationItem>

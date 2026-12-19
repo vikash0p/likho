@@ -1,12 +1,12 @@
 'use client';
-import React, { memo } from 'react';
+import { memo } from 'react';
 import { useGetAllPinnedNotesQuery } from '@/src/store/redux-toolkit/api/notesApi';
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 import NotesCard from './NotesCard';
 import NotesError from './NotesError';
 import NotesLoading from './NotesLoading';
 import FavouriteNotesNotFound from './FavouriteNotesNotFound';
-import NotesNotFound from './NotesNotFound';
+import NotesPageHeading from './NotesPageHeading';
 
 const PinnedContainer = () => {
   const { userId } = useUser();
@@ -21,29 +21,25 @@ const PinnedContainer = () => {
 
   const pinnedNotes = isSuccess && pinnedData ? pinnedData.data : [];
 
-  if (isLoading) {
-    return (
-      <section className='grid grid-cols-1 gap-4 mt-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'>
-        <NotesLoading />
-      </section>
-    );
-  }
-
-  if (isError) {
-    return <NotesError />;
-  }
-  if (isSuccess && pinnedNotes.length === 0) {
-    return <FavouriteNotesNotFound />;
-  }
-
   return (
-    <div>
-      <section className='grid grid-cols-1 gap-4 mt-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'>
-        {pinnedNotes.map((note, index) => (
-          <NotesCard key={note._id} index={index} note={note} />
-        ))}
-      </section>
-    </div>
+    <main className='mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:py-8'>
+      <NotesPageHeading title='Pinned notes' description='Your go-to notes, always easy to find.' count={isSuccess ? pinnedNotes.length : undefined} />
+      {isLoading ? (
+        <section className='grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3'>
+          <NotesLoading />
+        </section>
+      ) : isError ? (
+        <NotesError />
+      ) : isSuccess && pinnedNotes.length === 0 ? (
+        <FavouriteNotesNotFound collection='pinned' />
+      ) : (
+        <section className='grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3'>
+          {pinnedNotes.map(note => (
+            <NotesCard key={note._id} note={note} />
+          ))}
+        </section>
+      )}
+    </main>
   );
 };
 

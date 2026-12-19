@@ -7,6 +7,7 @@ import NotesCard from './NotesCard';
 import NotesError from './NotesError';
 import NotesLoading from './NotesLoading';
 import FavouriteNotesNotFound from './FavouriteNotesNotFound';
+import NotesPageHeading from './NotesPageHeading';
 
 const FavouriteContainer = () => {
   const { userId } = useUser();
@@ -21,29 +22,25 @@ const FavouriteContainer = () => {
 
   const favouriteNotes = isSuccess && favouriteData ? favouriteData.data : [];
 
-  if (isLoading) {
-    return (
-      <section className='grid grid-cols-1 gap-4 mt-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'>
-        <NotesLoading />
-      </section>
-    );
-  }
-
-  if (isError) {
-    return <NotesError />;
-  }
-  if (isSuccess && favouriteNotes.length === 0) {
-    return <FavouriteNotesNotFound />;
-  }
-
   return (
-    <div>
-      <section className='grid grid-cols-1 gap-4 mt-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'>
-        {favouriteNotes.map((note, index) => (
-          <NotesCard key={note._id} index={index} note={note} />
-        ))}
-      </section>
-    </div>
+    <main className='mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:py-8'>
+      <NotesPageHeading title='Favorites' description='Keep your most important notes close at hand.' count={isSuccess ? favouriteNotes.length : undefined} />
+      {isLoading ? (
+        <section className='grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3'>
+          <NotesLoading />
+        </section>
+      ) : isError ? (
+        <NotesError />
+      ) : isSuccess && favouriteNotes.length === 0 ? (
+        <FavouriteNotesNotFound />
+      ) : (
+        <section className='grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3'>
+          {favouriteNotes.map(note => (
+            <NotesCard key={note._id} note={note} />
+          ))}
+        </section>
+      )}
+    </main>
   );
 };
 

@@ -166,8 +166,8 @@ const SearchContainer = () => {
       <div className='mx-auto max-w-6xl'>
         <SearchResultsHeader searchTerm={debouncedSearch} resultsCount={notes.length} />
 
-        <section className='grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'>
-          {isLoading || isFetching ? <NotesLoading /> : isSuccess && notes.map((note, index) => <NotesCard key={note._id} index={index} note={note} />)}
+        <section className='grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3'>
+          {isLoading || isFetching ? <NotesLoading /> : isSuccess && notes.map(note => <NotesCard key={note._id} note={note} />)}
         </section>
       </div>
     </div>

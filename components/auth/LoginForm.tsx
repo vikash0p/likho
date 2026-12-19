@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 import { ReusableLabelWithStar } from '@/components/auth/ReusableLabelWithStar';
 import { Button } from '@/components/ui/button';
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
@@ -116,7 +116,7 @@ const LoginForm = () => {
   }
 
   return (
-    <Card className='w-full max-w-sm'>
+    <Card className='w-full max-w-md gap-5 rounded-2xl border-border/70 py-7 shadow-xl shadow-foreground/5'>
       <CardHeader>
         <CardTitle>Login to your account</CardTitle>
 
@@ -187,13 +187,11 @@ const LoginForm = () => {
             )}
           </div>
 
-          <Button type='submit' className='w-full' disabled={isLoading}>
+          <Button type='submit' className='h-11 w-full rounded-xl' disabled={isLoading}>
             {isLoading ? 'Logging in...' : 'Login'}
           </Button>
         </form>
       </CardContent>
-
-      <CardFooter />
     </Card>
   );
 };

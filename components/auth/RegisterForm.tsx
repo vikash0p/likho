@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 import { ReusableLabelWithStar } from '@/components/auth/ReusableLabelWithStar';
 import { Button } from '@/components/ui/button';
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
@@ -144,7 +144,7 @@ const RegisterForm = () => {
   }
 
   return (
-    <Card className='w-full max-w-sm'>
+    <Card className='w-full max-w-md gap-5 rounded-2xl border-border/70 py-7 shadow-xl shadow-foreground/5'>
       <CardHeader>
         <CardTitle>Create an Account</CardTitle>
 
@@ -158,7 +158,7 @@ const RegisterForm = () => {
       </CardHeader>
 
       <CardContent>
-        <form onSubmit={onSubmit} className='flex flex-col gap-6' noValidate>
+        <form onSubmit={onSubmit} className='flex flex-col gap-5' noValidate>
           <div className='grid gap-2'>
             <ReusableLabelWithStar label='Name' htmlFor='name' required />
 
@@ -221,14 +221,6 @@ const RegisterForm = () => {
                 placeholder='Confirm your password'
                 autoComplete='new-password'
                 className='pr-10'
-                onPaste={e => {
-                  e.preventDefault();
-                  showToast('Pasting is not allowed in confirm password field', 'warning');
-                }}
-                onCut={e => {
-                  e.preventDefault();
-                  showToast('Cut operation is not allowed in confirm password field', 'warning');
-                }}
               />
 
               <button
@@ -241,7 +233,7 @@ const RegisterForm = () => {
               </button>
             </div>
 
-            <p className='text-xs text-muted-foreground'>Please type your password. Pasting and cutting are disabled.</p>
+            <p className='text-xs text-muted-foreground'>Use a strong password that you can securely remember or store.</p>
           </div>
 
           {hasSubmitted && isDebouncedCurrent && !debouncedValidation.valid && (
@@ -250,13 +242,11 @@ const RegisterForm = () => {
             </p>
           )}
 
-          <Button type='submit' className='w-full' disabled={isLoading}>
+          <Button type='submit' className='h-11 w-full rounded-xl' disabled={isLoading}>
             {isLoading ? 'Registering...' : 'Register'}
           </Button>
         </form>
       </CardContent>
-
-      <CardFooter />
     </Card>
   );
 };

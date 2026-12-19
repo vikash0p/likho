@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 import {
   Sidebar,
@@ -67,7 +68,13 @@ export default function NotesSideBar() {
                       <Link
                         href={item.path}
                         onClick={() => handleNavClick(item.path)}
-                        className={`flex items-center gap-2 ${isActive ? 'bg-primary text-primary-foreground font-semibold' : ''}`}>
+                        aria-current={isActive ? 'page' : undefined}
+                        className={cn(
+                          'flex items-center gap-2 rounded-xl transition-colors',
+                          isActive
+                            ? 'bg-primary font-semibold text-primary-foreground shadow-sm'
+                            : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+                        )}>
                         <item.icon />
                         <span className='group-data-[collapsible=icon]:hidden'>{item.name}</span>
                       </Link>
@@ -92,6 +99,7 @@ export default function NotesSideBar() {
             {/* Full Button (uses px-3) */}
             <Button asChild className='w-full gap-2 group-data-[collapsible=icon]:hidden'>
               <Link href='/notes/add'>
+                <Plus className='size-4' />
                 Add Notes
               </Link>
             </Button>

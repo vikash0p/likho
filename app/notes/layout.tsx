@@ -7,9 +7,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider>
       <NotesSideBar />
-      <SidebarInset className='w-full  '>
+      <SidebarInset className='min-h-svh w-full'>
         <NotesNavbar />
-        {children}
+        <div className='flex-1 pb-20 lg:pb-0'>{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );

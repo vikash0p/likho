@@ -5,7 +5,7 @@ import { CheckCircle, FileText, Notebook, Shield, Sparkles, Zap } from '@/src/as
 
 const HomeLeft = () => {
   return (
-    <div className='relative hidden w-full lg:w-1/2 lg:block'>
+    <div className='relative mx-auto w-full max-w-xl lg:w-1/2'>
       <div className='relative'>
         <Card className='relative max-w-md p-6 mx-auto transform shadow-2xl md:rotate-2'>
           <CardContent className='p-0'>
@@ -59,14 +59,14 @@ const HomeLeft = () => {
           <CardContent className='p-0'>
             <div className='flex items-center gap-2 mb-3'>
               <Shield className='w-5 h-5 text-green-500' />
-              <span className='font-bold'>Secure Notes</span>
+              <span className='font-bold'>A place for your ideas</span>
             </div>
-            <p className='mb-3 text-sm text-muted-foreground'>All your notes are encrypted and secure.</p>
+            <p className='mb-3 text-sm text-muted-foreground'>Keep thoughtful notes organized and close by.</p>
             <div className='flex items-center gap-1'>
               <div className='w-2 h-2 bg-green-500 rounded-full'></div>
               <div className='w-8 h-2 bg-green-500 rounded-full'></div>
               <div className='w-4 h-2 bg-green-300 rounded-full'></div>
-              <span className='ml-auto text-xs text-muted-foreground'>100% secure</span>
+              <span className='ml-auto text-xs text-muted-foreground'>Ready to write</span>
             </div>
           </CardContent>
         </Card>

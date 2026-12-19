@@ -47,7 +47,9 @@ const NoteEditorUI = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} className='overflow-hidden rounded-2xl border bg-card shadow-sm'>
+    <form
+      onSubmit={handleSubmit}
+      className='mx-auto mb-24 mt-4 w-[calc(100%-2rem)] max-w-5xl overflow-hidden rounded-2xl border bg-card shadow-sm sm:mt-6 lg:mb-10'>
       <div className='flex flex-col gap-4 border-b p-4 sm:flex-row sm:items-center sm:justify-between'>
         <div className='flex flex-wrap items-center gap-4'>
           {folderControl}
@@ -75,7 +77,7 @@ const NoteEditorUI = ({
           </div>
         </div>
 
-        <Button type='submit' disabled={isSaving || isSaveDisabled}>
+        <Button type='submit' disabled={isSaving || isSaveDisabled} className='w-full sm:w-auto'>
           {isSaving ? 'Saving...' : saveLabel}
         </Button>
       </div>
@@ -106,7 +108,7 @@ const NoteEditorUI = ({
             value={content}
             onChange={e => onContentChange(e.target.value)}
             placeholder='Start writing your thoughts...'
-            className='min-h-[400px] w-full resize-y bg-transparent text-base leading-8 placeholder:text-muted-foreground/50 focus:outline-none sm:text-lg'
+            className='min-h-[300px] w-full resize-y bg-transparent text-base leading-7 placeholder:text-muted-foreground/50 focus:outline-none sm:min-h-[400px] sm:text-lg sm:leading-8'
           />
         </div>
 

@@ -10,14 +10,14 @@ export const metadata: Metadata = {
 
 const ModernNotesHero = () => {
   return (
-    <div className='min-h-[calc(100vh-4.5rem)] flex items-center justify-center p-4 md:p-8'>
-      <div className='w-full max-w-7xl mx-auto'>
-        <div className='flex flex-col items-center gap-8 lg:flex-row lg:gap-12'>
+    <main className='flex min-h-[calc(100svh-4.5rem)] items-center justify-center overflow-hidden px-5 py-10 sm:px-8 sm:py-12 lg:py-16'>
+      <div className='mx-auto w-full max-w-7xl'>
+        <div className='flex flex-col-reverse items-center gap-12 lg:flex-row lg:gap-16'>
           <HomeLeft />
           <HomeRight />
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

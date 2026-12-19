@@ -8,14 +8,16 @@ import SearchBar from '../global-layout/SearchBar';
 
 const NotesNavbar = () => {
   return (
-    <nav className='w-full sticky top-0 left-0 z-50 bg-background'>
-      <div className=' px-4 py-3 flex items-center justify-between gap-4 '>
-        <SidebarTrigger className='' variant={'default'} size={'lg'} />
-        <SearchBar />
-        <NavbarLinks />
-        <MobileNavbar />
-      </div>
-    </nav>
+    <>
+      <nav className='sticky top-0 left-0 z-40 w-full border-b border-border/70 bg-background/90 backdrop-blur-xl'>
+        <div className='flex items-center justify-between gap-3 px-3 py-3 sm:px-5'>
+          <SidebarTrigger className='shrink-0 rounded-xl' variant='outline' size='icon' />
+          <SearchBar />
+          <NavbarLinks />
+        </div>
+      </nav>
+      <MobileNavbar />
+    </>
   );
 };
 

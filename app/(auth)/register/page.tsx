@@ -10,9 +10,9 @@ export const metadata:Metadata = {
 
 const RegisterPage = () => {
   return (
-    <div className='w-full h-[80vh]  flex items-center justify-center '>
+    <main className='flex min-h-[calc(100svh-5rem)] w-full items-center justify-center px-4 py-10 pb-24 sm:px-6 lg:pb-10'>
       <RegisterForm />
-    </div>
+    </main>
   );
 };
 
