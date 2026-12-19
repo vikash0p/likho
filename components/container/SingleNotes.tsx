@@ -1,19 +1,23 @@
 'use client';
 
-import { useParams } from 'next/navigation';
 import { useEffect } from 'react';
+import { useParams } from 'next/navigation';
+
 import { FaStar, MdPushPin, Pin, Star } from '@/src/assets/icons';
-import {useNavigationHook} from "@/src/store/hooks";
+import { useNavigationHook } from '@/src/store/hooks';
 import { useGetNoteByIdQuery, useUpdateNoteMutation } from '@/src/store/redux-toolkit/api/notesApi';
 import { useNoteEditorStore } from '@/src/store/zustand/useNoteEditorStore';
+
 import SingleFolderDropdown from '../SingleNotes/SingleFolderDropdown';
 import { Button } from '../ui/button';
 
-const NoteEditor = () => {
-  const { singleNotes } = useParams() as any;
-  const {replace}=useNavigationHook();
+const SingleNotes = () => {
+  const { singleNotes } = useParams<{ singleNotes: string }>();
+
+  const { replace } = useNavigationHook();
 
   const { data } = useGetNoteByIdQuery(singleNotes);
+
   const [updateNote, { isLoading: isSaving }] = useUpdateNoteMutation();
 
   const { title, content, folder, isPinned, isFavourite, color, reminder, setField, hydrate } = useNoteEditorStore();
@@ -22,29 +26,44 @@ const NoteEditor = () => {
     if (data?.data) {
       hydrate(data.data);
     }
-  }, [data, hydrate]);
+  }, [data?.data, hydrate]);
 
-  const handleSave = async () => {
+  const handleSave = async (): Promise<void> => {
+    const note = data?.data;
+    const userId = note?.userId?._id;
+
+    if (!note || !userId) {
+      return;
+    }
+
     try {
       await updateNote({
         id: singleNotes,
-        userId: data?.data?.userId?._id,
-        payload: { title, content, folder, isPinned, isFavourite, color, reminder },
+        userId,
+        payload: {
+          title,
+          content,
+          folder,
+          isPinned,
+          isFavourite,
+          color,
+          reminder,
+        },
       }).unwrap();
-      replace('/notes');
 
-    } catch (error) {
-      console.error(error);
+      replace('/notes');
+    } catch (error: unknown) {
+      console.error('Failed to update note:', error);
     }
   };
 
   return (
-    <form className=' px-4 pb-20 border rounded-xl'>
-      {/* Editor Card */}
-      <div className=' p-6 space-y-6'>
+    <form className='rounded-xl border px-4 pb-20'>
+      <div className='space-y-6 p-6'>
         <div className='flex items-center justify-between'>
-          <div className="flex flex-row gap-10 w-full">
+          <div className='flex w-full flex-row gap-10'>
             <SingleFolderDropdown />
+
             <div className='flex items-center gap-3'>
               <Button
                 type='button'
@@ -65,43 +84,29 @@ const NoteEditor = () => {
               </Button>
             </div>
           </div>
-          <div className=''>
-            <Button type='button' onClick={handleSave} disabled={isSaving} className=''>
-              {isSaving ? 'Saving…' : 'Save note'}
-            </Button>
-          </div>
+
+          <Button type='button' onClick={handleSave} disabled={isSaving || !data?.data}>
+            {isSaving ? 'Saving...' : 'Save note'}
+          </Button>
         </div>
-        {/* Title */}
+
         <input
           type='text'
           value={title}
           onChange={e => setField('title', e.target.value)}
           placeholder='Untitled note'
-          className='
-            w-full text-4xl font-semibold
-            bg-transparent focus:outline-none
-            placeholder:text-muted-foreground
-          '
+          className='w-full bg-transparent text-4xl font-semibold placeholder:text-muted-foreground focus:outline-none'
         />
 
-        {/* Toolbar */}
-
-        {/* Content */}
         <textarea
           value={content}
           onChange={e => setField('content', e.target.value)}
           placeholder='Start writing your note...'
-          className='
-            w-full min-h-[360px] resize-none
-            bg-transparent text-lg leading-relaxed
-            focus:outline-none
-            placeholder:text-muted-foreground
-          '
+          className='min-h-[360px] w-full resize-none bg-transparent text-lg leading-relaxed placeholder:text-muted-foreground focus:outline-none'
         />
-        {/* Save Button */}
       </div>
     </form>
   );
 };
 
-export default NoteEditor;
+export default SingleNotes;

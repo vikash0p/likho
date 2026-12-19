@@ -1,7 +1,7 @@
-import SingleContainer from '@/components/container/SingleContainer';
+import SingleNotes from '@/components/container/SingleNotes';
 
-const SingleNotes = async () => {
-  return <SingleContainer />;
+const SingleNotesPage = async () => {
+  return <SingleNotes />;
 };
 
-export default SingleNotes;
+export default SingleNotesPage;

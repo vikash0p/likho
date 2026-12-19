@@ -100,7 +100,7 @@ export const SearchEmptyState = ({ recentSearches, onSearchClick, onClearRecent 
               <CardTitle className='text-base'>Full Text Search</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className='text-sm text-muted-foreground'>Search through all your notes' content and titles</p>
+              <p className='text-sm text-muted-foreground'>Search through all your notes content and titles</p>
             </CardContent>
           </Card>
           <Card>

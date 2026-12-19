@@ -14,7 +14,7 @@ interface NotesCardProps {
   index: number;
 }
 
-const NotesCard: React.FC<NotesCardProps> = ({ note, index }) => {
+const NotesCard: React.FC<NotesCardProps> = ({ note,  }) => {
   const { cardBackgroundColor } = useCardBackgroundColor({ noteId: note._id });
   const { pathname } = useNavigationHook();
 
