@@ -1,14 +1,14 @@
-import { memo } from 'react';
 import type { Metadata } from 'next';
-import AddContainer from '@/components/notes/AddContainer';
+import { memo } from 'react';
+import AddNotes from '@/components/notes/AddNotes';
 
 export const metadata: Metadata = {
   title: 'Add Note | Likho',
   description: 'Create a new note quickly and securely.',
 };
 
-const AddNotes = () => {
-  return <AddContainer />;
+const AddNotesPage = () => {
+  return <AddNotes />;
 };
 
-export default memo(AddNotes);
+export default memo(AddNotesPage);

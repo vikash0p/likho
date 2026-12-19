@@ -10,7 +10,6 @@ import { ArrowRight, Calendar, CheckCircle, Mail, Shield, User } from '@/src/ass
 import { useUser } from '@/src/store/redux-toolkit/hooks';
 import { getInitials } from '@/src/utils';
 
-
 const UserExistCard = () => {
   const { user, isAuthenticated, isLoading } = useUser();
 
@@ -43,7 +42,6 @@ const UserExistCard = () => {
 
   return (
     <Card className='relative w-full max-w-md mx-auto overflow-hidden transition-shadow border shadow-md hover:shadow-xl'>
-
       <div className='flex justify-center mt-6'>
         <div className='flex items-center justify-center w-20 h-20 text-2xl font-semibold rounded-full sm:h-24 sm:w-24 bg-primary/10 text-primary sm:text-3xl'>
           {initials}
@@ -101,7 +99,7 @@ const UserExistCard = () => {
       </CardContent>
 
       <CardFooter className='pt-2'>
-        <Link href='/notes' className='w-full' replace >
+        <Link href='/notes' className='w-full' replace>
           <Button size='lg' className='flex items-center w-full gap-2 h-11'>
             Go to Notes
             <ArrowRight className='w-4 h-4' />
