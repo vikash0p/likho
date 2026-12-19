@@ -1,10 +1,12 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import GlobalLayout from '@/components/global/GlobalLayout';
-import { LayoutMetaData } from '@/components/metadata/LayoutMetaData';
 import { aldrich } from '@/src/assets/fonts';
 
-export const metadata: Metadata = LayoutMetaData;
+export const metadata: Metadata = {
+  title: 'Likho',
+  description: 'Likho is a simple, fast, and private app to write and organize notes.',
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

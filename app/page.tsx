@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 
 import HomeLeft from '@/components/home/HomeLeft';
 import HomeRight from '@/components/home/HomeRight';
-import { HomeMetaData } from '@/components/metadata/HomeMetaData';
 
-export const metadata: Metadata = HomeMetaData;
+export const metadata: Metadata = {
+  title: 'Likho',
+  description: 'Write, organize, and manage notes quickly in a private space.',
+};
 
 const ModernNotesHero = () => {
   return (
